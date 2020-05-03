@@ -49,6 +49,7 @@ TouchpadConfig::TouchpadConfig(LXQt::Settings* _settings, QWidget* parent):
 
     connect(ui.devicesComboBox, &QComboBox::currentIndexChanged, this,
             [this] (int /*index*/) { initControls(); }); // update GUI on device change
+    connect(ui.deviceEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.tappingEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.naturalScrollingEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.disableWhileTypingCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
@@ -88,6 +89,7 @@ void TouchpadConfig::initControls()
     }
 
     const TouchpadDevice& device = devices[curDevice];
+    initFeatureControl(ui.deviceEnabledCheckBox, device.deviceEnabled());
     initFeatureControl(ui.tappingEnabledCheckBox, device.tappingEnabled());
     initFeatureControl(ui.naturalScrollingEnabledCheckBox, device.naturalScrollingEnabled());
     initFeatureControl(ui.disableWhileTypingCheckBox, device.disableWhileTypingEnabled());
@@ -178,6 +180,7 @@ void TouchpadConfig::reset()
 {
     for (const TouchpadDevice& device : std::as_const(devices))
     {
+        device.setDeviceEnabled(device.oldDeviceEnabled());
         device.setTappingEnabled(device.oldTappingEnabled());
         device.setNaturalScrollingEnabled(device.oldNaturalScrollingEnabled());
         device.setDisableWhileTypingEnabled(device.oldDisableWhileTypingEnabled());
@@ -200,7 +203,14 @@ void TouchpadConfig::applyConfig()
     bool acceptSetting = false;
     TouchpadDevice& device = devices[curDevice];
 
-    bool enable = ui.tappingEnabledCheckBox->checkState() == Qt::Checked;
+    bool enable = ui.deviceEnabledCheckBox->checkState() == Qt::Checked;
+    if (enable != (device.deviceEnabled() > 0))
+    {
+        device.setDeviceEnabled(enable);
+        acceptSetting = true;
+    }
+
+    enable = ui.tappingEnabledCheckBox->checkState() == Qt::Checked;
     if (enable != (device.tappingEnabled() > 0))
     {
         device.setTappingEnabled(enable);
