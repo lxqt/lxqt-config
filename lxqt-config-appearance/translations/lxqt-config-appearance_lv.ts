@@ -176,7 +176,7 @@
     <message>
         <location filename="../gtkconfig.ui" line="75"/>
         <source>Set GTK themes (GTK configuration files will be overwritten!)</source>
-        <translation>Iestatīt GTK motīvus (GTK konfigurācijas faili tiks pārrakstīti!)</translation>
+        <translation>Iestatīt GTK motīvus (GTK konfigurācijas datnes tiks pārrakstītas!)</translation>
     </message>
     <message>
         <location filename="../gtkconfig.ui" line="105"/>

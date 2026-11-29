@@ -106,7 +106,7 @@ Ja tas ir Wayland kompozitors, monitoru(s) varat mēģināt konfigurēt ar kansh
         <location filename="../managesavedsettings.cpp" line="80"/>
         <location filename="../managesavedsettings.cpp" line="81"/>
         <source>False</source>
-        <translation>Aplams</translation>
+        <translation>Nepatiess</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="142"/>
