@@ -51,7 +51,7 @@
     <message>
         <location filename="../applicationchooser.cpp" line="157"/>
         <source>File managers</source>
-        <translation>Failu pārvaldnieki</translation>
+        <translation>Datņu pārvaldnieki</translation>
     </message>
     <message>
         <location filename="../applicationchooser.cpp" line="193"/>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../mimetypeviewer.ui" line="20"/>
         <source>File Associations</source>
-        <translation>Failu asociācijas</translation>
+        <translation>Datņu asociācijas</translation>
     </message>
     <message>
         <location filename="../mimetypeviewer.ui" line="30"/>
@@ -159,7 +159,7 @@
     <message>
         <location filename="../mimetypeviewer.ui" line="485"/>
         <source>File Manager</source>
-        <translation>Failu pārvaldnieks</translation>
+        <translation>Datņu pārvaldnieks</translation>
     </message>
     <message>
         <location filename="../mimetypeviewer.ui" line="255"/>
