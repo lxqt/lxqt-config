@@ -92,8 +92,10 @@ target_link_libraries(lxqt-config-monitor
     lxqt
 )
 
-qt6_generate_wayland_protocol_client_sources(lxqt-config-monitor FILES
-    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-output-management-unstable-v1.xml
+qt6_generate_wayland_protocol_client_sources(lxqt-config-monitor
+    PRIVATE_CODE
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-output-management-unstable-v1.xml
 )
 
 install(TARGETS lxqt-config-monitor RUNTIME DESTINATION ${CMAKE_INSTALL_FULL_BINDIR})
