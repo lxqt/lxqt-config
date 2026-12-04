@@ -19,12 +19,6 @@ option(WITH_TOUCHPAD "Build touchpad settings" ON)
 
 include(GNUInstallDirs)
 
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTORCC ON)
-
 set(KF6_MINIMUM_VERSION "6.0.0")
 set(KF6SCREEN_MINIMUM_VERSION "6.6.0")
 set(LXQT_MINIMUM_VERSION "2.5.0")
@@ -37,7 +31,6 @@ find_package(Qt6Widgets ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6Xml ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(lxqt-menu-data ${LXQT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6GuiPrivate ${QT_MINIMUM_VERSION} REQUIRED)
-
 
 # Patch Version
 set(LXQT_CONFIG_PATCH_VERSION 1)
