@@ -34,12 +34,12 @@
     <message>
         <location filename="../loadsettings.cpp" line="97"/>
         <source>Default monitor settings applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>默认显示器设置已应用。</translation>
     </message>
     <message>
         <location filename="../loadsettings.cpp" line="98"/>
         <source>Adjust your screens with LXQt Monitor Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>使用LXQt显示器设置调整显示器。</translation>
     </message>
     <message>
         <location filename="../loadsettings.cpp" line="107"/>
@@ -319,19 +319,6 @@ You can configure your monitor(s) with kanshi.</source>
         <location filename="../settingsdialog.cpp" line="33"/>
         <source>Manage Saved Settings</source>
         <translation>管理已保存的设置</translation>
-    </message>
-</context>
-<context>
-    <name>SaveSettings</name>
-    <message>
-        <location filename="../savesettings.cpp" line="87"/>
-        <source>Name</source>
-        <translation>名称</translation>
-    </message>
-    <message>
-        <location filename="../savesettings.cpp" line="87"/>
-        <source>Name:</source>
-        <translation>名称:</translation>
     </message>
 </context>
 <context>

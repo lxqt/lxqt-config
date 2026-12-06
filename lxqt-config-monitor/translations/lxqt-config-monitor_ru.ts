@@ -223,7 +223,7 @@ You can configure your monitor(s) with kanshi.</source>
     <message>
         <location filename="../monitorwidget.ui" line="125"/>
         <source>Advanced</source>
-        <translation>Дополнительные</translation>
+        <translation>Дополнительно</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="143"/>
@@ -319,19 +319,6 @@ You can configure your monitor(s) with kanshi.</source>
         <location filename="../settingsdialog.cpp" line="33"/>
         <source>Manage Saved Settings</source>
         <translation>Управление сохранёнными настройками</translation>
-    </message>
-</context>
-<context>
-    <name>SaveSettings</name>
-    <message>
-        <location filename="../savesettings.cpp" line="87"/>
-        <source>Name</source>
-        <translation>Название</translation>
-    </message>
-    <message>
-        <location filename="../savesettings.cpp" line="87"/>
-        <source>Name:</source>
-        <translation>Название:</translation>
     </message>
 </context>
 <context>

@@ -33,11 +33,11 @@
 #include <QJsonArray>
 #include <LXQt/Settings>
 #include <QJsonDocument>
-#include <KScreen/EDID>
 #include <QFile>
 #include <QDir>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QTabWidget>
 #include <QDateTime>
 #include <QDebug>
 #include <QString>
@@ -52,16 +52,13 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
 {
     ui.setupUi(this);
 
-    KScreen::GetConfigOperation *operation = new KScreen::GetConfigOperation();
-    connect(operation, &KScreen::GetConfigOperation::finished, [this, operation] (KScreen::ConfigOperation *op) {
-        KScreen::GetConfigOperation *configOp = qobject_cast<KScreen::GetConfigOperation *>(op);
+    KScreenUtils::getConfig([this] (KScreen::ConfigPtr config) {
         qDebug() << "Connecting to KScreen...";
-        if (configOp && configOp->config() && configOp->config()->screen()) {
-            mOldConfig = configOp->config()->clone();
-            loadConfiguration(configOp->config());
-            operation->deleteLater();
+        if (config && config->screen()) {
+            mOldConfig = config->clone();
+            loadConfiguration(config);
         }
-        else if(configOp && !configOp->config()) {
+        else if(!config) {
             // Show info under wlroots based compositors
             if (QGuiApplication::platformName() == QLatin1String("wayland")) {
                 QMessageBox::warning(this,
@@ -73,13 +70,9 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
             }
             exit(1);
         }
-        else if(configOp && configOp->config() && !configOp->config()->screen()) {
+        else {
             qDebug() << "Error: No screen in the configuration, broken backend";
             exit(2);
-        }
-        else {
-            qDebug() << "Error: Connect to KScreen is not possible";
-            exit(3);
         }
     });
 
@@ -112,7 +105,7 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
 
     MonitorPictureDialog *monitorPicture = nullptr;
     FastMenu *fastMenu = nullptr;
-    const KScreen::OutputList outputs = mConfig->outputs();
+    const QList<KScreen::OutputPtr> outputs = KScreenUtils::sortedOutputs(mConfig);
 
     int nMonitors = 0;
     for (const KScreen::OutputPtr &output : outputs) {
@@ -121,6 +114,8 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
 
         if (nMonitors > 1) {
             fastMenu = new FastMenu(config, this);
+            // Queued, as a rejected change replaces the fast menu while it is emitting.
+            connect(fastMenu, &FastMenu::applyRequested, this, [this] { applyConfiguration(false); }, Qt::QueuedConnection);
             ui.monitorList->addItem(tr("Fast Menu"));
             ui.stackedWidget->addWidget(fastMenu);
 
@@ -136,7 +131,8 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
     for (const KScreen::OutputPtr &output : outputs) {
         if (output->isConnected()) {
             MonitorWidget *monitor = new MonitorWidget(output, mConfig, this);
-            QString monitorName = output->edid()->name() + QStringLiteral(" ") + output->edid()->vendor();
+            const KScreenUtils::Identity identity = KScreenUtils::identity(output);
+            QString monitorName = identity.name + QStringLiteral(" ") + identity.vendor;
             if(monitorName.trimmed().size() > 0)
                 monitorName = QStringLiteral("(") + monitorName + QStringLiteral(")");
             ui.monitorList->addItem(output->name() + QStringLiteral(" ") + monitorName);
@@ -164,7 +160,35 @@ void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
         mOldConfig = mConfig->clone();
         if (saveConfigOk)
             saveConfiguration(mConfig);
+        // Shows what was really applied, e.g. labwc can move a monitor it places itself.
+        KScreenUtils::getConfig([this] (KScreen::ConfigPtr config) {
+            if (config && config->screen()) {
+                mOldConfig = config;
+                reloadConfiguration();
+            }
+        });
     }
+    else if (KScreenUtils::canApply(mConfig)) {
+        // It could be applied, so the user rejected it and the monitors are back on mOldConfig.
+        reloadConfiguration();
+    }
+}
+
+void MonitorSettingsDialog::reloadConfiguration()
+{
+    const int row = ui.monitorList->currentRow();
+    // Only monitor pages have tabs.
+    const QTabWidget *tabs = ui.stackedWidget->currentWidget() ? ui.stackedWidget->currentWidget()->findChild<QTabWidget *>() : nullptr;
+    const int tab = tabs ? tabs->currentIndex() : 0;
+    ui.monitorList->clear();
+    while (QWidget *page = ui.stackedWidget->widget(0)) {
+        ui.stackedWidget->removeWidget(page);
+        page->deleteLater();
+    }
+    loadConfiguration(mOldConfig->clone());
+    ui.monitorList->setCurrentRow(row);
+    if (QTabWidget *newTabs = ui.stackedWidget->currentWidget() ? ui.stackedWidget->currentWidget()->findChild<QTabWidget *>() : nullptr)
+        newTabs->setCurrentIndex(tab);
 }
 
 void MonitorSettingsDialog::accept()
@@ -187,13 +211,11 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
     for (const KScreen::OutputPtr &output : outputs) {
         MonitorSettings monitor;
         monitor.name = output->name();
-        KScreen::Edid* edid = output->edid();
-        if (edid && edid->isValid())
-            monitor.hash = edid->hash();
+        monitor.hash = KScreenUtils::monitorHash(output);
         monitor.connected = output->isConnected();
         if ( output->isConnected() ) {
             monitor.enabled = output->isEnabled();
-            monitor.primary = (config->primaryOutput() == output);
+            monitor.primary = (output->priority() == 1);
             monitor.xPos = output->pos().x();
             monitor.yPos = output->pos().y();
             monitor.currentMode = output->currentModeId();
@@ -203,6 +225,9 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
                 monitor.currentModeRate = output->currentMode()->refreshRate();
             }
             monitor.rotation = output->rotation();
+            // Not on X11, where it is always 1 and would reset a Wayland scale with the same layout.
+            if (KScreenUtils::supportsScale())
+                monitor.scale = output->scale();
         }
         currentSettings.append(monitor);
     }

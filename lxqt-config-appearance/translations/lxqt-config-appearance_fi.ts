@@ -27,12 +27,12 @@
         <translation>&lt;p&gt;&apos;%1&apos; on korvattu.&lt;/p&gt;&lt;p&gt;Voit etsiä vanhan asetuksesi kopion sijainnista: &apos;%2&apos;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../configothertoolkits.cpp" line="244"/>
+        <location filename="../configothertoolkits.cpp" line="247"/>
         <source>Error</source>
         <translation>Virhe</translation>
     </message>
     <message>
-        <location filename="../configothertoolkits.cpp" line="244"/>
+        <location filename="../configothertoolkits.cpp" line="247"/>
         <source>Error: gsettings cannot be run</source>
         <translation>Virhe: gsettings-ohjelmaa ei voitu suorittaa</translation>
     </message>
@@ -102,7 +102,7 @@
     <message>
         <location filename="../fontsconfig.ui" line="211"/>
         <source>Monospace:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Monospace:</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="118"/>
@@ -430,7 +430,7 @@ Varmista että &apos;xsettingsd&apos; on asennettu helpottaaksesi GTK-ohjelmien 
     <message>
         <location filename="../styleconfig.ui" line="341"/>
         <source>Toolbar icon size:</source>
-        <translation type="unfinished">Työkalupalkin kuvakekoko:</translation>
+        <translation>Työkalupalkin kuvakekoko:</translation>
     </message>
     <message>
         <location filename="../styleconfig.ui" line="352"/>

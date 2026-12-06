@@ -40,17 +40,17 @@
         <translation>Bestätigung nach Änderung der Einstellungen erforderlich</translation>
     </message>
     <message>
-        <location filename="../brightnesssettings.cpp" line="54"/>
+        <location filename="../brightnesssettings.cpp" line="55"/>
         <source>Currently unsupported under Wayland</source>
-        <translation type="unfinished"></translation>
+        <translation>Derzeit unter Wayland nicht unterstützt</translation>
     </message>
     <message>
-        <location filename="../brightnesssettings.cpp" line="122"/>
+        <location filename="../brightnesssettings.cpp" line="123"/>
         <source>Brightness settings changed</source>
         <translation>Helligkeitseinstellungen geändert</translation>
     </message>
     <message>
-        <location filename="../brightnesssettings.cpp" line="123"/>
+        <location filename="../brightnesssettings.cpp" line="124"/>
         <source>Confirmation required. Are the settings correct?</source>
         <translation>Bestätigung erforderlich. Sind diese Einstellungen korrekt?</translation>
     </message>
@@ -93,7 +93,7 @@
     <message>
         <location filename="../main.cpp" line="76"/>
         <source>Reset gamma to default value.</source>
-        <translation>Setze gamma auf Standardwert.</translation>
+        <translation>Gamma auf den Standardwert zurücksetzen.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="114"/>

@@ -44,13 +44,14 @@
     <message>
         <location filename="../loadsettings.cpp" line="107"/>
         <source>lxqt-config-monitor: Settings applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>lxqt-config-monitor: Pengaturan diterapkan.</translation>
     </message>
     <message>
         <location filename="../loadsettings.cpp" line="109"/>
         <source>lxqt-config-monitor: Settings not applied.
 If this is a Wayland compositor, you could try kanshi to configure your monitor(s).</source>
-        <translation type="unfinished"></translation>
+        <translation>lxqt-config-monitor: Pengaturan tidak diterapkan.
+Jika ini adalah kompositor Wayland, kamu bisa coba kanshi untuk mengkonfigurasi monitormu.</translation>
     </message>
 </context>
 <context>
@@ -318,19 +319,6 @@ Anda dapat mengonfigurasi layar anda dengan kanshi.</translation>
         <location filename="../settingsdialog.cpp" line="33"/>
         <source>Manage Saved Settings</source>
         <translation>Kelola Pengaturan Tersimpan</translation>
-    </message>
-</context>
-<context>
-    <name>SaveSettings</name>
-    <message>
-        <location filename="../savesettings.cpp" line="87"/>
-        <source>Name</source>
-        <translation>Nama</translation>
-    </message>
-    <message>
-        <location filename="../savesettings.cpp" line="87"/>
-        <source>Name:</source>
-        <translation>Nama:</translation>
     </message>
 </context>
 <context>

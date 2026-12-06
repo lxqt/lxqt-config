@@ -1,14 +1,6 @@
-project(lxqt-config-cursor)
-
 find_package(X11 REQUIRED)
-find_package(XCB REQUIRED XCB)
-include_directories(${XCB_INCLUDE_DIRS})
-link_libraries(${XCB_LIBRARIES})
-
-include_directories (
-    ${X11_INCLUDE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/xcr
-)
+find_package(XCB REQUIRED COMPONENTS XCB)
+find_package(ZLIB REQUIRED)
 
 set(lxqt-config-cursor_HDRS
     thememodel.h
@@ -38,8 +30,6 @@ set(lxqt-config-cursor_UIS
     warninglabel.ui
 )
 
-find_package(ZLIB REQUIRED)
-
 # Translations **********************************
 lxqt_translate_ts(QM_FILES
     UPDATE_TRANSLATIONS
@@ -48,11 +38,13 @@ lxqt_translate_ts(QM_FILES
         ${lxqt-config-cursor_HDRS}
         ${lxqt-config-cursor_SRCS}
         ${lxqt-config-cursor_UIS}
+    TEMPLATE
+         lxqt-config-cursor
     INSTALL_DIR
-        "${LXQT_TRANSLATIONS_DIR}/${PROJECT_NAME}"
+        "${LXQT_TRANSLATIONS_DIR}/lxqt-config-cursor"
 )
 
-lxqt_app_translation_loader(lxqt-config-cursor_QM_LOADER ${PROJECT_NAME})
+lxqt_app_translation_loader(lxqt-config-cursor_QM_LOADER lxqt-config-cursor)
 
 #************************************************
 
@@ -64,14 +56,20 @@ add_library(lxqt-config-cursor
         ${lxqt-config-cursor_QM_LOADER}
 )
 
+target_include_directories(lxqt-config-cursor
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/xcr
+)
+
 target_link_libraries(lxqt-config-cursor
     Qt6::DBus
     Qt6::Xml
-    ${X11_X11_LIB}
-    ${X11_Xcursor_LIB}
+    X11::X11
+    X11::Xcursor
+    X11::Xfixes
+    ZLIB::ZLIB
+    XCB::XCB
     lxqt
-    ${ZLIB_LIBRARY}
-    ${X11_Xfixes_LIB}
 )
 # not needed probably ${X11_Xfixes_LIB})
 

@@ -1,33 +1,10 @@
-project(lxqt-config-input)
-
 find_package(X11 REQUIRED)
 
 if (WITH_TOUCHPAD)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(XORG_LIBINPUT REQUIRED xorg-libinput)
-    pkg_check_modules(XORG_XI REQUIRED xi)
     pkg_check_modules(LIBUDEV REQUIRED libudev)
 endif ()
-
-set(lxqt-config-input_INCS
-    ${X11_INCLUDE_DIR}
-    "${CMAKE_CURRENT_SOURCE_DIR}/../liblxqt-config-cursor"
-)
-
-if (WITH_TOUCHPAD)
-    add_definitions(
-        "-DWITH_TOUCHPAD=\"ON\""
-    )
-
-    set(lxqt-config-input_INCS
-        ${lxqt-config-input_INCS}
-        ${XORG_LIBINPUT_INCLUDE_DIRS}
-    )
-endif ()
-
-include_directories(
-    ${lxqt-config-input_INCS}
-)
 
 set(lxqt-config-input_HDRS
     keyboardconfig.h
@@ -80,23 +57,21 @@ lxqt_translate_ts(QM_FILES
         ${lxqt-config-input_HDRS}
         ${lxqt-config-input_SRCS}
         ${lxqt-config-input_UIS}
+    TEMPLATE
+        lxqt-config-input 
     INSTALL_DIR
-        "${LXQT_TRANSLATIONS_DIR}/${PROJECT_NAME}"
+        "${LXQT_TRANSLATIONS_DIR}/lxqt-config-input"
 )
 
-lxqt_app_translation_loader(QM_LOADER ${PROJECT_NAME})
+lxqt_app_translation_loader(QM_LOADER lxqt-config-input)
 lxqt_translate_desktop(DESKTOP_FILES
     SOURCES
-        ${PROJECT_NAME}.desktop.in
+        lxqt-config-input.desktop.in
         resources/lxqt-config-touchpad-autostart.desktop.in
     USE_YAML
 )
 
 #************************************************
-
-add_definitions(
-  -DPACKAGE_DATA_DIR="${CMAKE_INSTALL_FULL_DATAROOTDIR}/lxqt-config-input"
-)
 
 add_executable(lxqt-config-input
     ${lxqt-config-input_SRCS}
@@ -105,23 +80,25 @@ add_executable(lxqt-config-input
     ${QM_LOADER}
 )
 
-set(lxqt-config-input_TLBS
-    Qt6::Widgets
-    ${X11_LIBRARIES}
-    lxqt
-    lxqt-config-cursor
+target_compile_definitions(lxqt-config-input
+    PRIVATE
+        "$<$<BOOL:${WITH_TOUCHPAD}>:-DWITH_TOUCHPAD=ON>"
+        "-DPACKAGE_DATA_DIR=\"${CMAKE_INSTALL_FULL_DATAROOTDIR}/lxqt-config-input\""
 )
 
-if (WITH_TOUCHPAD)
-    set(lxqt-config-input_TLBS
-        ${lxqt-config-input_TLBS}
-        ${X11_Xinput_LIB}
-        udev
-    )
-endif ()
+target_include_directories(lxqt-config-input
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/../liblxqt-config-cursor"
+        "$<$<BOOL:${WITH_TOUCHPAD}>:${XORG_LIBINPUT_INCLUDE_DIRS}>"
+)
 
 target_link_libraries(lxqt-config-input
-    ${lxqt-config-input_TLBS}
+    Qt6::Widgets
+    X11::X11
+    lxqt
+    lxqt-config-cursor
+    $<$<BOOL:${WITH_TOUCHPAD}>:${X11_Xinput_LIB}>
+    $<$<BOOL:${WITH_TOUCHPAD}>:udev>
 )
 
 set_target_properties(lxqt-config-input
