@@ -29,7 +29,6 @@
 
 Q_DECLARE_METATYPE(MonitorSavedSettings)
 
-
 ManageSavedSettings::ManageSavedSettings(LXQt::Settings * applicationSettings, KScreen::ConfigPtr config, QWidget * parent):
     QDialog(parent)
 {
@@ -46,7 +45,6 @@ ManageSavedSettings::ManageSavedSettings(LXQt::Settings * applicationSettings, K
 
     loadSettings();
 }
-
 
 void ManageSavedSettings::showSelectedConfig()
 {
@@ -84,7 +82,6 @@ void ManageSavedSettings::showSelectedConfig()
     text += QLatin1String("<br/>");
     ui.selectedSettingsTextEdit->setText(text);
 }
-
 
 bool ManageSavedSettings::isHardwareCompatible(const MonitorSavedSettings &settings)
 {
@@ -180,8 +177,6 @@ void ManageSavedSettings::onApplyItem()
 
     applySettings(config, settings.monitors);
 }
-
-
 
 void ManageSavedSettings::loadSettings()
 {
