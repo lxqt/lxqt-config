@@ -169,8 +169,8 @@ void ManageSavedSettings::onApplyItem()
     MonitorSavedSettings settings = v.value<MonitorSavedSettings>();
 
     if (!isHardwareCompatible(settings)) {
-        QMessageBox::information(this, tr("Settings Activation Failed"),
-                                 tr("Selected settings cannot be applied with currently active monitors.\n\n"
+        QMessageBox::information(this, tr("Profile Activation Failed"),
+                                 tr("The selected profile cannot be applied with currently active monitors.\n\n"
                                     "Please choose from the highlighted configurations."));
         return;
     }
