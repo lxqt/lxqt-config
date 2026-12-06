@@ -15,8 +15,7 @@
   </property>
   <property name="windowIcon">
    <iconset theme="preferences-desktop-display">
-    <normaloff/>
-   </iconset>
+    <normaloff>.</normaloff>.</iconset>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -24,7 +23,7 @@
      <item>
       <widget class="QGroupBox" name="groupBox">
        <property name="title">
-        <string>Saved settings</string>
+        <string>Saved profiles</string>
        </property>
        <layout class="QGridLayout" name="gridLayout">
         <item row="0" column="0">

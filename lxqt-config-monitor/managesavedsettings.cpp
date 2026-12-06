@@ -138,7 +138,7 @@ void ManageSavedSettings::onRenameItem()
     QVariant v = ui.allConfigs->currentItem()->data(Qt::UserRole);
     MonitorSavedSettings obj = v.value<MonitorSavedSettings>();
     bool ok;
-    QString configName = QInputDialog::getText(this, tr("Name"), tr("Name:"),
+    QString configName = QInputDialog::getText(this, tr("Rename"), tr("Name:"),
                          QLineEdit::Normal,
                          obj.name, &ok);
     if (!ok || configName.isEmpty())
