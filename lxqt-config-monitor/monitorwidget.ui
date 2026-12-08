@@ -42,7 +42,24 @@
          </item>
         </layout>
        </item>
-       <item row="2" column="0" colspan="2">
+       <item row="2" column="0">
+        <widget class="QLabel" name="rateLabel">
+         <property name="text">
+          <string>Refresh rate:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QComboBox" name="rateCombo">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0" colspan="2">
         <widget class="QComboBox" name="behaviorCombo">
          <item>
           <property name="text">
@@ -56,14 +73,14 @@
          </item>
         </widget>
        </item>
-       <item row="3" column="0">
+       <item row="4" column="0">
         <widget class="QLabel" name="positionLabel">
          <property name="text">
           <string>Position:</string>
          </property>
         </widget>
        </item>
-       <item row="3" column="1">
+       <item row="4" column="1">
         <layout class="QHBoxLayout" name="xyPosLayout">
          <item>
           <widget class="QSpinBox" name="xPosSpinBox">
@@ -99,32 +116,15 @@
          </item>
         </layout>
        </item>
-       <item row="4" column="0">
+       <item row="5" column="0">
         <widget class="QLabel" name="orientationLabel">
          <property name="text">
           <string>Rotation:</string>
          </property>
         </widget>
        </item>
-       <item row="4" column="1">
-        <widget class="QComboBox" name="orientationCombo"/>
-       </item>
-       <item row="5" column="0">
-        <widget class="QLabel" name="rateLabel">
-         <property name="text">
-          <string>Refresh rate:</string>
-         </property>
-        </widget>
-       </item>
        <item row="5" column="1">
-        <widget class="QComboBox" name="rateCombo">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-        </widget>
+        <widget class="QComboBox" name="orientationCombo"/>
        </item>
        <item row="6" column="0">
         <widget class="QLabel" name="scaleLabel">
