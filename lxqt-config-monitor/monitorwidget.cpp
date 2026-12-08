@@ -198,6 +198,8 @@ MonitorWidget::MonitorWidget(KScreen::OutputPtr output, KScreen::ConfigPtr confi
         ui.scaleSpinBox->setEnabled(enabled);
     });
 
+    //ui.enabledCheckbox->toggled(ui.enabledCheckbox->isChecked());
+
     connect(ui.enabledCheckbox,  &QCheckBox::toggled,             this, &MonitorWidget::onEnabledChanged);
     connect(ui.behaviorCombo,    &QComboBox::currentIndexChanged, this, &MonitorWidget::onBehaviorChanged);
     connect(ui.xPosSpinBox,      &QSpinBox::valueChanged,         this, &MonitorWidget::onPositionChanged);
@@ -248,6 +250,7 @@ void MonitorWidget::onBehaviorChanged(int idx)
     const bool movable = idx == ExtendDisplay && ui.behaviorCombo->isEnabled();
     ui.xPosSpinBox->setVisible(movable);
     ui.yPosSpinBox->setVisible(movable);
+    ui.positionLabel->setVisible(movable);
 
     output->setPriority(idx == PrimaryDisplay ? 1 : 0);
     if(idx == PrimaryDisplay)
@@ -297,6 +300,7 @@ void MonitorWidget::setOnlyMonitor(bool isOnlyMonitor)
 {
     ui.enabledCheckbox->setEnabled(!isOnlyMonitor);
     ui.behaviorCombo->setEnabled(!isOnlyMonitor);
+    ui.positionLabel->setVisible(!isOnlyMonitor);
     ui.xPosSpinBox->setVisible(!isOnlyMonitor);
     ui.yPosSpinBox->setVisible(!isOnlyMonitor);
     if(isOnlyMonitor) {
