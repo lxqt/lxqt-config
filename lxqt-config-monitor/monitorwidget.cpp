@@ -183,6 +183,21 @@ MonitorWidget::MonitorWidget(KScreen::OutputPtr output, KScreen::ConfigPtr confi
         break;
     }
 
+    connect(ui.enabledCheckbox, &QCheckBox::toggled, this, [this](bool enabled) {
+        ui.resolutionLabel->setEnabled(enabled);
+        ui.resolutionCombo->setEnabled(enabled);
+        ui.behaviorCombo->setEnabled(enabled);
+        ui.positionLabel->setEnabled(enabled);
+        ui.xPosSpinBox->setEnabled(enabled);
+        ui.yPosSpinBox->setEnabled(enabled);
+        ui.orientationLabel->setEnabled(enabled);
+        ui.orientationCombo->setEnabled(enabled);
+        ui.rateLabel->setEnabled(enabled);
+        ui.rateCombo->setEnabled(enabled);
+        ui.scaleLabel->setEnabled(enabled);
+        ui.scaleSpinBox->setEnabled(enabled);
+    });
+
     connect(ui.enabledCheckbox,  &QCheckBox::toggled,             this, &MonitorWidget::onEnabledChanged);
     connect(ui.behaviorCombo,    &QComboBox::currentIndexChanged, this, &MonitorWidget::onBehaviorChanged);
     connect(ui.xPosSpinBox,      &QSpinBox::valueChanged,         this, &MonitorWidget::onPositionChanged);
