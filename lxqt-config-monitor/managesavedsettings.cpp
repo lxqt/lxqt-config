@@ -59,25 +59,25 @@ void ManageSavedSettings::showSelectedConfig()
         if(! setting.connected )
             continue;
         text += QStringLiteral("<b>%1:</b><br/>").arg(setting.name);
-        text += tr("&nbsp;Mode: %1x%2<br/>").arg(setting.currentModeWidth).arg(setting.currentModeHeight);
-        text += tr("&nbsp;Rate: %1 Hz<br/>").arg(setting.currentModeRate);
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Mode: %1x%2").arg(setting.currentModeWidth).arg(setting.currentModeHeight));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rate: %1 Hz").arg(setting.currentModeRate));
         switch(setting.rotation) {
         case KScreen::Output::Rotation::None:
-            text += tr("&nbsp;Rotation: %1<br/>").arg(tr("None"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("None")));
             break;
         case KScreen::Output::Rotation::Left:
-            text += tr("&nbsp;Rotation: %1<br/>").arg(tr("Left"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("Left")));
             break;
         case KScreen::Output::Rotation::Inverted:
-            text += tr("&nbsp;Rotation: %1<br/>").arg(tr("Inverted"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("Inverted")));
             break;
         case KScreen::Output::Rotation::Right:
-            text += tr("&nbsp;Rotation: %1<br/>").arg(tr("Right"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("Right")));
             break;
         }
-        text += tr("&nbsp;Position: %1x%2<br/>").arg(setting.xPos).arg(setting.yPos);
-        text += tr("&nbsp;Primary: %1<br/>").arg(setting.primary?tr("True"):tr("False"));
-        text += tr("&nbsp;Enabled: %1<br/>").arg(setting.enabled?tr("True"):tr("False"));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Position: %1x%2").arg(setting.xPos).arg(setting.yPos));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Primary: %1").arg(setting.primary?tr("Yes"):tr("No")));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Enabled: %1").arg(setting.enabled?tr("Yes"):tr("No")));
     }
     text += QLatin1String("<br/>");
     ui.selectedSettingsTextEdit->setText(text);

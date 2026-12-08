@@ -30,7 +30,7 @@ SettingsDialog::SettingsDialog(const QString &title, LXQt::Settings *settings, K
     //addPage(daemon, QObject::tr("Daemon"), "system-run");
 
     ManageSavedSettings * savedSettings = new ManageSavedSettings(settings, config, this);
-    addPage(savedSettings, QObject::tr("Manage Saved Settings"), QStringLiteral("system-run"));
+    addPage(savedSettings, QObject::tr("Manage Profiles"), QStringLiteral("system-run"));
 
     connect(this, &LXQt::ConfigDialog::clicked, [=] (QDialogButtonBox::StandardButton button) {
         if(button == QDialogButtonBox::Apply) {
