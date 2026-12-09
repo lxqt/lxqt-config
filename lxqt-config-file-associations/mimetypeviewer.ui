@@ -334,7 +334,7 @@
              <property name="title">
               <string>Web Browser</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_2">
+             <layout class="QGridLayout" name="gridLayout_2" columnstretch="1,0">
               <item row="0" column="0">
                <widget class="QFrame" name="browserLabelFrame">
                 <property name="frameShape">
@@ -394,7 +394,7 @@
                 </layout>
                </widget>
               </item>
-              <item row="1" column="0" alignment="Qt::AlignRight">
+              <item row="0" column="1" alignment="Qt::AlignRight">
                <widget class="QPushButton" name="chooseBrowserButton">
                 <property name="text">
                  <string>Choose...</string>
@@ -409,7 +409,7 @@
              <property name="title">
               <string>Email Client</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_3">
+             <layout class="QGridLayout" name="gridLayout_3" columnstretch="1,0">
               <item row="0" column="0">
                <widget class="QFrame" name="emailClientLabelFrame">
                 <property name="frameShape">
@@ -469,7 +469,7 @@
                 </layout>
                </widget>
               </item>
-              <item row="1" column="0" alignment="Qt::AlignRight">
+              <item row="0" column="1" alignment="Qt::AlignRight">
                <widget class="QPushButton" name="chooseEmailClientButton">
                 <property name="text">
                  <string>Choose...</string>
@@ -484,7 +484,7 @@
              <property name="title">
               <string>File Manager</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_4">
+             <layout class="QGridLayout" name="gridLayout_4" columnstretch="1,0">
               <item row="0" column="0">
                <widget class="QFrame" name="fileManagerLabelFrame">
                 <property name="frameShape">
@@ -544,7 +544,7 @@
                 </layout>
                </widget>
               </item>
-              <item row="1" column="0" alignment="Qt::AlignRight">
+              <item row="0" column="1" alignment="Qt::AlignRight">
                <widget class="QPushButton" name="chooseFileManagerButton">
                 <property name="text">
                  <string>Choose...</string>
