@@ -29,7 +29,6 @@
 
 Q_DECLARE_METATYPE(MonitorSavedSettings)
 
-
 ManageSavedSettings::ManageSavedSettings(LXQt::Settings * applicationSettings, KScreen::ConfigPtr config, QWidget * parent):
     QDialog(parent)
 {
@@ -47,7 +46,6 @@ ManageSavedSettings::ManageSavedSettings(LXQt::Settings * applicationSettings, K
     loadSettings();
 }
 
-
 void ManageSavedSettings::showSelectedConfig()
 {
     QListWidgetItem * currItem = ui.allConfigs->currentItem();
@@ -61,30 +59,29 @@ void ManageSavedSettings::showSelectedConfig()
         if(! setting.connected )
             continue;
         text += QStringLiteral("<b>%1:</b><br/>").arg(setting.name);
-        text += QStringLiteral("&nbsp;Mode: %1x%2<br/>").arg(setting.currentModeWidth).arg(setting.currentModeHeight);
-        text += QStringLiteral("&nbsp;Rate: %1 Hz<br/>").arg(setting.currentModeRate);
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Mode: %1x%2").arg(setting.currentModeWidth).arg(setting.currentModeHeight));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rate: %1 Hz").arg(setting.currentModeRate));
         switch(setting.rotation) {
         case KScreen::Output::Rotation::None:
-            text += QStringLiteral("&nbsp;Rotation: %1<br/>").arg(tr("None"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("None")));
             break;
         case KScreen::Output::Rotation::Left:
-            text += QStringLiteral("&nbsp;Rotation: %1<br/>").arg(tr("Left"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("Left")));
             break;
         case KScreen::Output::Rotation::Inverted:
-            text += QStringLiteral("&nbsp;Rotation: %1<br/>").arg(tr("Inverted"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("Inverted")));
             break;
         case KScreen::Output::Rotation::Right:
-            text += QStringLiteral("&nbsp;Rotation: %1<br/>").arg(tr("Right"));
+            text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rotation: %1").arg(tr("Right")));
             break;
         }
-        text += QStringLiteral("&nbsp;Position: %1x%2<br/>").arg(setting.xPos).arg(setting.yPos);
-        text += QStringLiteral("&nbsp;Primary: %1<br/>").arg(setting.primary?tr("True"):tr("False"));
-        text += QStringLiteral("&nbsp;Enabled: %1<br/>").arg(setting.enabled?tr("True"):tr("False"));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Position: %1x%2").arg(setting.xPos).arg(setting.yPos));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Primary: %1").arg(setting.primary?tr("Yes"):tr("No")));
+        text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Enabled: %1").arg(setting.enabled?tr("Yes"):tr("No")));
     }
     text += QLatin1String("<br/>");
     ui.selectedSettingsTextEdit->setText(text);
 }
-
 
 bool ManageSavedSettings::isHardwareCompatible(const MonitorSavedSettings &settings)
 {
@@ -138,7 +135,7 @@ void ManageSavedSettings::onRenameItem()
     QVariant v = ui.allConfigs->currentItem()->data(Qt::UserRole);
     MonitorSavedSettings obj = v.value<MonitorSavedSettings>();
     bool ok;
-    QString configName = QInputDialog::getText(this, tr("Name"), tr("Name:"),
+    QString configName = QInputDialog::getText(this, tr("Rename"), tr("Name:"),
                          QLineEdit::Normal,
                          obj.name, &ok);
     if (!ok || configName.isEmpty())
@@ -172,16 +169,14 @@ void ManageSavedSettings::onApplyItem()
     MonitorSavedSettings settings = v.value<MonitorSavedSettings>();
 
     if (!isHardwareCompatible(settings)) {
-        QMessageBox::information(this, tr("Settings Activation Failed"),
-                                 tr("Selected settings cannot be applied with currently active monitors.\n\n"
+        QMessageBox::information(this, tr("Profile Activation Failed"),
+                                 tr("The selected profile cannot be applied with currently active monitors.\n\n"
                                     "Please choose from the highlighted configurations."));
         return;
     }
 
     applySettings(config, settings.monitors);
 }
-
-
 
 void ManageSavedSettings::loadSettings()
 {

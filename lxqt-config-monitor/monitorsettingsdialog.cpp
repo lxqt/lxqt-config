@@ -278,7 +278,7 @@ void MonitorSettingsDialog::showSettingsDialog()
 
     LXQt::Settings settings(QString::fromLocal8Bit(configName));
 
-    SettingsDialog settingsDialog(tr("Advanced settings"), &settings, mConfig, this);
+    SettingsDialog settingsDialog(tr("Profiles"), &settings, mConfig, this);
     settingsDialog.exec();
 }
 

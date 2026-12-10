@@ -14,8 +14,7 @@
    <string>Monitor Settings</string>
   </property>
   <property name="windowIcon">
-   <iconset theme="preferences-desktop-display">
-    <normaloff>.</normaloff>.</iconset>
+   <iconset theme="preferences-desktop-display"/>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -67,11 +66,10 @@
      <item>
       <widget class="QToolButton" name="settingsButton">
        <property name="text">
-        <string>Settings</string>
+        <string>Profiles</string>
        </property>
        <property name="icon">
-        <iconset theme="preferences-system">
-         <normaloff>.</normaloff>.</iconset>
+        <iconset theme="preferences-system"/>
        </property>
        <property name="toolButtonStyle">
         <enum>Qt::ToolButtonTextBesideIcon</enum>
