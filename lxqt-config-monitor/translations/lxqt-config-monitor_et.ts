@@ -9,6 +9,11 @@
         <translation>Kiirvalikud</translation>
     </message>
     <message>
+        <location filename="../fastmenu.ui" line="35"/>
+        <source>Select...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../fastmenu.ui" line="40"/>
         <source> ❶ ❷ Extended view</source>
         <translation> ❶ ❷ Laiendatud vaade</translation>
@@ -32,26 +37,24 @@
 <context>
     <name>LoadSettings</name>
     <message>
-        <location filename="../loadsettings.cpp" line="97"/>
+        <location filename="../loadsettings.cpp" line="92"/>
         <source>Default monitor settings applied.</source>
         <translation>Kasutusel on monitori vaikimisi seadistused.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="98"/>
+        <location filename="../loadsettings.cpp" line="93"/>
         <source>Adjust your screens with LXQt Monitor Settings.</source>
         <translation>Seadista oma monitore LXQt monitoride seadistajaga.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="107"/>
+        <location filename="../loadsettings.cpp" line="103"/>
         <source>lxqt-config-monitor: Settings applied.</source>
         <translation>lxqt-config-monitor: seadistused on kasutusele võetud.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="109"/>
-        <source>lxqt-config-monitor: Settings not applied.
-If this is a Wayland compositor, you could try kanshi to configure your monitor(s).</source>
-        <translation>lxqt-config-monitor: seadistused pole kasutusele võetud.
-Kui kasutad komposiitorina Waylandi, siis proovi monitori(de) seadistamiseks rakendust kanshi.</translation>
+        <location filename="../loadsettings.cpp" line="105"/>
+        <source>lxqt-config-monitor: Settings not applied.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,11 +66,12 @@ Kui kasutad komposiitorina Waylandi, siis proovi monitori(de) seadistamiseks rak
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
-        <source>Saved settings</source>
-        <translation>Salvestatud seadistused</translation>
+        <source>Saved profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
+        <location filename="../managesavedsettings.cpp" line="138"/>
         <source>Rename</source>
         <translation>Anna uus nimi</translation>
     </message>
@@ -77,60 +81,86 @@ Kui kasutad komposiitorina Waylandi, siis proovi monitori(de) seadistamiseks rak
         <translation>Kustuta</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="67"/>
+        <location filename="../managesavedsettings.cpp" line="62"/>
+        <source>Mode: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="63"/>
+        <source>Rate: %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="66"/>
         <source>None</source>
         <translation>Puudub</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="70"/>
+        <location filename="../managesavedsettings.cpp" line="66"/>
+        <location filename="../managesavedsettings.cpp" line="69"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
+        <source>Rotation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="69"/>
         <source>Left</source>
         <translation>Vasakul</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="73"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
         <source>Inverted</source>
         <translation>Pööratud</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="76"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Right</source>
         <translation>Paremal</translation>
     </message>
     <message>
+        <location filename="../managesavedsettings.cpp" line="78"/>
+        <source>Position: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <source>Primary: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>True</source>
-        <translation>Jah</translation>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <location filename="../managesavedsettings.cpp" line="80"/>
+        <source>No</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>False</source>
-        <translation>Ei</translation>
+        <source>Enabled: %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name</source>
-        <translation>Nimi</translation>
+        <location filename="../managesavedsettings.cpp" line="172"/>
+        <source>Profile Activation Failed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name:</source>
-        <translation>Nimi:</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="176"/>
-        <source>Settings Activation Failed</source>
-        <translation>Seadistuste töölepanek ei õnnestunud</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="177"/>
-        <source>Selected settings cannot be applied with currently active monitors.
+        <location filename="../managesavedsettings.cpp" line="173"/>
+        <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation>Valitud seadistusi ei saa rakendada hetkel kasutatavate monitoride puhul.
-
-Palun vali vaid esiletõstetud võimaluste seast.</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="138"/>
+        <source>Name:</source>
+        <translation>Nimi:</translation>
     </message>
 </context>
 <context>
@@ -149,17 +179,18 @@ Palun vali vaid esiletõstetud võimaluste seast.</translation>
         <translation>Ekraanide seadistused</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.ui" line="70"/>
-        <source>Settings</source>
-        <translation>Seadistused</translation>
+        <location filename="../monitorsettingsdialog.ui" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="281"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="68"/>
+        <location filename="../monitorsettingsdialog.cpp" line="65"/>
         <source>Platform Unsupported</source>
         <translation>See platvorm ei ole toetatud</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="66"/>
         <source>LXQt monitor settings are currently unsupported under this wayland compositor.
 
 You can configure your monitor(s) with kanshi.</source>
@@ -168,19 +199,14 @@ You can configure your monitor(s) with kanshi.</source>
 Oma monitore saad hetkel hallata kanshi abil.</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="124"/>
+        <location filename="../monitorsettingsdialog.cpp" line="119"/>
         <source>Fast Menu</source>
         <translation>Kiirmenüü</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="128"/>
+        <location filename="../monitorsettingsdialog.cpp" line="123"/>
         <source>Set position</source>
         <translation>Seadista asukohta</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="256"/>
-        <source>Advanced settings</source>
-        <translation>Lisaseadistused</translation>
     </message>
 </context>
 <context>
@@ -191,17 +217,17 @@ Oma monitore saad hetkel hallata kanshi abil.</translation>
         <translation>Seadista</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="64"/>
+        <location filename="../monitorwidget.ui" line="84"/>
         <source> (x)</source>
         <translation> (x)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="80"/>
+        <location filename="../monitorwidget.ui" line="100"/>
         <source> (y)</source>
         <translation> (y)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="36"/>
+        <location filename="../monitorwidget.ui" line="48"/>
         <source>Resolution:</source>
         <translation>Lahutusvõime:</translation>
     </message>
@@ -211,104 +237,113 @@ Oma monitore saad hetkel hallata kanshi abil.</translation>
         <translation>Kasuta seda ekraani</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="49"/>
+        <location filename="../monitorwidget.ui" line="35"/>
         <source>This is my primary display</source>
         <translation>See on minu esmane ekraan</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="54"/>
+        <location filename="../monitorwidget.ui" line="40"/>
         <source>This screen extends another display</source>
         <translation>See ekraan laieneb teisele monitorile</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="125"/>
-        <source>Advanced</source>
-        <translation>Lisaseadistused</translation>
-    </message>
-    <message>
-        <location filename="../monitorwidget.ui" line="143"/>
+        <location filename="../monitorwidget.ui" line="58"/>
         <source>Refresh rate:</source>
         <translation>Värskendamissagedus:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="133"/>
+        <location filename="../monitorwidget.ui" line="75"/>
+        <source>Position:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="118"/>
         <source>Rotation:</source>
         <translation>Suund:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="176"/>
+        <location filename="../monitorwidget.ui" line="128"/>
+        <source>Scale:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="168"/>
         <source>Info</source>
         <translation>Seadme teave</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="182"/>
+        <location filename="../monitorwidget.ui" line="174"/>
         <source>Display information</source>
         <translation>Ekraani teave</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="129"/>
+        <location filename="../monitorwidget.cpp" line="121"/>
+        <location filename="../monitorwidget.cpp" line="130"/>
         <source>Name: %1
 </source>
         <translation>Nimi: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="130"/>
+        <location filename="../monitorwidget.cpp" line="122"/>
+        <location filename="../monitorwidget.cpp" line="131"/>
         <source>Vendor: %1
 </source>
         <translation>Tootja: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="131"/>
+        <location filename="../monitorwidget.cpp" line="123"/>
+        <location filename="../monitorwidget.cpp" line="132"/>
         <source>Serial: %1
 </source>
         <translation>Seerianumber: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="132"/>
+        <location filename="../monitorwidget.cpp" line="124"/>
+        <location filename="../monitorwidget.cpp" line="133"/>
         <source>Display size: %1cm x %2cm
 </source>
         <translation>Ekraani mõõdud: %1cm x %2cm
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="133"/>
+        <location filename="../monitorwidget.cpp" line="125"/>
         <source>Serial number: %1
 </source>
         <translation>Seerianumber: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="134"/>
+        <location filename="../monitorwidget.cpp" line="126"/>
         <source>EISA device ID: %1
 </source>
         <translation>Seadme EISA ID: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="155"/>
+        <location filename="../monitorwidget.cpp" line="165"/>
         <source>None</source>
         <translation>Puudub</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="156"/>
+        <location filename="../monitorwidget.cpp" line="166"/>
         <source>Left</source>
         <translation>Vasakul</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="157"/>
+        <location filename="../monitorwidget.cpp" line="167"/>
         <source>Right</source>
         <translation>Paremal</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="158"/>
+        <location filename="../monitorwidget.cpp" line="168"/>
         <source>Inverted</source>
         <translation>Pööratud</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="248"/>
+        <location filename="../monitorwidget.cpp" line="269"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
     </message>
@@ -317,8 +352,8 @@ Oma monitore saad hetkel hallata kanshi abil.</translation>
     <name>QObject</name>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
-        <source>Manage Saved Settings</source>
-        <translation>Halda salvestatud seadistusi</translation>
+        <source>Manage Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

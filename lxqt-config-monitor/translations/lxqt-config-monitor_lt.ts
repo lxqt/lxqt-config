@@ -9,6 +9,11 @@
         <translation>Greitosios parinktys</translation>
     </message>
     <message>
+        <location filename="../fastmenu.ui" line="35"/>
+        <source>Select...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../fastmenu.ui" line="40"/>
         <source> ❶ ❷ Extended view</source>
         <translation> ❶ ❷ Išplėstas rodinys</translation>
@@ -32,26 +37,24 @@
 <context>
     <name>LoadSettings</name>
     <message>
-        <location filename="../loadsettings.cpp" line="97"/>
+        <location filename="../loadsettings.cpp" line="92"/>
         <source>Default monitor settings applied.</source>
         <translation>Pritaikyti numatytieji monitoriaus nustatymai.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="98"/>
+        <location filename="../loadsettings.cpp" line="93"/>
         <source>Adjust your screens with LXQt Monitor Settings.</source>
         <translation>Derinkite ekranus naudodami LXQt monitoriaus nustatymus.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="107"/>
+        <location filename="../loadsettings.cpp" line="103"/>
         <source>lxqt-config-monitor: Settings applied.</source>
         <translation>lxqt-config-monitor: Nustatymai pritaikyti.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="109"/>
-        <source>lxqt-config-monitor: Settings not applied.
-If this is a Wayland compositor, you could try kanshi to configure your monitor(s).</source>
-        <translation>lxqt-config-monitor: Nustatymai nepritaikyti.
-Jeigu tai yra „Wayland“ tvarkytojas, galite pabandyti konfigūruoti monitorių(-us) naudojant kanshi.</translation>
+        <location filename="../loadsettings.cpp" line="105"/>
+        <source>lxqt-config-monitor: Settings not applied.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,11 +66,12 @@ Jeigu tai yra „Wayland“ tvarkytojas, galite pabandyti konfigūruoti monitori
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
-        <source>Saved settings</source>
-        <translation>Įrašyti nustatymai</translation>
+        <source>Saved profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
+        <location filename="../managesavedsettings.cpp" line="138"/>
         <source>Rename</source>
         <translation>Pervadinti</translation>
     </message>
@@ -77,60 +81,86 @@ Jeigu tai yra „Wayland“ tvarkytojas, galite pabandyti konfigūruoti monitori
         <translation>Ištrinti</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="67"/>
+        <location filename="../managesavedsettings.cpp" line="62"/>
+        <source>Mode: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="63"/>
+        <source>Rate: %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="66"/>
         <source>None</source>
         <translation>Nėra</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="70"/>
+        <location filename="../managesavedsettings.cpp" line="66"/>
+        <location filename="../managesavedsettings.cpp" line="69"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
+        <source>Rotation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="69"/>
         <source>Left</source>
         <translation>Kairėn</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="73"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
         <source>Inverted</source>
         <translation>Invertuotas</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="76"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Right</source>
         <translation>Dešinėn</translation>
     </message>
     <message>
+        <location filename="../managesavedsettings.cpp" line="78"/>
+        <source>Position: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <source>Primary: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>True</source>
-        <translation>Tiesa</translation>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <location filename="../managesavedsettings.cpp" line="80"/>
+        <source>No</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>False</source>
-        <translation>Netiesa</translation>
+        <source>Enabled: %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name</source>
-        <translation>Pavadinimas</translation>
+        <location filename="../managesavedsettings.cpp" line="172"/>
+        <source>Profile Activation Failed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name:</source>
-        <translation>Pavadinimas:</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="176"/>
-        <source>Settings Activation Failed</source>
-        <translation>Nepavyko aktyvinti nustatymų</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="177"/>
-        <source>Selected settings cannot be applied with currently active monitors.
+        <location filename="../managesavedsettings.cpp" line="173"/>
+        <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation>Pasirinkti nustatymai negali būti pritaikyti naudojant šiuo metu aktyvius monitorius.
-
-Pasirinkite kurią nors iš paryškintų konfigūracijų.</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="138"/>
+        <source>Name:</source>
+        <translation>Pavadinimas:</translation>
     </message>
 </context>
 <context>
@@ -149,17 +179,18 @@ Pasirinkite kurią nors iš paryškintų konfigūracijų.</translation>
         <translation>Monitoriaus nustatymai</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.ui" line="70"/>
-        <source>Settings</source>
-        <translation>Nustatymai</translation>
+        <location filename="../monitorsettingsdialog.ui" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="281"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="68"/>
+        <location filename="../monitorsettingsdialog.cpp" line="65"/>
         <source>Platform Unsupported</source>
         <translation>Platforma nepalaikoma</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="66"/>
         <source>LXQt monitor settings are currently unsupported under this wayland compositor.
 
 You can configure your monitor(s) with kanshi.</source>
@@ -168,19 +199,14 @@ You can configure your monitor(s) with kanshi.</source>
 Galite konfigūruoti monitorių(-ius) naudodami kanshi.</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="124"/>
+        <location filename="../monitorsettingsdialog.cpp" line="119"/>
         <source>Fast Menu</source>
         <translation>Greitasis meniu</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="128"/>
+        <location filename="../monitorsettingsdialog.cpp" line="123"/>
         <source>Set position</source>
         <translation>Nustatyti poziciją</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="256"/>
-        <source>Advanced settings</source>
-        <translation>Išplėstiniai nustatymai</translation>
     </message>
 </context>
 <context>
@@ -191,17 +217,17 @@ Galite konfigūruoti monitorių(-ius) naudodami kanshi.</translation>
         <translation>Sąranka</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="64"/>
+        <location filename="../monitorwidget.ui" line="84"/>
         <source> (x)</source>
         <translation> (x)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="80"/>
+        <location filename="../monitorwidget.ui" line="100"/>
         <source> (y)</source>
         <translation> (y)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="36"/>
+        <location filename="../monitorwidget.ui" line="48"/>
         <source>Resolution:</source>
         <translation>Raiška:</translation>
     </message>
@@ -211,104 +237,113 @@ Galite konfigūruoti monitorių(-ius) naudodami kanshi.</translation>
         <translation>Įjungti šį ekraną</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="49"/>
+        <location filename="../monitorwidget.ui" line="35"/>
         <source>This is my primary display</source>
         <translation>Tai yra mano pirminis ekranas</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="54"/>
+        <location filename="../monitorwidget.ui" line="40"/>
         <source>This screen extends another display</source>
         <translation>Šis ekranas išplėčia kitą ekraną</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="125"/>
-        <source>Advanced</source>
-        <translation>Išplėstiniai</translation>
-    </message>
-    <message>
-        <location filename="../monitorwidget.ui" line="143"/>
+        <location filename="../monitorwidget.ui" line="58"/>
         <source>Refresh rate:</source>
         <translation>Atnaujinimo dažnis:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="133"/>
+        <location filename="../monitorwidget.ui" line="75"/>
+        <source>Position:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="118"/>
         <source>Rotation:</source>
         <translation>Pasukimas:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="176"/>
+        <location filename="../monitorwidget.ui" line="128"/>
+        <source>Scale:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="168"/>
         <source>Info</source>
         <translation>Informacija</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="182"/>
+        <location filename="../monitorwidget.ui" line="174"/>
         <source>Display information</source>
         <translation>Ekrano informacija</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="129"/>
+        <location filename="../monitorwidget.cpp" line="121"/>
+        <location filename="../monitorwidget.cpp" line="130"/>
         <source>Name: %1
 </source>
         <translation>Pavadinimas: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="130"/>
+        <location filename="../monitorwidget.cpp" line="122"/>
+        <location filename="../monitorwidget.cpp" line="131"/>
         <source>Vendor: %1
 </source>
         <translation>Pardavėjas: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="131"/>
+        <location filename="../monitorwidget.cpp" line="123"/>
+        <location filename="../monitorwidget.cpp" line="132"/>
         <source>Serial: %1
 </source>
         <translation>Numeris: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="132"/>
+        <location filename="../monitorwidget.cpp" line="124"/>
+        <location filename="../monitorwidget.cpp" line="133"/>
         <source>Display size: %1cm x %2cm
 </source>
         <translation>Ekrano dydis: %1cm x %2cm
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="133"/>
+        <location filename="../monitorwidget.cpp" line="125"/>
         <source>Serial number: %1
 </source>
         <translation>Serijos numeris: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="134"/>
+        <location filename="../monitorwidget.cpp" line="126"/>
         <source>EISA device ID: %1
 </source>
         <translation>EISA įrenginio ID: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="155"/>
+        <location filename="../monitorwidget.cpp" line="165"/>
         <source>None</source>
         <translation>Nėra</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="156"/>
+        <location filename="../monitorwidget.cpp" line="166"/>
         <source>Left</source>
         <translation>Kairėn</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="157"/>
+        <location filename="../monitorwidget.cpp" line="167"/>
         <source>Right</source>
         <translation>Dešinėn</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="158"/>
+        <location filename="../monitorwidget.cpp" line="168"/>
         <source>Inverted</source>
         <translation>Invertuotas</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="248"/>
+        <location filename="../monitorwidget.cpp" line="269"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
     </message>
@@ -317,8 +352,8 @@ Galite konfigūruoti monitorių(-ius) naudodami kanshi.</translation>
     <name>QObject</name>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
-        <source>Manage Saved Settings</source>
-        <translation>Tvarkyti įrašytus nustatymus</translation>
+        <source>Manage Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

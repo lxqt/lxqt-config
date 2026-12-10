@@ -9,6 +9,11 @@
         <translation>빠른 옵션</translation>
     </message>
     <message>
+        <location filename="../fastmenu.ui" line="35"/>
+        <source>Select...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../fastmenu.ui" line="40"/>
         <source> ❶ ❷ Extended view</source>
         <translation> ❶ ❷ 확장 보기</translation>
@@ -32,26 +37,24 @@
 <context>
     <name>LoadSettings</name>
     <message>
-        <location filename="../loadsettings.cpp" line="97"/>
+        <location filename="../loadsettings.cpp" line="92"/>
         <source>Default monitor settings applied.</source>
         <translation>기본 모니터 설정이 적용되었습니다.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="98"/>
+        <location filename="../loadsettings.cpp" line="93"/>
         <source>Adjust your screens with LXQt Monitor Settings.</source>
         <translation>LXQt 모니터 설정으로 사용자의 화면을 조정합니다.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="107"/>
+        <location filename="../loadsettings.cpp" line="103"/>
         <source>lxqt-config-monitor: Settings applied.</source>
         <translation>lxqt-config-monitor: 설정이 적용되었습니다.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="109"/>
-        <source>lxqt-config-monitor: Settings not applied.
-If this is a Wayland compositor, you could try kanshi to configure your monitor(s).</source>
-        <translation>lxqt-config-monitor: 설정이 적용되지 않았습니다.
-Wayland 컴포지터인 경우, kanshi를 사용하여 사용자의 모니터를 구성할 수 있습니다.</translation>
+        <location filename="../loadsettings.cpp" line="105"/>
+        <source>lxqt-config-monitor: Settings not applied.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,11 +66,12 @@ Wayland 컴포지터인 경우, kanshi를 사용하여 사용자의 모니터를
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
-        <source>Saved settings</source>
-        <translation>설정 저장됨</translation>
+        <source>Saved profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
+        <location filename="../managesavedsettings.cpp" line="138"/>
         <source>Rename</source>
         <translation>이름변경</translation>
     </message>
@@ -77,60 +81,86 @@ Wayland 컴포지터인 경우, kanshi를 사용하여 사용자의 모니터를
         <translation>삭제</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="67"/>
+        <location filename="../managesavedsettings.cpp" line="62"/>
+        <source>Mode: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="63"/>
+        <source>Rate: %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="66"/>
         <source>None</source>
         <translation>없음</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="70"/>
+        <location filename="../managesavedsettings.cpp" line="66"/>
+        <location filename="../managesavedsettings.cpp" line="69"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
+        <source>Rotation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="69"/>
         <source>Left</source>
         <translation>왼쪽</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="73"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
         <source>Inverted</source>
         <translation>반전됨</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="76"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Right</source>
         <translation>오른쪽</translation>
     </message>
     <message>
+        <location filename="../managesavedsettings.cpp" line="78"/>
+        <source>Position: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <source>Primary: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>True</source>
-        <translation>참</translation>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <location filename="../managesavedsettings.cpp" line="80"/>
+        <source>No</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>False</source>
-        <translation>거짓</translation>
+        <source>Enabled: %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name</source>
-        <translation>이름</translation>
+        <location filename="../managesavedsettings.cpp" line="172"/>
+        <source>Profile Activation Failed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name:</source>
-        <translation>이름:</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="176"/>
-        <source>Settings Activation Failed</source>
-        <translation>설정 활성화에 실패했습니다</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="177"/>
-        <source>Selected settings cannot be applied with currently active monitors.
+        <location filename="../managesavedsettings.cpp" line="173"/>
+        <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation>선택된 설정은 현재 활성화된 모니터에 적용할 수 없습니다.
-
-강조표시된 구성에서 선택해 주세요.</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="138"/>
+        <source>Name:</source>
+        <translation>이름:</translation>
     </message>
 </context>
 <context>
@@ -149,17 +179,18 @@ Please choose from the highlighted configurations.</source>
         <translation>모니터 설정</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.ui" line="70"/>
-        <source>Settings</source>
-        <translation>설정</translation>
+        <location filename="../monitorsettingsdialog.ui" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="281"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="68"/>
+        <location filename="../monitorsettingsdialog.cpp" line="65"/>
         <source>Platform Unsupported</source>
         <translation>지원되지 않는 플랫폼</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="66"/>
         <source>LXQt monitor settings are currently unsupported under this wayland compositor.
 
 You can configure your monitor(s) with kanshi.</source>
@@ -168,19 +199,14 @@ You can configure your monitor(s) with kanshi.</source>
 kanshi로 모니터를 구성할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="124"/>
+        <location filename="../monitorsettingsdialog.cpp" line="119"/>
         <source>Fast Menu</source>
         <translation>빠른 메뉴</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="128"/>
+        <location filename="../monitorsettingsdialog.cpp" line="123"/>
         <source>Set position</source>
         <translation>위치 지정</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="256"/>
-        <source>Advanced settings</source>
-        <translation>고급 설정</translation>
     </message>
 </context>
 <context>
@@ -191,17 +217,17 @@ kanshi로 모니터를 구성할 수 있습니다.</translation>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="64"/>
+        <location filename="../monitorwidget.ui" line="84"/>
         <source> (x)</source>
         <translation> (x)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="80"/>
+        <location filename="../monitorwidget.ui" line="100"/>
         <source> (y)</source>
         <translation> (y)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="36"/>
+        <location filename="../monitorwidget.ui" line="48"/>
         <source>Resolution:</source>
         <translation>해상도:</translation>
     </message>
@@ -211,104 +237,113 @@ kanshi로 모니터를 구성할 수 있습니다.</translation>
         <translation>이 디스플레이 활성화</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="49"/>
+        <location filename="../monitorwidget.ui" line="35"/>
         <source>This is my primary display</source>
         <translation>이것이 내 기본 디스플레이입니다</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="54"/>
+        <location filename="../monitorwidget.ui" line="40"/>
         <source>This screen extends another display</source>
         <translation>이 화면은 다른 디스플레이를 확장합니다</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="125"/>
-        <source>Advanced</source>
-        <translation>고급</translation>
-    </message>
-    <message>
-        <location filename="../monitorwidget.ui" line="143"/>
+        <location filename="../monitorwidget.ui" line="58"/>
         <source>Refresh rate:</source>
         <translation>재생 빈도:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="133"/>
+        <location filename="../monitorwidget.ui" line="75"/>
+        <source>Position:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="118"/>
         <source>Rotation:</source>
         <translation>회전:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="176"/>
+        <location filename="../monitorwidget.ui" line="128"/>
+        <source>Scale:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="168"/>
         <source>Info</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="182"/>
+        <location filename="../monitorwidget.ui" line="174"/>
         <source>Display information</source>
         <translation>디스플레이 정보</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="129"/>
+        <location filename="../monitorwidget.cpp" line="121"/>
+        <location filename="../monitorwidget.cpp" line="130"/>
         <source>Name: %1
 </source>
         <translation>이름: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="130"/>
+        <location filename="../monitorwidget.cpp" line="122"/>
+        <location filename="../monitorwidget.cpp" line="131"/>
         <source>Vendor: %1
 </source>
         <translation>제조사: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="131"/>
+        <location filename="../monitorwidget.cpp" line="123"/>
+        <location filename="../monitorwidget.cpp" line="132"/>
         <source>Serial: %1
 </source>
         <translation>시리얼: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="132"/>
+        <location filename="../monitorwidget.cpp" line="124"/>
+        <location filename="../monitorwidget.cpp" line="133"/>
         <source>Display size: %1cm x %2cm
 </source>
         <translation>디스플레이 크기: %1cm x %2cm
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="133"/>
+        <location filename="../monitorwidget.cpp" line="125"/>
         <source>Serial number: %1
 </source>
         <translation>일련 번호: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="134"/>
+        <location filename="../monitorwidget.cpp" line="126"/>
         <source>EISA device ID: %1
 </source>
         <translation>EISA 장치 ID: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="155"/>
+        <location filename="../monitorwidget.cpp" line="165"/>
         <source>None</source>
         <translation>없음</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="156"/>
+        <location filename="../monitorwidget.cpp" line="166"/>
         <source>Left</source>
         <translation>왼쪽</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="157"/>
+        <location filename="../monitorwidget.cpp" line="167"/>
         <source>Right</source>
         <translation>오른쪽</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="158"/>
+        <location filename="../monitorwidget.cpp" line="168"/>
         <source>Inverted</source>
         <translation>반전됨</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="248"/>
+        <location filename="../monitorwidget.cpp" line="269"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
     </message>
@@ -317,8 +352,8 @@ kanshi로 모니터를 구성할 수 있습니다.</translation>
     <name>QObject</name>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
-        <source>Manage Saved Settings</source>
-        <translation>저장된 설정 관리</translation>
+        <source>Manage Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
