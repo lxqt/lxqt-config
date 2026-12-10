@@ -64,18 +64,12 @@
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <item>
-      <widget class="QToolButton" name="settingsButton">
+      <widget class="QPushButton" name="settingsButton">
        <property name="text">
         <string>Profiles</string>
        </property>
        <property name="icon">
         <iconset theme="preferences-system"/>
-       </property>
-       <property name="toolButtonStyle">
-        <enum>Qt::ToolButtonTextBesideIcon</enum>
-       </property>
-       <property name="autoRaise">
-        <bool>false</bool>
        </property>
       </widget>
      </item>

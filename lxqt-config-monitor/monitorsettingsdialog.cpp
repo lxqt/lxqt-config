@@ -85,7 +85,7 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
 
     });
 
-    connect(ui.settingsButton, &QToolButton::clicked, this, &MonitorSettingsDialog::showSettingsDialog);
+    connect(ui.settingsButton, &QPushButton::clicked, this, &MonitorSettingsDialog::showSettingsDialog);
 
     // also make sure that widgets are shown completely (a Qt bug under Wayland?)
     LXQt::Settings settings(QStringLiteral("lxqt-config-monitor"));
@@ -116,11 +116,11 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
             fastMenu = new FastMenu(config, this);
             // Queued, as a rejected change replaces the fast menu while it is emitting.
             connect(fastMenu, &FastMenu::applyRequested, this, [this] { applyConfiguration(false); }, Qt::QueuedConnection);
-            ui.monitorList->addItem(tr("Fast Menu"));
+            ui.monitorList->addItem(tr("Fast Options"));
             ui.stackedWidget->addWidget(fastMenu);
 
             monitorPicture = new MonitorPictureDialog(config, this);
-            ui.monitorList->addItem(tr("Set position"));
+            ui.monitorList->addItem(tr("Set Position"));
             ui.stackedWidget->addWidget(monitorPicture);
             break;
         }
