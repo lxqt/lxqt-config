@@ -183,23 +183,7 @@ MonitorWidget::MonitorWidget(KScreen::OutputPtr output, KScreen::ConfigPtr confi
         break;
     }
 
-    connect(ui.enabledCheckbox, &QCheckBox::toggled, this, [this](bool enabled) {
-        ui.resolutionLabel->setEnabled(enabled);
-        ui.resolutionCombo->setEnabled(enabled);
-        ui.behaviorCombo->setEnabled(enabled);
-        ui.positionLabel->setEnabled(enabled);
-        ui.xPosSpinBox->setEnabled(enabled);
-        ui.yPosSpinBox->setEnabled(enabled);
-        ui.orientationLabel->setEnabled(enabled);
-        ui.orientationCombo->setEnabled(enabled);
-        ui.rateLabel->setEnabled(enabled);
-        ui.rateCombo->setEnabled(enabled);
-        ui.scaleLabel->setEnabled(enabled);
-        ui.scaleSpinBox->setEnabled(enabled);
-    });
-
-    //ui.enabledCheckbox->toggled(ui.enabledCheckbox->isChecked());
-
+    connect(ui.enabledCheckbox,  &QCheckBox::toggled,             this, &MonitorWidget::updateControls);
     connect(ui.enabledCheckbox,  &QCheckBox::toggled,             this, &MonitorWidget::onEnabledChanged);
     connect(ui.behaviorCombo,    &QComboBox::currentIndexChanged, this, &MonitorWidget::onBehaviorChanged);
     connect(ui.xPosSpinBox,      &QSpinBox::valueChanged,         this, &MonitorWidget::onPositionChanged);
@@ -246,11 +230,7 @@ void MonitorWidget::onOrientationChanged(int /* idx */)
 void MonitorWidget::onBehaviorChanged(int idx)
 {
     // Behavior should match the index of the selected element
-    // A single monitor has no position to set, see setOnlyMonitor().
-    const bool movable = idx == ExtendDisplay && ui.behaviorCombo->isEnabled();
-    ui.xPosSpinBox->setVisible(movable);
-    ui.yPosSpinBox->setVisible(movable);
-    ui.positionLabel->setVisible(movable);
+    updateControls();
 
     output->setPriority(idx == PrimaryDisplay ? 1 : 0);
     if(idx == PrimaryDisplay)
@@ -298,15 +278,37 @@ void MonitorWidget::updateRefreshRates()
 
 void MonitorWidget::setOnlyMonitor(bool isOnlyMonitor)
 {
+    mOnlyMonitor = isOnlyMonitor;
     ui.enabledCheckbox->setEnabled(!isOnlyMonitor);
-    ui.behaviorCombo->setEnabled(!isOnlyMonitor);
-    ui.positionLabel->setVisible(!isOnlyMonitor);
-    ui.xPosSpinBox->setVisible(!isOnlyMonitor);
-    ui.yPosSpinBox->setVisible(!isOnlyMonitor);
     if(isOnlyMonitor) {
         ui.xPosSpinBox->setValue(0);
         ui.yPosSpinBox->setValue(0);
     }
+    updateControls();
+}
+
+void MonitorWidget::updateControls()
+{
+    const bool enabled = ui.enabledCheckbox->isChecked();
+    // A single monitor has no position to set.
+    const bool movable = !mOnlyMonitor && ui.behaviorCombo->currentIndex() == ExtendDisplay;
+
+    ui.resolutionLabel->setEnabled(enabled);
+    ui.resolutionCombo->setEnabled(enabled);
+    ui.rateLabel->setEnabled(enabled);
+    ui.rateCombo->setEnabled(enabled);
+    ui.behaviorCombo->setEnabled(enabled && !mOnlyMonitor);
+    ui.positionLabel->setEnabled(enabled);
+    ui.xPosSpinBox->setEnabled(enabled);
+    ui.yPosSpinBox->setEnabled(enabled);
+    ui.orientationLabel->setEnabled(enabled);
+    ui.orientationCombo->setEnabled(enabled);
+    ui.scaleLabel->setEnabled(enabled);
+    ui.scaleSpinBox->setEnabled(enabled);
+
+    ui.positionLabel->setVisible(movable);
+    ui.xPosSpinBox->setVisible(movable);
+    ui.yPosSpinBox->setVisible(movable);
 }
 
 void MonitorWidget::onPrimaryOutputChanged(MonitorWidget *widget)

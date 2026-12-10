@@ -70,7 +70,10 @@ private Q_SLOTS:
     void onOrientationChanged(int);
 
 private:
+    void updateControls();
+
     Ui::MonitorWidget ui;
+    bool mOnlyMonitor = false;
 };
 
 #endif // _MONITORWIDGET_H_
