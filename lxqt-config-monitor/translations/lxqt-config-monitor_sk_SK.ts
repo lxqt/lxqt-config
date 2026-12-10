@@ -9,6 +9,11 @@
         <translation>Rýchle voľby</translation>
     </message>
     <message>
+        <location filename="../fastmenu.ui" line="35"/>
+        <source>Select...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../fastmenu.ui" line="40"/>
         <source> ❶ ❷ Extended view</source>
         <translation> ❶ ❷ Rozšírené zobrazenie</translation>
@@ -32,26 +37,24 @@
 <context>
     <name>LoadSettings</name>
     <message>
-        <location filename="../loadsettings.cpp" line="97"/>
+        <location filename="../loadsettings.cpp" line="92"/>
         <source>Default monitor settings applied.</source>
         <translation>Použité predvolené nastavenia monitora.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="98"/>
+        <location filename="../loadsettings.cpp" line="93"/>
         <source>Adjust your screens with LXQt Monitor Settings.</source>
         <translation>Upravte si obrazovky pomocou nastavení obrazovky LXQt.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="107"/>
+        <location filename="../loadsettings.cpp" line="103"/>
         <source>lxqt-config-monitor: Settings applied.</source>
         <translation>lxqt-config-monitor: Nastavenia sa použili.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="109"/>
-        <source>lxqt-config-monitor: Settings not applied.
-If this is a Wayland compositor, you could try kanshi to configure your monitor(s).</source>
-        <translation>lxqt-config-monitor: Nastavenia sa nepoužili.
-Ak je toto kompozitor Wayland, môžete vyskúšať nastavenie obrazoviek kanshi.</translation>
+        <location filename="../loadsettings.cpp" line="105"/>
+        <source>lxqt-config-monitor: Settings not applied.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,11 +66,12 @@ Ak je toto kompozitor Wayland, môžete vyskúšať nastavenie obrazoviek kanshi
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
-        <source>Saved settings</source>
-        <translation>Uloženie nastavenia</translation>
+        <source>Saved profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
+        <location filename="../managesavedsettings.cpp" line="138"/>
         <source>Rename</source>
         <translation>Premenovať</translation>
     </message>
@@ -77,60 +81,86 @@ Ak je toto kompozitor Wayland, môžete vyskúšať nastavenie obrazoviek kanshi
         <translation>Zmazať</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="67"/>
+        <location filename="../managesavedsettings.cpp" line="62"/>
+        <source>Mode: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="63"/>
+        <source>Rate: %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="66"/>
         <source>None</source>
         <translation>Žiadne</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="70"/>
+        <location filename="../managesavedsettings.cpp" line="66"/>
+        <location filename="../managesavedsettings.cpp" line="69"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
+        <source>Rotation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="69"/>
         <source>Left</source>
         <translation>Vľavo</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="73"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
         <source>Inverted</source>
         <translation>Otočený</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="76"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Right</source>
         <translation>Vpravo</translation>
     </message>
     <message>
+        <location filename="../managesavedsettings.cpp" line="78"/>
+        <source>Position: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <source>Primary: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>True</source>
-        <translation>Pravda</translation>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <location filename="../managesavedsettings.cpp" line="80"/>
+        <source>No</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>False</source>
-        <translation>Nepravda</translation>
+        <source>Enabled: %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name</source>
-        <translation>Názov</translation>
+        <location filename="../managesavedsettings.cpp" line="172"/>
+        <source>Profile Activation Failed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name:</source>
-        <translation>Názov:</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="176"/>
-        <source>Settings Activation Failed</source>
-        <translation>Aktivácia nastavení zlyhala</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="177"/>
-        <source>Selected settings cannot be applied with currently active monitors.
+        <location filename="../managesavedsettings.cpp" line="173"/>
+        <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation>Vybrané nastavenia nie je možné použiť pri aktuálne aktívnych monitoroch.
-
-Vyberte si zo zvýraznených konfigurácií.</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="138"/>
+        <source>Name:</source>
+        <translation>Názov:</translation>
     </message>
 </context>
 <context>
@@ -149,17 +179,18 @@ Vyberte si zo zvýraznených konfigurácií.</translation>
         <translation>Nastavenie obrazoviek</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.ui" line="70"/>
-        <source>Settings</source>
-        <translation>Nastavenie</translation>
+        <location filename="../monitorsettingsdialog.ui" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="281"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="68"/>
+        <location filename="../monitorsettingsdialog.cpp" line="65"/>
         <source>Platform Unsupported</source>
         <translation>Nepodporovaná platforma</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="66"/>
         <source>LXQt monitor settings are currently unsupported under this wayland compositor.
 
 You can configure your monitor(s) with kanshi.</source>
@@ -168,19 +199,14 @@ You can configure your monitor(s) with kanshi.</source>
 Monitory môžete nakonfigurovať pomocou kanshi.</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="124"/>
+        <location filename="../monitorsettingsdialog.cpp" line="119"/>
         <source>Fast Menu</source>
         <translation>Rýchla ponuka</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="128"/>
+        <location filename="../monitorsettingsdialog.cpp" line="123"/>
         <source>Set position</source>
         <translation>Nastaviť plochu</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="256"/>
-        <source>Advanced settings</source>
-        <translation>Pokročilé nastavenie</translation>
     </message>
 </context>
 <context>
@@ -191,17 +217,17 @@ Monitory môžete nakonfigurovať pomocou kanshi.</translation>
         <translation>Nastavenie</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="64"/>
+        <location filename="../monitorwidget.ui" line="84"/>
         <source> (x)</source>
         <translation> (x)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="80"/>
+        <location filename="../monitorwidget.ui" line="100"/>
         <source> (y)</source>
         <translation> (y)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="36"/>
+        <location filename="../monitorwidget.ui" line="48"/>
         <source>Resolution:</source>
         <translation>Rozlíšenie:</translation>
     </message>
@@ -211,104 +237,113 @@ Monitory môžete nakonfigurovať pomocou kanshi.</translation>
         <translation>Používať túto obrazovku</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="49"/>
+        <location filename="../monitorwidget.ui" line="35"/>
         <source>This is my primary display</source>
         <translation>Toto je hlavná obrazovka</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="54"/>
+        <location filename="../monitorwidget.ui" line="40"/>
         <source>This screen extends another display</source>
         <translation>Táto obrazovka rozširuje inú</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="125"/>
-        <source>Advanced</source>
-        <translation>Rozšírené nastavenia</translation>
-    </message>
-    <message>
-        <location filename="../monitorwidget.ui" line="143"/>
+        <location filename="../monitorwidget.ui" line="58"/>
         <source>Refresh rate:</source>
         <translation>Frekvencia obnovovania obrazu:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="133"/>
+        <location filename="../monitorwidget.ui" line="75"/>
+        <source>Position:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="118"/>
         <source>Rotation:</source>
         <translation>Otočenie:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="176"/>
+        <location filename="../monitorwidget.ui" line="128"/>
+        <source>Scale:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="168"/>
         <source>Info</source>
         <translation>Informácie</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="182"/>
+        <location filename="../monitorwidget.ui" line="174"/>
         <source>Display information</source>
         <translation>Informácie o obrazovke</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="129"/>
+        <location filename="../monitorwidget.cpp" line="121"/>
+        <location filename="../monitorwidget.cpp" line="130"/>
         <source>Name: %1
 </source>
         <translation>Názov: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="130"/>
+        <location filename="../monitorwidget.cpp" line="122"/>
+        <location filename="../monitorwidget.cpp" line="131"/>
         <source>Vendor: %1
 </source>
         <translation>Výrobca: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="131"/>
+        <location filename="../monitorwidget.cpp" line="123"/>
+        <location filename="../monitorwidget.cpp" line="132"/>
         <source>Serial: %1
 </source>
         <translation>Séria: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="132"/>
+        <location filename="../monitorwidget.cpp" line="124"/>
+        <location filename="../monitorwidget.cpp" line="133"/>
         <source>Display size: %1cm x %2cm
 </source>
         <translation>Veľkosť obrazovky: %1 x %2 cm
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="133"/>
+        <location filename="../monitorwidget.cpp" line="125"/>
         <source>Serial number: %1
 </source>
         <translation>Sériové číslo: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="134"/>
+        <location filename="../monitorwidget.cpp" line="126"/>
         <source>EISA device ID: %1
 </source>
         <translation>EISA identif. zariadenia: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="155"/>
+        <location filename="../monitorwidget.cpp" line="165"/>
         <source>None</source>
         <translation>Žiadne</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="156"/>
+        <location filename="../monitorwidget.cpp" line="166"/>
         <source>Left</source>
         <translation>Vľavo</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="157"/>
+        <location filename="../monitorwidget.cpp" line="167"/>
         <source>Right</source>
         <translation>Vpravo</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="158"/>
+        <location filename="../monitorwidget.cpp" line="168"/>
         <source>Inverted</source>
         <translation>Obrátené</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="248"/>
+        <location filename="../monitorwidget.cpp" line="269"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
     </message>
@@ -317,8 +352,8 @@ Monitory môžete nakonfigurovať pomocou kanshi.</translation>
     <name>QObject</name>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
-        <source>Manage Saved Settings</source>
-        <translation>Spravovať uložené nastavenia</translation>
+        <source>Manage Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

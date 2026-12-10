@@ -9,6 +9,11 @@
         <translation>Enteekateeka ez&apos;amangu</translation>
     </message>
     <message>
+        <location filename="../fastmenu.ui" line="35"/>
+        <source>Select...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../fastmenu.ui" line="40"/>
         <source> ❶ ❷ Extended view</source>
         <translation> ❶ ❷ Olutimbe olw&apos;okubiri lukole ng&apos;ekitundu ky&apos;olusooka</translation>
@@ -32,26 +37,24 @@
 <context>
     <name>LoadSettings</name>
     <message>
-        <location filename="../loadsettings.cpp" line="97"/>
+        <location filename="../loadsettings.cpp" line="92"/>
         <source>Default monitor settings applied.</source>
         <translation>Enteekateeka ez&apos;olutimbe eza bulijjo ze ziteekedwawo.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="98"/>
+        <location filename="../loadsettings.cpp" line="93"/>
         <source>Adjust your screens with LXQt Monitor Settings.</source>
         <translation>Okukyusa enkola za ntimbe, genda ku Enteekateeka za Ntimbe mu LXQt.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="107"/>
+        <location filename="../loadsettings.cpp" line="103"/>
         <source>lxqt-config-monitor: Settings applied.</source>
         <translation>lxqt-config-monitor: Enteekateeka zikazidwa.</translation>
     </message>
     <message>
-        <location filename="../loadsettings.cpp" line="109"/>
-        <source>lxqt-config-monitor: Settings not applied.
-If this is a Wayland compositor, you could try kanshi to configure your monitor(s).</source>
-        <translation>lxqt-config-monitor: Enteekateeka tezikazidwa.
-Puloguramu ekwanaganya ebirabikira awakolerwa eno bw&apos;eba ya mu Wayland, oyinza okukyusa ogezeeko okuteekateeka olutimbe nga weyambisa kanshi.</translation>
+        <location filename="../loadsettings.cpp" line="105"/>
+        <source>lxqt-config-monitor: Settings not applied.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,11 +66,12 @@ Puloguramu ekwanaganya ebirabikira awakolerwa eno bw&apos;eba ya mu Wayland, oyi
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
-        <source>Saved settings</source>
-        <translation>Enteekateeka ezaakwatibwamu fayiro</translation>
+        <source>Saved profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
+        <location filename="../managesavedsettings.cpp" line="138"/>
         <source>Rename</source>
         <translation>Kyusa linnya</translation>
     </message>
@@ -77,60 +81,86 @@ Puloguramu ekwanaganya ebirabikira awakolerwa eno bw&apos;eba ya mu Wayland, oyi
         <translation>Gyawo</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="67"/>
+        <location filename="../managesavedsettings.cpp" line="62"/>
+        <source>Mode: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="63"/>
+        <source>Rate: %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="66"/>
         <source>None</source>
         <translation>Tewali</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="70"/>
+        <location filename="../managesavedsettings.cpp" line="66"/>
+        <location filename="../managesavedsettings.cpp" line="69"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
+        <source>Rotation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="69"/>
         <source>Left</source>
         <translation>Ku kkono</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="73"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
         <source>Inverted</source>
         <translation>Luvuunike</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="76"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Right</source>
         <translation>Ku ddyo</translation>
     </message>
     <message>
+        <location filename="../managesavedsettings.cpp" line="78"/>
+        <source>Position: %1x%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <source>Primary: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>True</source>
-        <translation>Ye</translation>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="79"/>
+        <location filename="../managesavedsettings.cpp" line="80"/>
+        <source>No</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
-        <location filename="../managesavedsettings.cpp" line="81"/>
-        <source>False</source>
-        <translation>Nedda</translation>
+        <source>Enabled: %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name</source>
-        <translation>Linnya</translation>
+        <location filename="../managesavedsettings.cpp" line="172"/>
+        <source>Profile Activation Failed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="142"/>
-        <source>Name:</source>
-        <translation>Linnya:</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="176"/>
-        <source>Settings Activation Failed</source>
-        <translation>Enteekateeka zigaanye okukwata</translation>
-    </message>
-    <message>
-        <location filename="../managesavedsettings.cpp" line="177"/>
-        <source>Selected settings cannot be applied with currently active monitors.
+        <location filename="../managesavedsettings.cpp" line="173"/>
+        <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation>Enteekateeka ezirondedwa tezikolagana n&apos;entimbe z&apos;okozesa kakano.
-
-Londa ku nteekateeka ezitagaazidwa.</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managesavedsettings.cpp" line="138"/>
+        <source>Name:</source>
+        <translation>Linnya:</translation>
     </message>
 </context>
 <context>
@@ -149,17 +179,18 @@ Londa ku nteekateeka ezitagaazidwa.</translation>
         <translation>Entekateeka z&apos;entimbe</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.ui" line="70"/>
-        <source>Settings</source>
-        <translation>Enteekateeka</translation>
+        <location filename="../monitorsettingsdialog.ui" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="281"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="68"/>
+        <location filename="../monitorsettingsdialog.cpp" line="65"/>
         <source>Platform Unsupported</source>
         <translation>Tewali nkolagana ne sisitemu</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="69"/>
+        <location filename="../monitorsettingsdialog.cpp" line="66"/>
         <source>LXQt monitor settings are currently unsupported under this wayland compositor.
 
 You can configure your monitor(s) with kanshi.</source>
@@ -168,19 +199,14 @@ You can configure your monitor(s) with kanshi.</source>
 Osobola okuteekateeka bya ntimbe nga weyambisa kanshi.</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="124"/>
+        <location filename="../monitorsettingsdialog.cpp" line="119"/>
         <source>Fast Menu</source>
         <translation>Menyu ey&apos;amangu</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="128"/>
+        <location filename="../monitorsettingsdialog.cpp" line="123"/>
         <source>Set position</source>
         <translation>Tegeka obusangiro</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="256"/>
-        <source>Advanced settings</source>
-        <translation>Ebyetaagisa bumanyirivu</translation>
     </message>
 </context>
 <context>
@@ -191,17 +217,17 @@ Osobola okuteekateeka bya ntimbe nga weyambisa kanshi.</translation>
         <translation>Entegeka</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="64"/>
+        <location filename="../monitorwidget.ui" line="84"/>
         <source> (x)</source>
         <translation> (x)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="80"/>
+        <location filename="../monitorwidget.ui" line="100"/>
         <source> (y)</source>
         <translation> (y)</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="36"/>
+        <location filename="../monitorwidget.ui" line="48"/>
         <source>Resolution:</source>
         <translation>Obungi bw&apos;obutonyeze:</translation>
     </message>
@@ -211,104 +237,113 @@ Osobola okuteekateeka bya ntimbe nga weyambisa kanshi.</translation>
         <translation>Zuukusa olutimbe luno</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="49"/>
+        <location filename="../monitorwidget.ui" line="35"/>
         <source>This is my primary display</source>
         <translation>Luno lwe lutimbe olukulu</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="54"/>
+        <location filename="../monitorwidget.ui" line="40"/>
         <source>This screen extends another display</source>
         <translation>Olutimbe luno lukola ng&apos;ekitundu ky&apos;olulala</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="125"/>
-        <source>Advanced</source>
-        <translation>Ebyetaagisa bumanyirivu</translation>
-    </message>
-    <message>
-        <location filename="../monitorwidget.ui" line="143"/>
+        <location filename="../monitorwidget.ui" line="58"/>
         <source>Refresh rate:</source>
         <translation>Obwangu bw&apos;okulaga bifaananyi:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="133"/>
+        <location filename="../monitorwidget.ui" line="75"/>
+        <source>Position:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="118"/>
         <source>Rotation:</source>
         <translation>Obuwunzike:</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="176"/>
+        <location filename="../monitorwidget.ui" line="128"/>
+        <source>Scale:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../monitorwidget.ui" line="168"/>
         <source>Info</source>
         <translation>Ebikwata ku ntimbe</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.ui" line="182"/>
+        <location filename="../monitorwidget.ui" line="174"/>
         <source>Display information</source>
         <translation>Ebikwata ku ntimbe</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="129"/>
+        <location filename="../monitorwidget.cpp" line="121"/>
+        <location filename="../monitorwidget.cpp" line="130"/>
         <source>Name: %1
 </source>
         <translation>Linnya: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="130"/>
+        <location filename="../monitorwidget.cpp" line="122"/>
+        <location filename="../monitorwidget.cpp" line="131"/>
         <source>Vendor: %1
 </source>
         <translation>Abaalukola: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="131"/>
+        <location filename="../monitorwidget.cpp" line="123"/>
+        <location filename="../monitorwidget.cpp" line="132"/>
         <source>Serial: %1
 </source>
         <translation>Endagakintu: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="132"/>
+        <location filename="../monitorwidget.cpp" line="124"/>
+        <location filename="../monitorwidget.cpp" line="133"/>
         <source>Display size: %1cm x %2cm
 </source>
         <translation>Obunene bwa lwo: %1cm x %2cm
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="133"/>
+        <location filename="../monitorwidget.cpp" line="125"/>
         <source>Serial number: %1
 </source>
         <translation>Ennamba ya ndagakintu: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="134"/>
+        <location filename="../monitorwidget.cpp" line="126"/>
         <source>EISA device ID: %1
 </source>
         <translation>Ennamba ndagakyuma eya EISA: %1
 </translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="155"/>
+        <location filename="../monitorwidget.cpp" line="165"/>
         <source>None</source>
         <translation>Tewali</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="156"/>
+        <location filename="../monitorwidget.cpp" line="166"/>
         <source>Left</source>
         <translation>Ku kkono</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="157"/>
+        <location filename="../monitorwidget.cpp" line="167"/>
         <source>Right</source>
         <translation>Ku ddyo</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="158"/>
+        <location filename="../monitorwidget.cpp" line="168"/>
         <source>Inverted</source>
         <translation>Luvuunike</translation>
     </message>
     <message>
-        <location filename="../monitorwidget.cpp" line="248"/>
+        <location filename="../monitorwidget.cpp" line="269"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
     </message>
@@ -317,8 +352,8 @@ Osobola okuteekateeka bya ntimbe nga weyambisa kanshi.</translation>
     <name>QObject</name>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
-        <source>Manage Saved Settings</source>
-        <translation>Kola ku nteekateeka ezaakwatibwa mu fayiro</translation>
+        <source>Manage Profiles</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
