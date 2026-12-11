@@ -54,6 +54,9 @@ private:
     KScreen::ConfigPtr mConfig;
     bool firstShownOk;
     int maxMonitorSize;
+
+signals:
+    void settingsChanged();
 };
 
 class MonitorPicture : public QGraphicsRectItem

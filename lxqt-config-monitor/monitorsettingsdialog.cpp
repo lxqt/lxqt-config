@@ -41,6 +41,7 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QString>
+#include <QPushButton>
 #include <lxqtautostartentry.h>
 
 #include <XdgDirs>
@@ -76,13 +77,17 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
         }
     });
 
+    ui.buttonBox->button(QDialogButtonBox::Save)->setEnabled(false);
+    ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
+    ui.buttonBox->button(QDialogButtonBox::Save)->setToolTip(tr("Save as Profile"));
+    ui.buttonBox->button(QDialogButtonBox::Apply)->setToolTip(tr("Apply the current configuration once"));
+
     connect(ui.buttonBox, &QDialogButtonBox::clicked, [&] (QAbstractButton *button) {
         if (ui.buttonBox->standardButton(button) == QDialogButtonBox::Apply)
             applyConfiguration(false);
         if (ui.buttonBox->standardButton(button) == QDialogButtonBox::Save) {
             applyConfiguration(true);
         }
-
     });
 
     connect(ui.settingsButton, &QToolButton::clicked, this, &MonitorSettingsDialog::showSettingsDialog);
@@ -131,6 +136,11 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
     for (const KScreen::OutputPtr &output : outputs) {
         if (output->isConnected()) {
             MonitorWidget *monitor = new MonitorWidget(output, mConfig, this);
+
+            connect(monitor, &MonitorWidget::settingsChanged, this, &MonitorSettingsDialog::onConfigurationChanged);
+            connect(fastMenu, &FastMenu::settingsChanged, this, &MonitorSettingsDialog::onConfigurationChanged);
+            connect(monitorPicture, &MonitorPictureDialog::settingsChanged, this, &MonitorSettingsDialog::onConfigurationChanged);
+
             const KScreenUtils::Identity identity = KScreenUtils::identity(output);
             QString monitorName = identity.name + QStringLiteral(" ") + identity.vendor;
             if(monitorName.trimmed().size() > 0)
@@ -189,6 +199,9 @@ void MonitorSettingsDialog::reloadConfiguration()
     ui.monitorList->setCurrentRow(row);
     if (QTabWidget *newTabs = ui.stackedWidget->currentWidget() ? ui.stackedWidget->currentWidget()->findChild<QTabWidget *>() : nullptr)
         newTabs->setCurrentIndex(tab);
+
+    ui.buttonBox->button(QDialogButtonBox::Save)->setEnabled(false);
+    ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
 }
 
 void MonitorSettingsDialog::accept()
@@ -268,6 +281,11 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
         }
 }
 
+void MonitorSettingsDialog::onConfigurationChanged()
+{
+    ui.buttonBox->button(QDialogButtonBox::Save)->setEnabled(true);
+    ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
+}
 
 void MonitorSettingsDialog::showSettingsDialog()
 {

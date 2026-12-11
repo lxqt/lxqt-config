@@ -295,6 +295,7 @@ void MonitorPicture::mouseReleaseEvent(QGraphicsSceneMouseEvent * event)
     QGraphicsRectItem::mouseReleaseEvent(event);
     monitorPictureDialog->moveMonitorPictureToNearest(this);
     monitorPictureDialog->updateMonitorWidgets(QString());
+    emit monitorPictureDialog->settingsChanged();
 }
 
 //////////////////////////////////////////////////////////////////////////////////

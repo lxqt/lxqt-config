@@ -100,6 +100,7 @@ void FastMenu::unified()
             }
         }
     }
+    emit settingsChanged();
 }
 
 void FastMenu::onlyFirst()
@@ -116,6 +117,7 @@ void FastMenu::onlyFirst()
             output->setCurrentModeId(output->preferredMode()->id());
         foundOk = true;
     }
+    emit settingsChanged();
 }
 
 void FastMenu::onlySecond()
@@ -132,6 +134,7 @@ void FastMenu::onlySecond()
             output->setCurrentModeId(output->preferredMode()->id());
         foundOk = false;
     }
+    emit settingsChanged();
 }
 
 void FastMenu::onSelectionChanged(int index)
