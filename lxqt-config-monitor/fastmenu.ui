@@ -14,6 +14,12 @@
    <string notr="true"></string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title">
+      <string>Fast Options</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout2">
       <item>
        <widget class="QComboBox" name="comboBox">
         <property name="font">
@@ -61,6 +67,9 @@
         </property>
        </spacer>
       </item>
+     </layout>
+    </widget>
+   </item>
   </layout>
  </widget>
  <resources/>

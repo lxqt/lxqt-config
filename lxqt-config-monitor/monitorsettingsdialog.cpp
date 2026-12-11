@@ -268,7 +268,6 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
         }
 }
 
-
 void MonitorSettingsDialog::showSettingsDialog()
 {
     QByteArray configName = qgetenv("LXQT_SESSION_CONFIG");
