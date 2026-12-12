@@ -51,6 +51,7 @@ void ManageSavedSettings::showSelectedConfig()
     QListWidgetItem * currItem = ui.allConfigs->currentItem();
     if (currItem == nullptr)
         return;
+
     QVariant v = currItem->data(Qt::UserRole);
     MonitorSavedSettings o = v.value<MonitorSavedSettings>();
     QString text;
@@ -58,6 +59,7 @@ void ManageSavedSettings::showSelectedConfig()
         MonitorSettings setting = o.monitors[i];
         if(! setting.connected )
             continue;
+
         text += QStringLiteral("<b>%1:</b><br/>").arg(setting.name);
         text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Mode: %1x%2").arg(setting.currentModeWidth).arg(setting.currentModeHeight));
         text += QStringLiteral("&nbsp;%1<br/>").arg(tr("Rate: %1 Hz").arg(setting.currentModeRate));
@@ -88,7 +90,7 @@ bool ManageSavedSettings::isHardwareCompatible(const MonitorSavedSettings &setti
     const KScreen::OutputList outputs = config->outputs();
     for (const KScreen::OutputPtr &output : outputs) {
         bool ok = false;
-        for (int i=0; i < settings.monitors.size(); i++) {
+        for (int i = 0; i < settings.monitors.size(); i++) {
             MonitorSettings o = settings.monitors[i];
             if(o.name != output->name())
                 continue;
@@ -97,6 +99,7 @@ bool ManageSavedSettings::isHardwareCompatible(const MonitorSavedSettings &setti
             ok = true;
             break;
         }
+
         if(!ok)
             return false;
     }
@@ -132,6 +135,7 @@ void ManageSavedSettings::onRenameItem()
 {
     if (ui.allConfigs->currentItem() == nullptr)
         return;
+
     QVariant v = ui.allConfigs->currentItem()->data(Qt::UserRole);
     MonitorSavedSettings obj = v.value<MonitorSavedSettings>();
     bool ok;
@@ -165,6 +169,7 @@ void ManageSavedSettings::onApplyItem()
 {
     if (ui.allConfigs->currentItem() == nullptr)
         return;
+
     QVariant v = ui.allConfigs->currentItem()->data(Qt::UserRole);
     MonitorSavedSettings settings = v.value<MonitorSavedSettings>();
 
