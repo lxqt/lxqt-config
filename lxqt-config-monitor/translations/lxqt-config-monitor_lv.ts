@@ -11,7 +11,7 @@
     <message>
         <location filename="../fastmenu.ui" line="35"/>
         <source>Select...</source>
-        <translation type="unfinished"></translation>
+        <translation>Izvēlēties...</translation>
     </message>
     <message>
         <location filename="../fastmenu.ui" line="40"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../loadsettings.cpp" line="105"/>
         <source>lxqt-config-monitor: Settings not applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>lxqt-config-monitor: iestatījumi netika lietoti.</translation>
     </message>
 </context>
 <context>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
         <source>Saved profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Saglabātie profili</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
@@ -83,12 +83,12 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="62"/>
         <source>Mode: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Režīms: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="63"/>
         <source>Rate: %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence: %1 Hz</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="66"/>
@@ -101,7 +101,7 @@
         <location filename="../managesavedsettings.cpp" line="72"/>
         <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Rotation: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagriešana: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="69"/>
@@ -121,41 +121,43 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Position: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Novietojums: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <source>Primary: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Primārais: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Jā</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>Nē</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>Enabled: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Iespējots: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="172"/>
         <source>Profile Activation Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilu neizdevās aktivizēt</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="173"/>
         <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Atlasīto profilu nevar lietot ar pašlaik aktīvajiem monitoriem.
+
+Lūdzu, izvēlieties kādu no izceltajām konfigurācijām.</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="138"/>
@@ -182,7 +184,7 @@ Please choose from the highlighted configurations.</source>
         <location filename="../monitorsettingsdialog.ui" line="69"/>
         <location filename="../monitorsettingsdialog.cpp" line="281"/>
         <source>Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Profili</translation>
     </message>
     <message>
         <location filename="../monitorsettingsdialog.cpp" line="65"/>
@@ -254,7 +256,7 @@ Monitoru(s) varat konfigurēt ar kanshi.</translation>
     <message>
         <location filename="../monitorwidget.ui" line="75"/>
         <source>Position:</source>
-        <translation type="unfinished"></translation>
+        <translation>Novietojums:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="118"/>
@@ -264,7 +266,7 @@ Monitoru(s) varat konfigurēt ar kanshi.</translation>
     <message>
         <location filename="../monitorwidget.ui" line="128"/>
         <source>Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Mērogs:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="168"/>
@@ -353,7 +355,7 @@ Monitoru(s) varat konfigurēt ar kanshi.</translation>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
         <source>Manage Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Pārvaldīt profilus</translation>
     </message>
 </context>
 <context>
