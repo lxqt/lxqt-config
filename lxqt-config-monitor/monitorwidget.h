@@ -53,9 +53,10 @@ public:
 
     KScreen::OutputPtr output;
     KScreen::ConfigPtr config;
-    
+
 signals:
     void primaryOutputChanged(MonitorWidget *widget);
+    void settingsChanged();
 
 public Q_SLOTS:
     void setOnlyMonitor(bool isOnlyMonitor);

@@ -40,6 +40,7 @@ public:
 
 signals:
     void applyRequested();
+    void settingsChanged();
 
 private Q_SLOTS:
     void onSelectionChanged(int index);

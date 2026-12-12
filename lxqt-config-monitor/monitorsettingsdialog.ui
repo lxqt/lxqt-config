@@ -85,7 +85,7 @@
         <enum>Qt::Horizontal</enum>
        </property>
        <property name="standardButtons">
-        <set>QDialogButtonBox::Apply|QDialogButtonBox::Close|QDialogButtonBox::Save</set>
+        <set>QDialogButtonBox::Apply|QDialogButtonBox::Save|QDialogButtonBox::Close</set>
        </property>
        <property name="centerButtons">
         <bool>false</bool>

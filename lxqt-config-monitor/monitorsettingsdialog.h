@@ -46,6 +46,7 @@ private:
 private Q_SLOTS:
     void loadConfiguration(KScreen::ConfigPtr config);
     void showSettingsDialog();
+    void onConfigurationChanged();
 
 private:
     void saveConfiguration(KScreen::ConfigPtr config);

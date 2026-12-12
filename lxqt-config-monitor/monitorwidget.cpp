@@ -220,11 +220,13 @@ void MonitorWidget::onEnabledChanged(bool enabled)
         ui.xPosSpinBox->setValue(x);
         ui.yPosSpinBox->setValue(0);
     }
+    emit settingsChanged();
 }
 
 void MonitorWidget::onOrientationChanged(int /* idx */)
 {
     output->setRotation((KScreen::Output::Rotation) ui.orientationCombo->currentData().toInt(0));
+    emit settingsChanged();
 }
 
 void MonitorWidget::onBehaviorChanged(int idx)
@@ -235,22 +237,26 @@ void MonitorWidget::onBehaviorChanged(int idx)
     output->setPriority(idx == PrimaryDisplay ? 1 : 0);
     if(idx == PrimaryDisplay)
         emit primaryOutputChanged(this);
+    emit settingsChanged();
 }
 
 void MonitorWidget::onPositionChanged(int /* value */)
 {
     output->setPos(QPoint(ui.xPosSpinBox->value(), ui.yPosSpinBox->value()));
+    emit settingsChanged();
 }
 
 void MonitorWidget::onResolutionChanged(int /* index */)
 {
     output->setCurrentModeId(ui.resolutionCombo->currentData().toString());
     updateRefreshRates();
+    emit settingsChanged();
 }
 
 void MonitorWidget::onRateChanged(int /* index */)
 {
     output->setCurrentModeId(ui.rateCombo->currentData().toString());
+    emit settingsChanged();
 }
 
 void MonitorWidget::updateRefreshRates()
@@ -274,6 +280,7 @@ void MonitorWidget::updateRefreshRates()
     }
 
     connect(ui.rateCombo, &QComboBox::currentIndexChanged, this, &MonitorWidget::onRateChanged);
+    emit settingsChanged();
 }
 
 void MonitorWidget::setOnlyMonitor(bool isOnlyMonitor)
