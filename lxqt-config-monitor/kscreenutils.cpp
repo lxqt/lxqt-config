@@ -125,8 +125,13 @@ void KScreenUtils::extended(KScreen::ConfigPtr &config)
         //if (!mode)
         {
             // Set the biggest mode between preferred modes and the first mode.
-            mode = output->modes().first();
-            int modeArea = mode->size().width() * mode->size().height();
+            // Don't start from modes().first(): it's the mode whose ID sorts first as
+            // a string, which isn't necessarily a preferred mode. For example, with a
+            // larger non-preferred "66", preferred IDs up to "659" sort before it and
+            // are used, but "660" through "999" sort after it, so "66" would win over
+            // the preferred mode.
+            mode.reset();
+            int modeArea = 0;
             const auto modes = output->modes();
             for(KScreen::ModePtr modeAux : modes) {
                 if(output->preferredModes().contains(modeAux->id())) {
@@ -137,6 +142,11 @@ void KScreenUtils::extended(KScreen::ConfigPtr &config)
                     }
                 }
             }
+            // No preferred mode: keep the current one, or take any.
+            if (!mode)
+                mode = output->currentMode();
+            if (!mode && !modes.isEmpty())
+                mode = modes.first();
             if (mode)
                 output->setCurrentModeId(mode->id());
         }
