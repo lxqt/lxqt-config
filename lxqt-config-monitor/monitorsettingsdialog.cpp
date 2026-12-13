@@ -58,19 +58,13 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
             mOldConfig = config->clone();
             loadConfiguration(config);
         }
-        else if(!config) {
-            // Show info under wlroots based compositors
-            if (QGuiApplication::platformName() == QLatin1String("wayland")) {
-                QMessageBox::warning(this,
-                                     tr("Platform Unsupported"),
-                                     tr("LXQt monitor settings are currently unsupported under this wayland compositor.\n\nYou can configure your monitor(s) with kanshi."));
-            }
-            else {
-                qDebug() << "Error: Config is invalid, probably backend couldn't load";
-            }
+        else if(!config)
+        {
+            qDebug() << "Error: Config is invalid, probably backend couldn't load";
             exit(1);
         }
-        else {
+        else
+        {
             qDebug() << "Error: No screen in the configuration, broken backend";
             exit(2);
         }
@@ -85,7 +79,7 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
 
     });
 
-    connect(ui.settingsButton, &QPushButton::clicked, this, &MonitorSettingsDialog::showSettingsDialog);
+    connect(ui.settingsButton, &QToolButton::clicked, this, &MonitorSettingsDialog::showSettingsDialog);
 
     // also make sure that widgets are shown completely (a Qt bug under Wayland?)
     LXQt::Settings settings(QStringLiteral("lxqt-config-monitor"));
@@ -108,11 +102,13 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
     const QList<KScreen::OutputPtr> outputs = KScreenUtils::sortedOutputs(mConfig);
 
     int nMonitors = 0;
-    for (const KScreen::OutputPtr &output : outputs) {
+    for (const KScreen::OutputPtr &output : outputs)
+    {
         if (output->isConnected())
             nMonitors++;
 
-        if (nMonitors > 1) {
+        if (nMonitors > 1)
+        {
             fastMenu = new FastMenu(config, this);
             // Queued, as a rejected change replaces the fast menu while it is emitting.
             connect(fastMenu, &FastMenu::applyRequested, this, [this] { applyConfiguration(false); }, Qt::QueuedConnection);
@@ -128,8 +124,10 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
 
     QList<MonitorWidget*> monitors;
 
-    for (const KScreen::OutputPtr &output : outputs) {
-        if (output->isConnected()) {
+    for (const KScreen::OutputPtr &output : outputs)
+    {
+        if (output->isConnected())
+        {
             MonitorWidget *monitor = new MonitorWidget(output, mConfig, this);
             const KScreenUtils::Identity identity = KScreenUtils::identity(output);
             QString monitorName = identity.name + QStringLiteral(" ") + identity.vendor;
@@ -141,8 +139,10 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
         }
     }
 
-    for(const MonitorWidget *monitor1 : std::as_const(monitors)) {
-        for(const MonitorWidget *monitor : std::as_const(monitors)) {
+    for(const MonitorWidget *monitor1 : std::as_const(monitors))
+    {
+        for(const MonitorWidget *monitor : std::as_const(monitors))
+        {
             if(monitor != monitor1)
                 connect(monitor, &MonitorWidget::primaryOutputChanged, monitor1, &MonitorWidget::onPrimaryOutputChanged);
         }
@@ -156,19 +156,22 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
 
 void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
 {
-    if( KScreenUtils::applyConfig(mConfig, mOldConfig) ) {
+    if( KScreenUtils::applyConfig(mConfig, mOldConfig) )
+    {
         mOldConfig = mConfig->clone();
         if (saveConfigOk)
             saveConfiguration(mConfig);
         // Shows what was really applied, e.g. labwc can move a monitor it places itself.
         KScreenUtils::getConfig([this] (KScreen::ConfigPtr config) {
-            if (config && config->screen()) {
+            if (config && config->screen())
+            {
                 mOldConfig = config;
                 reloadConfiguration();
             }
         });
     }
-    else if (KScreenUtils::canApply(mConfig)) {
+    else if (KScreenUtils::canApply(mConfig))
+    {
         // It could be applied, so the user rejected it and the monitors are back on mOldConfig.
         reloadConfiguration();
     }
@@ -181,7 +184,8 @@ void MonitorSettingsDialog::reloadConfiguration()
     const QTabWidget *tabs = ui.stackedWidget->currentWidget() ? ui.stackedWidget->currentWidget()->findChild<QTabWidget *>() : nullptr;
     const int tab = tabs ? tabs->currentIndex() : 0;
     ui.monitorList->clear();
-    while (QWidget *page = ui.stackedWidget->widget(0)) {
+    while (QWidget *page = ui.stackedWidget->widget(0))
+    {
         ui.stackedWidget->removeWidget(page);
         page->deleteLater();
     }
@@ -208,18 +212,21 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
 
     QList<MonitorSettings> currentSettings;
     const KScreen::OutputList outputs = config->outputs();
-    for (const KScreen::OutputPtr &output : outputs) {
+    for (const KScreen::OutputPtr &output : outputs)
+    {
         MonitorSettings monitor;
         monitor.name = output->name();
         monitor.hash = KScreenUtils::monitorHash(output);
         monitor.connected = output->isConnected();
-        if ( output->isConnected() ) {
+        if ( output->isConnected() )
+        {
             monitor.enabled = output->isEnabled();
             monitor.primary = (output->priority() == 1);
             monitor.xPos = output->pos().x();
             monitor.yPos = output->pos().y();
             monitor.currentMode = output->currentModeId();
-            if (output->currentMode()) {
+            if (output->currentMode())
+            {
                 monitor.currentModeWidth = output->currentMode()->size().width();
                 monitor.currentModeHeight = output->currentMode()->size().height();
                 monitor.currentModeRate = output->currentMode()->refreshRate();
@@ -254,7 +261,8 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
     XdgDesktopFile desktopFile;
     const QStringList dirs = XdgDirs::dataDirs();
     auto it = dirs.cbegin();
-    for ( ;it != dirs.cend(); ++it) {
+    for ( ;it != dirs.cend(); ++it)
+    {
         const QString fn = *it + "/applications/lxqt-config-monitor-autostart.desktop"_L1;
         if (QFile::exists(fn))
             if (desktopFile.load(fn)) {
@@ -263,8 +271,9 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
                 break;
             }
         }
-        if (it == dirs.cend()) {
-            qWarning() << "[ MonitorSettingsDialog::saveConfiguration] # LXQt Config Monitor autostart file not found";
+        if (it == dirs.cend())
+        {
+            qWarning() << "[MonitorSettingsDialog::saveConfiguration] # LXQt Config Monitor autostart file not found";
         }
 }
 
