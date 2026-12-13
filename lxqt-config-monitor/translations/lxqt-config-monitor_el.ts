@@ -11,7 +11,7 @@
     <message>
         <location filename="../fastmenu.ui" line="35"/>
         <source>Select...</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή...</translation>
     </message>
     <message>
         <location filename="../fastmenu.ui" line="40"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../loadsettings.cpp" line="105"/>
         <source>lxqt-config-monitor: Settings not applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>lxqt-config-monitor: Οι ρυθμίσεις δεν εφαρμόστηκαν.</translation>
     </message>
 </context>
 <context>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
         <source>Saved profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθηκευμένα προφίλ</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
@@ -83,17 +83,17 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="62"/>
         <source>Mode: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανάλυση: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="63"/>
         <source>Rate: %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμός ανανέωσης: %1 Hz</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="66"/>
         <source>None</source>
-        <translation>Κανένα</translation>
+        <translation>Καμία</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="66"/>
@@ -101,7 +101,7 @@
         <location filename="../managesavedsettings.cpp" line="72"/>
         <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Rotation: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιστροφή: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="69"/>
@@ -121,41 +121,43 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Position: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέση: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <source>Primary: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρωτεύουσα οθόνη: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ναι</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>Όχι</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>Enabled: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποιημένη: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="172"/>
         <source>Profile Activation Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία ενεργοποίησης προφίλ</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="173"/>
         <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το επιλεγμένο προφίλ δεν μπορεί να εφαρμοστεί στις οθόνες που είναι τώρα ενεργές.
+
+Επιλέξτε μία από τις επισημασμένες διαμορφώσεις.</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="138"/>
@@ -182,7 +184,7 @@ Please choose from the highlighted configurations.</source>
         <location filename="../monitorsettingsdialog.ui" line="69"/>
         <location filename="../monitorsettingsdialog.cpp" line="281"/>
         <source>Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Προφίλ</translation>
     </message>
     <message>
         <location filename="../monitorsettingsdialog.cpp" line="65"/>
@@ -254,7 +256,7 @@ You can configure your monitor(s) with kanshi.</source>
     <message>
         <location filename="../monitorwidget.ui" line="75"/>
         <source>Position:</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέση:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="118"/>
@@ -264,7 +266,7 @@ You can configure your monitor(s) with kanshi.</source>
     <message>
         <location filename="../monitorwidget.ui" line="128"/>
         <source>Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλίμακα:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="168"/>
@@ -325,7 +327,7 @@ You can configure your monitor(s) with kanshi.</source>
     <message>
         <location filename="../monitorwidget.cpp" line="165"/>
         <source>None</source>
-        <translation>Ουδέν</translation>
+        <translation>Καμία</translation>
     </message>
     <message>
         <location filename="../monitorwidget.cpp" line="166"/>
@@ -353,7 +355,7 @@ You can configure your monitor(s) with kanshi.</source>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
         <source>Manage Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαχείριση προφίλ</translation>
     </message>
 </context>
 <context>

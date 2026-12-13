@@ -11,7 +11,7 @@
     <message>
         <location filename="../fastmenu.ui" line="35"/>
         <source>Select...</source>
-        <translation type="unfinished"></translation>
+        <translation>Wybierz...</translation>
     </message>
     <message>
         <location filename="../fastmenu.ui" line="40"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../loadsettings.cpp" line="105"/>
         <source>lxqt-config-monitor: Settings not applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>lxqt-config-monitor: ustawienia nie zostały zastosowane.</translation>
     </message>
 </context>
 <context>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../managesavedsettings.ui" line="27"/>
         <source>Saved profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisane profile</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="45"/>
@@ -83,12 +83,12 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="62"/>
         <source>Mode: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tryb: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="63"/>
         <source>Rate: %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Częstotliwość: %1 Hz</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="66"/>
@@ -101,7 +101,7 @@
         <location filename="../managesavedsettings.cpp" line="72"/>
         <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Rotation: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Obrót: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="69"/>
@@ -121,41 +121,43 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Position: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Pozycja: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <source>Primary: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Główny: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Tak</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="79"/>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="80"/>
         <source>Enabled: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Włączony: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="172"/>
         <source>Profile Activation Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktywacja profilu nie powiodła się</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="173"/>
         <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wybranego profilu nie można zastosować przy obecnie aktywnych monitorach.
+
+Wybierz jedną z wyróżnionych konfiguracji.</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="138"/>
@@ -182,7 +184,7 @@ Please choose from the highlighted configurations.</source>
         <location filename="../monitorsettingsdialog.ui" line="69"/>
         <location filename="../monitorsettingsdialog.cpp" line="281"/>
         <source>Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Profile</translation>
     </message>
     <message>
         <location filename="../monitorsettingsdialog.cpp" line="65"/>
@@ -254,7 +256,7 @@ Możesz skonfigurować monitor(y) za pomocą kanshi.</translation>
     <message>
         <location filename="../monitorwidget.ui" line="75"/>
         <source>Position:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pozycja:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="118"/>
@@ -264,7 +266,7 @@ Możesz skonfigurować monitor(y) za pomocą kanshi.</translation>
     <message>
         <location filename="../monitorwidget.ui" line="128"/>
         <source>Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Skala:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="168"/>
@@ -353,7 +355,7 @@ Możesz skonfigurować monitor(y) za pomocą kanshi.</translation>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
         <source>Manage Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Zarządzaj profilami</translation>
     </message>
 </context>
 <context>
