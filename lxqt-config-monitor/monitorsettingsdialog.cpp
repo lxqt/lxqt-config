@@ -41,6 +41,7 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QString>
+#include <QPushButton>
 #include <lxqtautostartentry.h>
 
 #include <XdgDirs>
@@ -75,6 +76,9 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
             exit(2);
         }
     });
+
+    ui.buttonBox->button(QDialogButtonBox::Save)->setEnabled(false);
+    ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
 
     connect(ui.buttonBox, &QDialogButtonBox::clicked, [&] (QAbstractButton *button) {
         if (ui.buttonBox->standardButton(button) == QDialogButtonBox::Apply)
@@ -152,6 +156,12 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
         monitorPicture->setScene(monitors);
 
     ui.monitorList->setCurrentRow(0);
+
+    for (const KScreen::OutputPtr &output : outputs)
+    for (auto changed : {&KScreen::Output::isEnabledChanged, &KScreen::Output::posChanged,
+                         &KScreen::Output::currentModeIdChanged, &KScreen::Output::rotationChanged,
+                         &KScreen::Output::scaleChanged, &KScreen::Output::priorityChanged})
+        connect(output.data(), changed, this, [this] { updateButtons(true); });
 }
 
 void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
@@ -167,6 +177,9 @@ void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
                 reloadConfiguration();
             }
         });
+
+    bool mUnsaved = !saveConfigOk;
+
     }
     else if (KScreenUtils::canApply(mConfig)) {
         // It could be applied, so the user rejected it and the monitors are back on mOldConfig.
@@ -189,6 +202,8 @@ void MonitorSettingsDialog::reloadConfiguration()
     ui.monitorList->setCurrentRow(row);
     if (QTabWidget *newTabs = ui.stackedWidget->currentWidget() ? ui.stackedWidget->currentWidget()->findChild<QTabWidget *>() : nullptr)
         newTabs->setCurrentIndex(tab);
+
+    updateButtons(false);
 }
 
 void MonitorSettingsDialog::accept()
@@ -268,7 +283,6 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
         }
 }
 
-
 void MonitorSettingsDialog::showSettingsDialog()
 {
     QByteArray configName = qgetenv("LXQT_SESSION_CONFIG");
@@ -280,6 +294,12 @@ void MonitorSettingsDialog::showSettingsDialog()
 
     SettingsDialog settingsDialog(tr("Profiles"), &settings, mConfig, this);
     settingsDialog.exec();
+}
+
+void MonitorSettingsDialog::updateButtons(bool edited)
+{
+    ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(edited);
+    ui.buttonBox->button(QDialogButtonBox::Save)->setEnabled(edited || mUnsaved);
 }
 
 void MonitorSettingsDialog::saveSize()

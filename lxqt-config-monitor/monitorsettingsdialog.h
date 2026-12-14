@@ -42,6 +42,8 @@ private:
     void applyConfiguration(bool saveConfigOk);
     void cancelConfiguration();
     void saveSize();
+    void updateButtons(bool edited);
+    bool mUnsaved;
 
 private Q_SLOTS:
     void loadConfiguration(KScreen::ConfigPtr config);
