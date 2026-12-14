@@ -29,8 +29,8 @@
 
 Q_DECLARE_METATYPE(MonitorSavedSettings)
 
-ManageSavedSettings::ManageSavedSettings(LXQt::Settings * applicationSettings, KScreen::ConfigPtr config, QWidget * parent):
-    QDialog(parent)
+ManageSavedSettings::ManageSavedSettings(LXQt::Settings * applicationSettings, KScreen::ConfigPtr config, QWidget * parent)
+    : QDialog(parent)
 {
 
     this->applicationSettings = applicationSettings;
@@ -55,9 +55,10 @@ void ManageSavedSettings::showSelectedConfig()
     QVariant v = currItem->data(Qt::UserRole);
     MonitorSavedSettings o = v.value<MonitorSavedSettings>();
     QString text;
-    for(int i=0; i < o.monitors.size(); i++) {
+    for(int i=0; i < o.monitors.size(); i++)
+    {
         MonitorSettings setting = o.monitors[i];
-        if(! setting.connected )
+        if(!setting.connected)
             continue;
 
         text += QStringLiteral("<b>%1:</b><br/>").arg(setting.name);
@@ -88,9 +89,11 @@ void ManageSavedSettings::showSelectedConfig()
 bool ManageSavedSettings::isHardwareCompatible(const MonitorSavedSettings &settings)
 {
     const KScreen::OutputList outputs = config->outputs();
-    for (const KScreen::OutputPtr &output : outputs) {
+    for (const KScreen::OutputPtr &output : outputs)
+    {
         bool ok = false;
-        for (int i = 0; i < settings.monitors.size(); i++) {
+        for (int i = 0; i < settings.monitors.size(); i++)
+        {
             MonitorSettings o = settings.monitors[i];
             if(o.name != output->name())
                 continue;
@@ -110,6 +113,7 @@ void ManageSavedSettings::onDeleteItem()
 {
     if (ui.allConfigs->currentItem() == nullptr)
         return;
+
     QVariant v = ui.allConfigs->currentItem()->data(Qt::UserRole);
     MonitorSavedSettings obj = v.value<MonitorSavedSettings>();
 
@@ -117,9 +121,11 @@ void ManageSavedSettings::onDeleteItem()
     QList<MonitorSavedSettings> monitors;
     settings.beginGroup(QStringLiteral("SavedConfigs"));
     loadMonitorSettings(settings, monitors);
-    for (int i = 0; i < monitors.size(); i++) {
+    for (int i = 0; i < monitors.size(); i++)
+    {
         MonitorSavedSettings o = monitors[i];
-        if (o == obj) {
+        if (o == obj)
+        {
             monitors.removeAt(i);
             break;
         }
@@ -149,9 +155,11 @@ void ManageSavedSettings::onRenameItem()
     QList<MonitorSavedSettings> monitors;
     settings.beginGroup(QStringLiteral("SavedConfigs"));
     loadMonitorSettings(settings, monitors);
-    for (int i = 0; i < monitors.size(); i++) {
+    for (int i = 0; i < monitors.size(); i++)
+    {
         MonitorSavedSettings o = monitors[i];
-        if (o == obj) {
+        if (o == obj)
+        {
             monitors.removeAt(i);
             obj.name = configName;
             monitors.append(obj);
@@ -173,10 +181,11 @@ void ManageSavedSettings::onApplyItem()
     QVariant v = ui.allConfigs->currentItem()->data(Qt::UserRole);
     MonitorSavedSettings settings = v.value<MonitorSavedSettings>();
 
-    if (!isHardwareCompatible(settings)) {
+    if (!isHardwareCompatible(settings))
+    {
         QMessageBox::information(this, tr("Profile Activation Failed"),
-                                 tr("The selected profile cannot be applied with currently active monitors.\n\n"
-                                    "Please choose from the highlighted configurations."));
+            tr("The selected profile cannot be applied with currently active monitors.\n\n"
+               "Please choose from the highlighted configurations."));
         return;
     }
 
@@ -192,12 +201,14 @@ void ManageSavedSettings::loadSettings()
     settings.beginGroup(QStringLiteral("SavedConfigs"));
     loadMonitorSettings(settings, monitors);
     settings.endGroup();
-    for(const MonitorSavedSettings& o : std::as_const(monitors)) {
-        QListWidgetItem *item = new QListWidgetItem(o.name+QStringLiteral(" - ")+o.date, ui.allConfigs);
+    for(const MonitorSavedSettings& o : std::as_const(monitors))
+    {
+        QListWidgetItem *item = new QListWidgetItem(o.name + QStringLiteral(" - ") + o.date, ui.allConfigs);
         QVariant var;
         var.setValue(o);
         item->setData(Qt::UserRole, var);
-        if (isHardwareCompatible(o)) {
+        if (isHardwareCompatible(o))
+        {
             QFont font = ui.allConfigs->font();
             font.setBold(true);
             item->setData(Qt::FontRole, font);

@@ -112,7 +112,7 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
             fastMenu = new FastMenu(config, this);
             // Queued, as a rejected change replaces the fast menu while it is emitting.
             connect(fastMenu, &FastMenu::applyRequested, this, [this] { applyConfiguration(false); }, Qt::QueuedConnection);
-            ui.monitorList->addItem(tr("Fast Options"));
+            ui.monitorList->addItem(tr("Fast Menu"));
             ui.stackedWidget->addWidget(fastMenu);
 
             monitorPicture = new MonitorPictureDialog(config, this);

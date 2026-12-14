@@ -17,7 +17,7 @@
    <item>
     <widget class="QGroupBox" name="groupBox">
      <property name="title">
-      <string>Fast Options</string>
+      <string>Fast Menu</string>
      </property>
      <layout class="QVBoxLayout" name="verticalLayout2">
       <item>
