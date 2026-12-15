@@ -22,8 +22,6 @@ set(UI_FILES
     outputwidget.ui
 )
 
-qt6_wrap_ui(UI_HEADERS ${UI_FILES})
-
 # Translations **********************************
 lxqt_translate_ts(QM_FILES
     UPDATE_TRANSLATIONS
@@ -41,7 +39,7 @@ lxqt_translate_ts(QM_FILES
 lxqt_app_translation_loader(QM_LOADER lxqt-config-brightness)
 lxqt_translate_desktop(DESKTOP_FILES SOURCES "resources/lxqt-config-brightness.desktop.in" USE_YAML)
 
-add_executable(lxqt-config-brightness ${CPP_FILES} ${UI_FILES} ${QM_FILES} ${DESKTOP_FILES} ${QM_LOADER})
+add_executable(lxqt-config-brightness ${CPP_FILES} ${QM_FILES} ${DESKTOP_FILES} ${QM_LOADER})
 
 target_link_libraries(lxqt-config-brightness
     Qt6::Widgets
