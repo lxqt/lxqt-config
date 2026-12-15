@@ -16,7 +16,6 @@
     51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
-
 #ifndef _SAVESETTINGS_H_
 #define _SAVESETTINGS_H_
 
@@ -27,7 +26,8 @@
 #include <KScreen/EDID>
 #include <KScreen/Config>
 
-class ManageSavedSettings : public QDialog {
+class ManageSavedSettings : public QDialog
+{
   Q_OBJECT
 
 public:
@@ -53,7 +53,7 @@ private:
   LXQt::Settings *applicationSettings;
   KScreen::ConfigPtr config;
   bool isHardwareCompatible(const MonitorSavedSettings &settings);
-  
+
 };
 
 #endif // _SAVESETTINGS_H_

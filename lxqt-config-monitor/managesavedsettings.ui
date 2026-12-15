@@ -20,11 +20,9 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <layout class="QVBoxLayout" name="verticalLayout_3">
-     <item>
       <widget class="QGroupBox" name="groupBox">
        <property name="title">
-        <string>Saved profiles</string>
+        <string>Saved Profiles</string>
        </property>
        <layout class="QGridLayout" name="gridLayout">
         <item row="0" column="0">
@@ -57,8 +55,6 @@
         </item>
        </layout>
       </widget>
-     </item>
-    </layout>
    </item>
   </layout>
  </widget>
