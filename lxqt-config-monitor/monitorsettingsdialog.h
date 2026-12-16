@@ -61,8 +61,8 @@ private:
     KScreen::ConfigPtr mOldConfig;
     KScreen::ConfigPtr mConfig;
 
-    // The applied configuration hasn't been saved yet.
-    bool mUnsaved = false;
+    // The applied configuration hasn't been saved yet. True at first, so the starting layout can be saved.
+    bool mUnsaved = true;
 };
 
 #endif // MONITORSETTINGSDIALOG_H
