@@ -22,6 +22,7 @@
 
 #include "ui_monitorsettingsdialog.h"
 #include "timeoutdialog.h"
+#include "monitor.h"
 
 #include <QDialog>
 #include <QTimer>
@@ -50,6 +51,8 @@ private Q_SLOTS:
 
 private:
     void saveConfiguration(KScreen::ConfigPtr config);
+    static QList<MonitorSettings> monitorSettings(const KScreen::ConfigPtr &config);
+    static QList<MonitorSettings> savedCurrentConfig();
 
     /** Drops the changes in the widgets and shows mOldConfig again.
      */
@@ -61,8 +64,8 @@ private:
     KScreen::ConfigPtr mOldConfig;
     KScreen::ConfigPtr mConfig;
 
-    // The applied configuration hasn't been saved yet. True at first, so the starting layout can be saved.
-    bool mUnsaved = true;
+    // The applied configuration isn't the saved one.
+    bool mUnsaved = false;
 };
 
 #endif // MONITORSETTINGSDIALOG_H
