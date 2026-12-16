@@ -5,31 +5,26 @@
     <name>FastMenu</name>
     <message>
         <location filename="../fastmenu.ui" line="20"/>
-        <source>Fast options</source>
-        <translation>簡易設定</translation>
-    </message>
-    <message>
-        <location filename="../fastmenu.ui" line="35"/>
-        <source>Select...</source>
+        <source>Modes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="40"/>
+        <location filename="../fastmenu.ui" line="37"/>
         <source> ❶ ❷ Extended view</source>
         <translation> ❶ ❷ 拡張表示</translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="45"/>
+        <location filename="../fastmenu.ui" line="42"/>
         <source> ❶ ❶ Unified view</source>
         <translation> ❶ ❶ 同時表示</translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="50"/>
+        <location filename="../fastmenu.ui" line="47"/>
         <source> ❶     Only first</source>
         <translation> ❶     第１のみ</translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="55"/>
+        <location filename="../fastmenu.ui" line="52"/>
         <source>     ❷ Only second</source>
         <translation>     ❷ 第２のみ</translation>
     </message>
@@ -65,100 +60,100 @@
         <translation>モニターの設定</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.ui" line="27"/>
-        <source>Saved profiles</source>
+        <location filename="../managesavedsettings.ui" line="25"/>
+        <source>Saved Profiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.ui" line="45"/>
-        <location filename="../managesavedsettings.cpp" line="138"/>
+        <location filename="../managesavedsettings.ui" line="43"/>
+        <location filename="../managesavedsettings.cpp" line="148"/>
         <source>Rename</source>
         <translation>名前の変更</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.ui" line="52"/>
+        <location filename="../managesavedsettings.ui" line="50"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="62"/>
+        <location filename="../managesavedsettings.cpp" line="65"/>
         <source>Mode: %1x%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="63"/>
+        <location filename="../managesavedsettings.cpp" line="66"/>
         <source>Rate: %1 Hz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="66"/>
+        <location filename="../managesavedsettings.cpp" line="69"/>
         <source>None</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="66"/>
         <location filename="../managesavedsettings.cpp" line="69"/>
         <location filename="../managesavedsettings.cpp" line="72"/>
         <location filename="../managesavedsettings.cpp" line="75"/>
+        <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Rotation: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="69"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
         <source>Left</source>
         <translation>左</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="72"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Inverted</source>
         <translation>反転</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="75"/>
+        <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Right</source>
         <translation>右</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="78"/>
+        <location filename="../managesavedsettings.cpp" line="81"/>
         <source>Position: %1x%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="79"/>
+        <location filename="../managesavedsettings.cpp" line="82"/>
         <source>Primary: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="79"/>
-        <location filename="../managesavedsettings.cpp" line="80"/>
+        <location filename="../managesavedsettings.cpp" line="82"/>
+        <location filename="../managesavedsettings.cpp" line="83"/>
         <source>Yes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="79"/>
-        <location filename="../managesavedsettings.cpp" line="80"/>
+        <location filename="../managesavedsettings.cpp" line="82"/>
+        <location filename="../managesavedsettings.cpp" line="83"/>
         <source>No</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="80"/>
+        <location filename="../managesavedsettings.cpp" line="83"/>
         <source>Enabled: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="172"/>
+        <location filename="../managesavedsettings.cpp" line="186"/>
         <source>Profile Activation Failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="173"/>
+        <location filename="../managesavedsettings.cpp" line="187"/>
         <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="138"/>
+        <location filename="../managesavedsettings.cpp" line="148"/>
         <source>Name:</source>
         <translation>名前:</translation>
     </message>
@@ -180,32 +175,18 @@ Please choose from the highlighted configurations.</source>
     </message>
     <message>
         <location filename="../monitorsettingsdialog.ui" line="69"/>
-        <location filename="../monitorsettingsdialog.cpp" line="281"/>
+        <location filename="../monitorsettingsdialog.cpp" line="289"/>
         <source>Profiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="65"/>
-        <source>Platform Unsupported</source>
-        <translation>サポートされていないプラットフォームです</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="66"/>
-        <source>LXQt monitor settings are currently unsupported under this wayland compositor.
-
-You can configure your monitor(s) with kanshi.</source>
-        <translation>LXQt モニター設定は、現在この Wayland コンポジターではサポートされていません。
-
-kanshi を使用してモニターを設定できます。</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="119"/>
+        <location filename="../monitorsettingsdialog.cpp" line="115"/>
         <source>Fast Menu</source>
         <translation>簡易メニュー</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="123"/>
-        <source>Set position</source>
+        <location filename="../monitorsettingsdialog.cpp" line="119"/>
+        <source>Set Position</source>
         <translation>位置の設定</translation>
     </message>
 </context>
