@@ -77,8 +77,7 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
         }
     });
 
-    ui.buttonBox->button(QDialogButtonBox::Save)->setEnabled(false);
-    ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
+    updateButtons(false);
 
     connect(ui.buttonBox, &QDialogButtonBox::clicked, [&] (QAbstractButton *button) {
         if (ui.buttonBox->standardButton(button) == QDialogButtonBox::Apply)
@@ -157,17 +156,20 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
 
     ui.monitorList->setCurrentRow(0);
 
-    for (const KScreen::OutputPtr &output : outputs)
-    for (auto changed : {&KScreen::Output::isEnabledChanged, &KScreen::Output::posChanged,
-                         &KScreen::Output::currentModeIdChanged, &KScreen::Output::rotationChanged,
-                         &KScreen::Output::scaleChanged, &KScreen::Output::priorityChanged})
-        connect(output.data(), changed, this, [this] { updateButtons(true); });
+    // Connected only now, as creating the widgets can change the outputs.
+    for (const KScreen::OutputPtr &output : outputs) {
+        for (auto changed : {&KScreen::Output::isEnabledChanged, &KScreen::Output::posChanged,
+                             &KScreen::Output::currentModeIdChanged, &KScreen::Output::rotationChanged,
+                             &KScreen::Output::scaleChanged, &KScreen::Output::priorityChanged})
+            connect(output.data(), changed, this, [this] { updateButtons(true); });
+    }
 }
 
 void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
 {
     if( KScreenUtils::applyConfig(mConfig, mOldConfig) ) {
         mOldConfig = mConfig->clone();
+        mUnsaved = !saveConfigOk;
         if (saveConfigOk)
             saveConfiguration(mConfig);
         // Shows what was really applied, e.g. labwc can move a monitor it places itself.
@@ -177,9 +179,6 @@ void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
                 reloadConfiguration();
             }
         });
-
-    bool mUnsaved = !saveConfigOk;
-
     }
     else if (KScreenUtils::canApply(mConfig)) {
         // It could be applied, so the user rejected it and the monitors are back on mOldConfig.

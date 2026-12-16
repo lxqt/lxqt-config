@@ -43,7 +43,6 @@ private:
     void cancelConfiguration();
     void saveSize();
     void updateButtons(bool edited);
-    bool mUnsaved;
 
 private Q_SLOTS:
     void loadConfiguration(KScreen::ConfigPtr config);
@@ -61,6 +60,9 @@ private:
     // Configutarions
     KScreen::ConfigPtr mOldConfig;
     KScreen::ConfigPtr mConfig;
+
+    // The applied configuration hasn't been saved yet.
+    bool mUnsaved = false;
 };
 
 #endif // MONITORSETTINGSDIALOG_H
