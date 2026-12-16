@@ -61,7 +61,11 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
             mOldConfig = config->clone();
             loadConfiguration(config);
             // After loadConfiguration(), as a single monitor is made primary there, as it is when saved.
-            mUnsaved = !sameMonitors(monitorSettings(mConfig), savedCurrentConfig());
+            const QList<MonitorSettings> running = monitorSettings(mConfig);
+            // A profile can run without being the current config, e.g. applied from the profiles dialog.
+            mUnsaved = std::ranges::none_of(savedProfiles(), [&](const MonitorSavedSettings &saved) {
+                return sameMonitors(saved.monitors, running);
+            });
             updateButtons(false);
         }
         else if(!config) {
@@ -252,11 +256,11 @@ QList<MonitorSettings> MonitorSettingsDialog::monitorSettings(const KScreen::Con
     return currentSettings;
 }
 
-QList<MonitorSettings> MonitorSettingsDialog::savedCurrentConfig()
+QList<MonitorSavedSettings> MonitorSettingsDialog::savedProfiles()
 {
     LXQt::Settings settings(QStringLiteral("lxqt-config-monitor"));
-    QList<MonitorSettings> monitors;
-    settings.beginGroup(QStringLiteral("currentConfig"));
+    QList<MonitorSavedSettings> monitors;
+    settings.beginGroup(QStringLiteral("SavedConfigs"));
     loadMonitorSettings(settings, monitors);
     settings.endGroup();
     return monitors;
@@ -275,15 +279,12 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
     settings.beginGroup(QStringLiteral("SavedConfigs"));
     loadMonitorSettings(settings, monitors);
     qDebug() << "[ MonitorSettingsDialog::saveConfiguration] # monitors Read:" << monitors.size();
-    // Saving a layout that is already a profile doesn't add it again.
-    if (std::ranges::none_of(monitors, [&](const MonitorSavedSettings &saved) { return sameMonitors(saved.monitors, currentSettings); })) {
-        MonitorSavedSettings monitor;
-        monitor.name = QDateTime::currentDateTime().toString();
-        monitor.date = QDateTime::currentDateTime().toString(Qt::ISODate);
-        monitor.monitors = currentSettings;
-        monitors.append(monitor);
-        saveMonitorSettings(settings, monitors);
-    }
+    MonitorSavedSettings monitor;
+    monitor.name = QDateTime::currentDateTime().toString();
+    monitor.date = QDateTime::currentDateTime().toString(Qt::ISODate);
+    monitor.monitors = currentSettings;
+    monitors.append(monitor);
+    saveMonitorSettings(settings, monitors);
     qDebug() << "[ MonitorSettingsDialog::saveConfiguration] # monitors Write:" << monitors.size();
     settings.endGroup();
 

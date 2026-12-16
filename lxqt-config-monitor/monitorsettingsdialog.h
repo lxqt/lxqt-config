@@ -52,7 +52,7 @@ private Q_SLOTS:
 private:
     void saveConfiguration(KScreen::ConfigPtr config);
     static QList<MonitorSettings> monitorSettings(const KScreen::ConfigPtr &config);
-    static QList<MonitorSettings> savedCurrentConfig();
+    static QList<MonitorSavedSettings> savedProfiles();
 
     /** Drops the changes in the widgets and shows mOldConfig again.
      */
@@ -64,7 +64,7 @@ private:
     KScreen::ConfigPtr mOldConfig;
     KScreen::ConfigPtr mConfig;
 
-    // The applied configuration isn't the saved one.
+    // The applied configuration isn't saved as a profile.
     bool mUnsaved = false;
 };
 
