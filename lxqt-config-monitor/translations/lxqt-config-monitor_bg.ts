@@ -5,31 +5,26 @@
     <name>FastMenu</name>
     <message>
         <location filename="../fastmenu.ui" line="20"/>
-        <source>Fast options</source>
-        <translation>Кратки опции</translation>
+        <source>Modes</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="35"/>
-        <source>Select...</source>
-        <translation>Избиране…</translation>
-    </message>
-    <message>
-        <location filename="../fastmenu.ui" line="40"/>
+        <location filename="../fastmenu.ui" line="37"/>
         <source> ❶ ❷ Extended view</source>
         <translation> ❶ ❷ Разширен изглед</translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="45"/>
+        <location filename="../fastmenu.ui" line="42"/>
         <source> ❶ ❶ Unified view</source>
         <translation> ❶ ❶ Унифициран изглед</translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="50"/>
+        <location filename="../fastmenu.ui" line="47"/>
         <source> ❶     Only first</source>
         <translation> ❶     Само първия</translation>
     </message>
     <message>
-        <location filename="../fastmenu.ui" line="55"/>
+        <location filename="../fastmenu.ui" line="52"/>
         <source>     ❷ Only second</source>
         <translation>     ❷ Само втория</translation>
     </message>
@@ -65,93 +60,93 @@
         <translation>Настройки на монитора</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.ui" line="27"/>
-        <source>Saved profiles</source>
+        <location filename="../managesavedsettings.ui" line="25"/>
+        <source>Saved Profiles</source>
         <translation>Запазени профили</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.ui" line="45"/>
-        <location filename="../managesavedsettings.cpp" line="138"/>
+        <location filename="../managesavedsettings.ui" line="43"/>
+        <location filename="../managesavedsettings.cpp" line="148"/>
         <source>Rename</source>
         <translation>Преименуване</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.ui" line="52"/>
+        <location filename="../managesavedsettings.ui" line="50"/>
         <source>Delete</source>
         <translation>Изтриване</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="62"/>
+        <location filename="../managesavedsettings.cpp" line="65"/>
         <source>Mode: %1x%2</source>
         <translation>Режим: %1x%2</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="63"/>
+        <location filename="../managesavedsettings.cpp" line="66"/>
         <source>Rate: %1 Hz</source>
         <translation>Честота: %1 Hz</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="66"/>
+        <location filename="../managesavedsettings.cpp" line="69"/>
         <source>None</source>
         <translation>Без</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="66"/>
         <location filename="../managesavedsettings.cpp" line="69"/>
         <location filename="../managesavedsettings.cpp" line="72"/>
         <location filename="../managesavedsettings.cpp" line="75"/>
+        <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Rotation: %1</source>
         <translation>Завъртане: %1</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="69"/>
+        <location filename="../managesavedsettings.cpp" line="72"/>
         <source>Left</source>
         <translation>Наляво</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="72"/>
+        <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Inverted</source>
         <translation>Наобратно</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="75"/>
+        <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Right</source>
         <translation>Надясно</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="78"/>
+        <location filename="../managesavedsettings.cpp" line="81"/>
         <source>Position: %1x%2</source>
         <translation>Позиция: %1x%2</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="79"/>
+        <location filename="../managesavedsettings.cpp" line="82"/>
         <source>Primary: %1</source>
         <translation>Основен: %1</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="79"/>
-        <location filename="../managesavedsettings.cpp" line="80"/>
+        <location filename="../managesavedsettings.cpp" line="82"/>
+        <location filename="../managesavedsettings.cpp" line="83"/>
         <source>Yes</source>
         <translation>Да</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="79"/>
-        <location filename="../managesavedsettings.cpp" line="80"/>
+        <location filename="../managesavedsettings.cpp" line="82"/>
+        <location filename="../managesavedsettings.cpp" line="83"/>
         <source>No</source>
         <translation>Не</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="80"/>
+        <location filename="../managesavedsettings.cpp" line="83"/>
         <source>Enabled: %1</source>
         <translation>Активиран: %1</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="172"/>
+        <location filename="../managesavedsettings.cpp" line="186"/>
         <source>Profile Activation Failed</source>
         <translation>Активирането на профила е неуспешно</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="173"/>
+        <location filename="../managesavedsettings.cpp" line="187"/>
         <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
@@ -160,7 +155,7 @@ Please choose from the highlighted configurations.</source>
 Моля, изберете от откроените конфигурации.</translation>
     </message>
     <message>
-        <location filename="../managesavedsettings.cpp" line="138"/>
+        <location filename="../managesavedsettings.cpp" line="148"/>
         <source>Name:</source>
         <translation>Име:</translation>
     </message>
@@ -182,32 +177,18 @@ Please choose from the highlighted configurations.</source>
     </message>
     <message>
         <location filename="../monitorsettingsdialog.ui" line="69"/>
-        <location filename="../monitorsettingsdialog.cpp" line="281"/>
+        <location filename="../monitorsettingsdialog.cpp" line="289"/>
         <source>Profiles</source>
         <translation>Профили</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="65"/>
-        <source>Platform Unsupported</source>
-        <translation>Неподдържана платформа</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="66"/>
-        <source>LXQt monitor settings are currently unsupported under this wayland compositor.
-
-You can configure your monitor(s) with kanshi.</source>
-        <translation>Настройките на LXQt за монитор понастоящем не се поддържат под Wayland.
-
-Можете да конфигурирате монитора(ите) си с kanshi.</translation>
-    </message>
-    <message>
-        <location filename="../monitorsettingsdialog.cpp" line="119"/>
+        <location filename="../monitorsettingsdialog.cpp" line="115"/>
         <source>Fast Menu</source>
         <translation>Кратко меню</translation>
     </message>
     <message>
-        <location filename="../monitorsettingsdialog.cpp" line="123"/>
-        <source>Set position</source>
+        <location filename="../monitorsettingsdialog.cpp" line="119"/>
+        <source>Set Position</source>
         <translation>Задаване на позиция</translation>
     </message>
 </context>
