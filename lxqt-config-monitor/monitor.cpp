@@ -18,6 +18,26 @@
 
 #include "monitor.h"
 
+#include <algorithm>
+
+bool MonitorSettings::operator==(const MonitorSettings &other) const
+{
+    // Not currentMode, as mode ids can change between runs while the size and rate stay the same.
+    // The rate and scale are compared loosely, as they go through the settings file.
+    return name == other.name && hash == other.hash && connected == other.connected
+        && enabled == other.enabled && primary == other.primary
+        && xPos == other.xPos && yPos == other.yPos
+        && currentModeWidth == other.currentModeWidth && currentModeHeight == other.currentModeHeight
+        && qAbs(currentModeRate - other.currentModeRate) < 0.01f
+        && rotation == other.rotation && qAbs(scale - other.scale) < 0.001;
+}
+
+bool sameMonitors(const QList<MonitorSettings> &a, const QList<MonitorSettings> &b)
+{
+    // In any order, as wlroots based compositors can number the outputs differently between runs.
+    return std::ranges::is_permutation(a, b);
+}
+
 bool MonitorSavedSettings::operator==(const MonitorSavedSettings &obj) const
 {
     if(name != obj.name)

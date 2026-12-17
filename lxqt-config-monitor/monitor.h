@@ -55,6 +55,8 @@ struct MonitorSettings {
     int yPos;
     int rotation;
     double scale; // 0 if not saved
+
+    bool operator==(const MonitorSettings &other) const;
 };
 
 struct MonitorSavedSettings {
@@ -64,6 +66,10 @@ struct MonitorSavedSettings {
     
     bool operator==(const MonitorSavedSettings &obj) const;
 };
+
+/**Whether both are the same layout, in any order.
+ */
+bool sameMonitors(const QList<MonitorSettings> &a, const QList<MonitorSettings> &b);
 
 /**This function saves a list of MonitorSettings in QSettings file.
  * Before using this function, QSettings group must be opened.

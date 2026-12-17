@@ -41,9 +41,12 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QString>
+#include <QPushButton>
 #include <lxqtautostartentry.h>
 
 #include <XdgDirs>
+
+#include <algorithm>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -57,6 +60,13 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
         if (config && config->screen()) {
             mOldConfig = config->clone();
             loadConfiguration(config);
+            // After loadConfiguration(), as a single monitor is made primary there, as it is when saved.
+            const QList<MonitorSettings> running = monitorSettings(mConfig);
+            // A profile can run without being the current config, e.g. applied from the profiles dialog.
+            mUnsaved = std::ranges::none_of(savedProfiles(), [&](const MonitorSavedSettings &saved) {
+                return sameMonitors(saved.monitors, running);
+            });
+            updateButtons(false);
         }
         else if(!config)
         {
@@ -69,6 +79,8 @@ MonitorSettingsDialog::MonitorSettingsDialog() :
             exit(2);
         }
     });
+
+    updateButtons(false);
 
     connect(ui.buttonBox, &QDialogButtonBox::clicked, [&] (QAbstractButton *button) {
         if (ui.buttonBox->standardButton(button) == QDialogButtonBox::Apply)
@@ -152,6 +164,14 @@ void MonitorSettingsDialog::loadConfiguration(KScreen::ConfigPtr config)
         monitorPicture->setScene(monitors);
 
     ui.monitorList->setCurrentRow(0);
+
+    // Connected only now, as creating the widgets can change the outputs.
+    for (const KScreen::OutputPtr &output : outputs) {
+        for (auto changed : {&KScreen::Output::isEnabledChanged, &KScreen::Output::posChanged,
+                             &KScreen::Output::currentModeIdChanged, &KScreen::Output::rotationChanged,
+                             &KScreen::Output::scaleChanged, &KScreen::Output::priorityChanged})
+            connect(output.data(), changed, this, [this] { updateButtons(true); });
+    }
 }
 
 void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
@@ -159,6 +179,7 @@ void MonitorSettingsDialog::applyConfiguration(bool saveConfigOk)
     if( KScreenUtils::applyConfig(mConfig, mOldConfig) )
     {
         mOldConfig = mConfig->clone();
+        mUnsaved = !saveConfigOk;
         if (saveConfigOk)
             saveConfiguration(mConfig);
         // Shows what was really applied, e.g. labwc can move a monitor it places itself.
@@ -193,6 +214,8 @@ void MonitorSettingsDialog::reloadConfiguration()
     ui.monitorList->setCurrentRow(row);
     if (QTabWidget *newTabs = ui.stackedWidget->currentWidget() ? ui.stackedWidget->currentWidget()->findChild<QTabWidget *>() : nullptr)
         newTabs->setCurrentIndex(tab);
+
+    updateButtons(false);
 }
 
 void MonitorSettingsDialog::accept()
@@ -207,9 +230,8 @@ void MonitorSettingsDialog::reject()
     QDialog::reject();
 }
 
-void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
+QList<MonitorSettings> MonitorSettingsDialog::monitorSettings(const KScreen::ConfigPtr &config)
 {
-
     QList<MonitorSettings> currentSettings;
     const KScreen::OutputList outputs = config->outputs();
     for (const KScreen::OutputPtr &output : outputs)
@@ -238,6 +260,22 @@ void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
         }
         currentSettings.append(monitor);
     }
+    return currentSettings;
+}
+
+QList<MonitorSavedSettings> MonitorSettingsDialog::savedProfiles()
+{
+    LXQt::Settings settings(QStringLiteral("lxqt-config-monitor"));
+    QList<MonitorSavedSettings> monitors;
+    settings.beginGroup(QStringLiteral("SavedConfigs"));
+    loadMonitorSettings(settings, monitors);
+    settings.endGroup();
+    return monitors;
+}
+
+void MonitorSettingsDialog::saveConfiguration(KScreen::ConfigPtr config)
+{
+    const QList<MonitorSettings> currentSettings = monitorSettings(config);
 
     LXQt::Settings settings(QStringLiteral("lxqt-config-monitor"));
     settings.beginGroup(QStringLiteral("currentConfig"));
@@ -288,6 +326,12 @@ void MonitorSettingsDialog::showSettingsDialog()
 
     SettingsDialog settingsDialog(tr("Profiles"), &settings, mConfig, this);
     settingsDialog.exec();
+}
+
+void MonitorSettingsDialog::updateButtons(bool edited)
+{
+    ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(edited);
+    ui.buttonBox->button(QDialogButtonBox::Save)->setEnabled(edited || mUnsaved);
 }
 
 void MonitorSettingsDialog::saveSize()
