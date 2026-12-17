@@ -28,9 +28,6 @@
 #include <X11/extensions/XInput2.h>
 #include <libinput-properties.h>
 
-// somehow libinput does not define this property
-#define PROP_DEVICE_ENABLED "Device Enabled"
-
 static QList<QVariant> xi2_get_device_property(int deviceid, const char* prop)
 {
     QList<QVariant> ret;

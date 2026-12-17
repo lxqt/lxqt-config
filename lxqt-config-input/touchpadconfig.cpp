@@ -129,8 +129,7 @@ void TouchpadConfig::initControls()
     ui.edgeScrollingRadioButton->setEnabled(scrollMethodsAvailable & EDGE);
     ui.buttonScrollingRadioButton->setEnabled(scrollMethodsAvailable & BUTTON);
 
-    ScrollingMethod scrollingMethodEnabled = device
-    .scrollingMethodEnabled();
+    ScrollingMethod scrollingMethodEnabled = device.scrollingMethodEnabled();
     if (scrollingMethodEnabled == TWO_FINGER)
     {
         ui.twoFingerScrollingRadioButton->setChecked(true);
