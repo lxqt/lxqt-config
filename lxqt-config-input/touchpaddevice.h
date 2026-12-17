@@ -34,7 +34,7 @@ enum ScrollingMethod
     BUTTON = 4
 };
 
-const char DEVICE_ENABLED[] = "deviceEnabled";
+const char DEVICE_ENABLED[] = "sendEventsModeDisabledOnExternalMouse";
 const char TAPPING_ENABLED[] = "tappingEnabled";
 const char NATURAL_SCROLLING_ENABLED[] = "naturalScrollingEnabled";
 const char DISABLE_WHILE_TYPING_ENABLED[] = "disableWhileTypingEnabled";
@@ -55,21 +55,21 @@ public:
     auto xinputDriver() const { return m_xinputDriver; }
     auto xinputDriverSupported() const { return m_xinputDriver == QStringLiteral("libinput"); }
 
-    int deviceEnabled() const;
+    bool sendEventsModeDisabledOnExternalMouse() const;
     int tappingEnabled() const;
     int naturalScrollingEnabled() const;
     int disableWhileTypingEnabled() const;
     int tapToDragEnabled() const;
     int dragLockEnabled() const;
     float accelSpeed() const;
-    bool setDeviceEnabled(bool enabled) const;
+    bool setSendEventsModeDisabledOnExternalMouse(bool enabled) const;
     bool setTappingEnabled(bool enabled) const;
     bool setNaturalScrollingEnabled(bool enabled) const;
     bool setDisableWhileTypingEnabled(bool enabled) const;
     bool setTapToDragEnabled(bool enabled) const;
     bool setDragLockEnabled(bool enabled) const;
     bool setAccelSpeed(float speed) const;
-    bool oldDeviceEnabled() const { return m_oldDeviceEnabled; }
+    bool oldSendEventsModeDisabledOnExternalMouse() const { return m_oldSendEventsModeDisabledOnExternalMouse; }
     bool oldTappingEnabled() const { return m_oldTappingEnabled; }
     bool oldNaturalScrollingEnabled() const { return m_oldNaturalScrollingEnabled; }
     bool oldDisableWhileTypingEnabled() const { return m_oldDisableWhileTypingEnabled; }
@@ -90,7 +90,7 @@ private:
     QString devnode;
     int deviceid;
 
-    bool m_oldDeviceEnabled;
+    bool m_oldSendEventsModeDisabledOnExternalMouse;
     bool m_oldTappingEnabled;
     bool m_oldNaturalScrollingEnabled;
     bool m_oldDisableWhileTypingEnabled;

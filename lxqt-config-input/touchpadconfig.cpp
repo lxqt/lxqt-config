@@ -49,7 +49,7 @@ TouchpadConfig::TouchpadConfig(LXQt::Settings* _settings, QWidget* parent):
 
     connect(ui.devicesComboBox, &QComboBox::currentIndexChanged, this,
             [this] (int /*index*/) { initControls(); }); // update GUI on device change
-    connect(ui.deviceEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
+    connect(ui.SendEventsModeDisabledOnExternalMouseCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.tappingEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.naturalScrollingEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.disableWhileTypingCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
@@ -89,7 +89,7 @@ void TouchpadConfig::initControls()
     }
 
     const TouchpadDevice& device = devices[curDevice];
-    initFeatureControl(ui.deviceEnabledCheckBox, device.deviceEnabled());
+    initFeatureControl(ui.SendEventsModeDisabledOnExternalMouseCheckBox, device.sendEventsModeDisabledOnExternalMouse());
     initFeatureControl(ui.tappingEnabledCheckBox, device.tappingEnabled());
     initFeatureControl(ui.naturalScrollingEnabledCheckBox, device.naturalScrollingEnabled());
     initFeatureControl(ui.disableWhileTypingCheckBox, device.disableWhileTypingEnabled());
@@ -129,7 +129,8 @@ void TouchpadConfig::initControls()
     ui.edgeScrollingRadioButton->setEnabled(scrollMethodsAvailable & EDGE);
     ui.buttonScrollingRadioButton->setEnabled(scrollMethodsAvailable & BUTTON);
 
-    ScrollingMethod scrollingMethodEnabled = device.scrollingMethodEnabled();
+    ScrollingMethod scrollingMethodEnabled = device
+    .scrollingMethodEnabled();
     if (scrollingMethodEnabled == TWO_FINGER)
     {
         ui.twoFingerScrollingRadioButton->setChecked(true);
@@ -180,7 +181,7 @@ void TouchpadConfig::reset()
 {
     for (const TouchpadDevice& device : std::as_const(devices))
     {
-        device.setDeviceEnabled(device.oldDeviceEnabled());
+        device.setSendEventsModeDisabledOnExternalMouse(device.oldSendEventsModeDisabledOnExternalMouse());
         device.setTappingEnabled(device.oldTappingEnabled());
         device.setNaturalScrollingEnabled(device.oldNaturalScrollingEnabled());
         device.setDisableWhileTypingEnabled(device.oldDisableWhileTypingEnabled());
@@ -203,10 +204,10 @@ void TouchpadConfig::applyConfig()
     bool acceptSetting = false;
     TouchpadDevice& device = devices[curDevice];
 
-    bool enable = ui.deviceEnabledCheckBox->checkState() == Qt::Checked;
-    if (enable != (device.deviceEnabled() > 0))
+    bool enable = ui.SendEventsModeDisabledOnExternalMouseCheckBox->checkState() == Qt::Checked;
+    if (enable != (device.sendEventsModeDisabledOnExternalMouse() > 0))
     {
-        device.setDeviceEnabled(enable);
+        device.setSendEventsModeDisabledOnExternalMouse(enable);
         acceptSetting = true;
     }
 

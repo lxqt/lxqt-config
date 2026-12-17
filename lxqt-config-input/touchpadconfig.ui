@@ -22,9 +22,9 @@
     </widget>
    </item>
    <item row="1" column="0">
-    <widget class="QCheckBox" name="deviceEnabledCheckBox">
+    <widget class="QCheckBox" name="SendEventsModeDisabledOnExternalMouseCheckBox">
      <property name="text">
-      <string>Enable this device</string>
+      <string>Disable with external mouse</string>
      </property>
     </widget>
    </item>
