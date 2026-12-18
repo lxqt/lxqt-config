@@ -42,7 +42,7 @@
     <message>
         <location filename="../brightnesssettings.cpp" line="55"/>
         <source>Currently unsupported under Wayland</source>
-        <translation type="unfinished"></translation>
+        <translation>Actualment no és compatible amb Wayland</translation>
     </message>
     <message>
         <location filename="../brightnesssettings.cpp" line="123"/>

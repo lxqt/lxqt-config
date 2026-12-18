@@ -353,8 +353,8 @@ Please choose from the highlighted configurations.</source>
         <location filename="../timeoutdialog.cpp" line="63"/>
         <source>%n second(s) remaining</source>
         <translation>
-            <numerusform>%1 sekund tilbage</numerusform>
-            <numerusform>%1 sekunder tilbage</numerusform>
+            <numerusform>%n sekund tilbage</numerusform>
+            <numerusform>%n sekunder tilbage</numerusform>
         </translation>
     </message>
 </context>

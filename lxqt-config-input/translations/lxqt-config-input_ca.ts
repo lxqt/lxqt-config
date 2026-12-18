@@ -260,12 +260,12 @@ El ratolí, el ratolí tàctil i el teclat es poden configurar a la configuraci�
     <message>
         <location filename="../touchpadconfig.ui" line="20"/>
         <source>&lt;b&gt;Mouse and Touchpad&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Ratolí i ratolí tàctil&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../touchpadconfig.ui" line="74"/>
         <source>Disable while typing</source>
-        <translation type="unfinished"></translation>
+        <translation>Desactiva mentre s&apos;escriu</translation>
     </message>
     <message>
         <location filename="../touchpadconfig.ui" line="90"/>
@@ -275,7 +275,7 @@ El ratolí, el ratolí tàctil i el teclat es poden configurar a la configuraci�
     <message>
         <location filename="../touchpadconfig.ui" line="113"/>
         <source>Drag lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloqueig d&apos;arrossegament</translation>
     </message>
     <message>
         <location filename="../touchpadconfig.ui" line="140"/>
