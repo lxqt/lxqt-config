@@ -6,7 +6,7 @@
     <message>
         <location filename="../fastmenu.ui" line="20"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità</translation>
     </message>
     <message>
         <location filename="../fastmenu.ui" line="37"/>
@@ -83,7 +83,7 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="66"/>
         <source>Rate: %1 Hz</source>
-        <translation>Rata: %1 Hz</translation>
+        <translation>Frequenza di aggiornamento: %1 Hz</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="69"/>
@@ -150,9 +150,9 @@
         <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation>Il profilo selezionato non può essere applicato ai monitor attualmente attivi
+        <translation>Il profilo selezionato non può essere applicato ai monitor attualmente attivi.
 
-Scegli un profilo tra quello evidenziati per favore.</translation>
+Selezionare una delle configurazioni evidenziate.</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="148"/>
@@ -232,7 +232,7 @@ Scegli un profilo tra quello evidenziati per favore.</translation>
     <message>
         <location filename="../monitorwidget.ui" line="58"/>
         <source>Refresh rate:</source>
-        <translation>Intervallo di aggiornamento:</translation>
+        <translation>Frequenza di aggiornamento:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="75"/>
@@ -355,8 +355,8 @@ Scegli un profilo tra quello evidenziati per favore.</translation>
         <location filename="../timeoutdialog.cpp" line="63"/>
         <source>%n second(s) remaining</source>
         <translation>
-            <numerusform>%1 secondo rimanente</numerusform>
-            <numerusform>%1 secondi rimanenti</numerusform>
+            <numerusform>%n secondo rimanente</numerusform>
+            <numerusform>%n secondi rimanenti</numerusform>
         </translation>
     </message>
 </context>

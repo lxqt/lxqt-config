@@ -6,7 +6,7 @@
     <message>
         <location filename="../fastmenu.ui" line="20"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Tryby</translation>
     </message>
     <message>
         <location filename="../fastmenu.ui" line="37"/>

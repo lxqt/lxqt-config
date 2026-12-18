@@ -77,12 +77,12 @@
     <message>
         <location filename="../fontsconfig.ui" line="64"/>
         <source>Italic</source>
-        <translation>Kursīvs</translation>
+        <translation>Slīpraksts</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="69"/>
         <source>Bold Italic</source>
-        <translation>Trekns kursīvs</translation>
+        <translation>Trekns slīpraksts</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="94"/>
