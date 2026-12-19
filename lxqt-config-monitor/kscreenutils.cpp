@@ -93,7 +93,7 @@ bool KScreenUtils::applyConfig(KScreen::ConfigPtr &config, KScreen::ConfigPtr &o
     if (config && canApply(config)) {
         const bool applied = setConfig(config);
 
-        TimeoutDialog mTimeoutDialog;
+        TimeoutDialog mTimeoutDialog(qApp->activeWindow());
         if (!applied || mTimeoutDialog.exec() == QDialog::Rejected) {
             KScreenUtils::updateScreenSize(oldConfig);
             setConfig(oldConfig);
