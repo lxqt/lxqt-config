@@ -277,8 +277,8 @@ void TouchpadDevice::loadSettings(LXQt::Settings* settings)
         qDebug() << "Load settings for" << device.name();
 
         settings->beginGroup(device.escapedName());
-        if (settings->contains(QLatin1String(DEVICE_ENABLED))) {
-            device.setSendEventsModeDisabledOnExternalMouse(settings->value(QLatin1String(DEVICE_ENABLED)).toBool());
+        if (settings->contains(QLatin1String(DEVICE_ENABLED_ON_EXTERNALMOUSE))) {
+            device.setSendEventsModeDisabledOnExternalMouse(settings->value(QLatin1String(DEVICE_ENABLED_ON_EXTERNALMOUSE)).toBool());
         }
         if (settings->contains(QLatin1String(TAPPING_ENABLED))) {
             device.setTappingEnabled(settings->value(QLatin1String(TAPPING_ENABLED)).toBool());
@@ -312,7 +312,7 @@ void TouchpadDevice::saveSettings(LXQt::Settings* settings) const
     settings->beginGroup(QStringLiteral("Touchpad"));
 
     settings->beginGroup(escapedName());
-    settings->setValue(QLatin1String(DEVICE_ENABLED), sendEventsModeDisabledOnExternalMouse());
+    settings->setValue(QLatin1String(DEVICE_ENABLED_ON_EXTERNALMOUSE), sendEventsModeDisabledOnExternalMouse());
     settings->setValue(QLatin1String(TAPPING_ENABLED), tappingEnabled());
     settings->setValue(QLatin1String(NATURAL_SCROLLING_ENABLED), naturalScrollingEnabled());
     settings->setValue(QLatin1String(DISABLE_WHILE_TYPING_ENABLED), disableWhileTypingEnabled());
@@ -338,9 +338,11 @@ int TouchpadDevice::featureEnabled(const char* prop) const
     }
 }
 
-bool TouchpadDevice::sendEventsModeDisabledOnExternalMouse() const
+int TouchpadDevice::sendEventsModeDisabledOnExternalMouse() const
 {
-    return get_xi2_property(LIBINPUT_PROP_SENDEVENTS_ENABLED).at(1).toInt() != 0;
+    if (get_xi2_property(LIBINPUT_PROP_SENDEVENTS_AVAILABLE).value(1).toInt() == 0)
+        return -1;
+    return get_xi2_property(LIBINPUT_PROP_SENDEVENTS_ENABLED).value(1).toInt();
 }
 
 int TouchpadDevice::tappingEnabled() const
@@ -381,8 +383,12 @@ float TouchpadDevice::accelSpeed() const
 
 bool TouchpadDevice::setSendEventsModeDisabledOnExternalMouse(bool enabled) const
 {
+    if (sendEventsModeDisabledOnExternalMouse() < 0)
+        return false; // not supported by this device
+    // keep the "disabled" mode as it is
+    const int disabled = get_xi2_property(LIBINPUT_PROP_SENDEVENTS_ENABLED).value(0).toInt();
     return set_xi2_property(LIBINPUT_PROP_SENDEVENTS_ENABLED,
-                            QList<QVariant>{0, enabled ? 1 : 0});
+                            QList<QVariant>{disabled, enabled ? 1 : 0});
 }
 
 bool TouchpadDevice::setTappingEnabled(bool enabled) const

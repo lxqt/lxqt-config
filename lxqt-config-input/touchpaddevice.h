@@ -34,7 +34,7 @@ enum ScrollingMethod
     BUTTON = 4
 };
 
-const char DEVICE_ENABLED[] = "sendEventsModeDisabledOnExternalMouse";
+const char DEVICE_ENABLED_ON_EXTERNALMOUSE[] = "sendEventsModeDisabledOnExternalMouse";
 const char TAPPING_ENABLED[] = "tappingEnabled";
 const char NATURAL_SCROLLING_ENABLED[] = "naturalScrollingEnabled";
 const char DISABLE_WHILE_TYPING_ENABLED[] = "disableWhileTypingEnabled";
@@ -55,7 +55,7 @@ public:
     auto xinputDriver() const { return m_xinputDriver; }
     auto xinputDriverSupported() const { return m_xinputDriver == QStringLiteral("libinput"); }
 
-    bool sendEventsModeDisabledOnExternalMouse() const;
+    int sendEventsModeDisabledOnExternalMouse() const;
     int tappingEnabled() const;
     int naturalScrollingEnabled() const;
     int disableWhileTypingEnabled() const;
