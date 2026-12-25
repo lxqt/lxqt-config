@@ -34,7 +34,7 @@ enum ScrollingMethod
     BUTTON = 4
 };
 
-const char DEVICE_ENABLED_ON_EXTERNALMOUSE[] = "sendEventsModeDisabledOnExternalMouse";
+const char SEND_EVENTS_DISABLED_ON_EXTERNAL_MOUSE[] = "sendEventsModeDisabledOnExternalMouse";
 const char TAPPING_ENABLED[] = "tappingEnabled";
 const char NATURAL_SCROLLING_ENABLED[] = "naturalScrollingEnabled";
 const char DISABLE_WHILE_TYPING_ENABLED[] = "disableWhileTypingEnabled";

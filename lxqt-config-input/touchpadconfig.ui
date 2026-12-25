@@ -34,7 +34,7 @@
    <item row="2" column="0">
     <widget class="QCheckBox" name="SendEventsModeDisabledOnExternalMouseCheckBox">
      <property name="text">
-      <string>Disable with external mouse</string>
+      <string>Disable touchpad with external mouse</string>
      </property>
     </widget>
    </item>

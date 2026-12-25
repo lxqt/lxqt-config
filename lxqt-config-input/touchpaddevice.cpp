@@ -277,8 +277,8 @@ void TouchpadDevice::loadSettings(LXQt::Settings* settings)
         qDebug() << "Load settings for" << device.name();
 
         settings->beginGroup(device.escapedName());
-        if (settings->contains(QLatin1String(DEVICE_ENABLED_ON_EXTERNALMOUSE))) {
-            device.setSendEventsModeDisabledOnExternalMouse(settings->value(QLatin1String(DEVICE_ENABLED_ON_EXTERNALMOUSE)).toBool());
+        if (settings->contains(QLatin1String(SEND_EVENTS_DISABLED_ON_EXTERNAL_MOUSE))) {
+            device.setSendEventsModeDisabledOnExternalMouse(settings->value(QLatin1String(SEND_EVENTS_DISABLED_ON_EXTERNAL_MOUSE)).toBool());
         }
         if (settings->contains(QLatin1String(TAPPING_ENABLED))) {
             device.setTappingEnabled(settings->value(QLatin1String(TAPPING_ENABLED)).toBool());
@@ -312,7 +312,7 @@ void TouchpadDevice::saveSettings(LXQt::Settings* settings) const
     settings->beginGroup(QStringLiteral("Touchpad"));
 
     settings->beginGroup(escapedName());
-    settings->setValue(QLatin1String(DEVICE_ENABLED_ON_EXTERNALMOUSE), sendEventsModeDisabledOnExternalMouse());
+    settings->setValue(QLatin1String(SEND_EVENTS_DISABLED_ON_EXTERNAL_MOUSE), sendEventsModeDisabledOnExternalMouse());
     settings->setValue(QLatin1String(TAPPING_ENABLED), tappingEnabled());
     settings->setValue(QLatin1String(NATURAL_SCROLLING_ENABLED), naturalScrollingEnabled());
     settings->setValue(QLatin1String(DISABLE_WHILE_TYPING_ENABLED), disableWhileTypingEnabled());
