@@ -24,10 +24,7 @@
 
 #include <QListView>
 
-#define KDE_DEPRECATED
-
 class QCategoryDrawer;
-class QCategoryDrawerV2;
 
 /**
   * @short Item view for listing items in a categorized fashion optionally

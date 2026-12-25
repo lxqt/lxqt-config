@@ -17,15 +17,13 @@
   * along with this library; see the file COPYING.LIB.  If not, write to
   * the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
   * Boston, MA 02110-1301, USA.
-  */
+**/
 
 #ifndef KCATEGORYDRAWER_H
 #define KCATEGORYDRAWER_H
 
 #include <QObject>
 #include <QMouseEvent>
-
-#define KDE_DEPRECATED
 
 class QPainter;
 class QModelIndex;
@@ -41,10 +39,11 @@ class QCategorizedView;
   *
   * @warning Please use QCategoryDrawerV3 instead
   */
+
 class QCategoryDrawer
 {
 public:
-    KDE_DEPRECATED QCategoryDrawer();
+    QCategoryDrawer();
     virtual ~QCategoryDrawer();
 
     /**
@@ -104,48 +103,10 @@ private:
 
 
 /**
-  * @deprecated
-  *
-  * @since 4.4
-  *
-  * @warning Please use QCategoryDrawerV3 instead
-  */
-class QCategoryDrawerV2
-    : public QObject
-    , public QCategoryDrawer
-{
-    Q_OBJECT
-
-public:
-    KDE_DEPRECATED QCategoryDrawerV2(QObject *parent = nullptr);
-    ~QCategoryDrawerV2() override;
-
-    KDE_DEPRECATED virtual void mouseButtonPressed(const QModelIndex &index, QMouseEvent *event);
-    KDE_DEPRECATED virtual void mouseButtonReleased(const QModelIndex &index, QMouseEvent *event);
-    KDE_DEPRECATED virtual void mouseButtonMoved(const QModelIndex &index, QMouseEvent *event);
-    KDE_DEPRECATED virtual void mouseButtonDoubleClicked(const QModelIndex &index, QMouseEvent *event);
-
-Q_SIGNALS:
-    /**
-      * This signal becomes emitted when collapse or expand has been clicked.
-      */
-    void collapseOrExpandClicked(const QModelIndex &index);
-
-    /**
-      * Emit this signal on your subclass implementation to notify that something happened. Usually
-      * this will be triggered when you have received an event, and its position matched some "hot spot".
-      *
-      * You give this action the integer you want, and having connected this signal to your code,
-      * the connected slot can perform the needed changes (view, model, selection model, delegate...)
-      */
-    void actionRequested(int action, const QModelIndex &index);
-};
-
-/**
   * @since 4.5
   */
 class QCategoryDrawerV3
-    : public QCategoryDrawerV2
+    : public QCategoryDrawer
 {
     friend class QCategorizedView;
 
@@ -157,10 +118,6 @@ public:
       * @return The view this category drawer is associated with.
       */
     QCategorizedView *view() const;
-
-    using QCategoryDrawerV2::mouseButtonPressed;
-    using QCategoryDrawerV2::mouseButtonReleased;
-    using QCategoryDrawerV2::mouseButtonDoubleClicked;
 
 protected:
     /**

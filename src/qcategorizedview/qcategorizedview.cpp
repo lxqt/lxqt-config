@@ -111,7 +111,6 @@ QCategorizedView::Private::Private(QCategorizedView *q)
     : q(q)
     , proxyModel(nullptr)
     , categoryDrawer(nullptr)
-    , categoryDrawerV2(nullptr)
     , categoryDrawerV3(nullptr)
     , categorySpacing(5)
     , alternatingBlockColors(false)
@@ -662,17 +661,8 @@ QCategoryDrawer *QCategorizedView::categoryDrawer() const
 
 void QCategorizedView::setCategoryDrawer(QCategoryDrawer *categoryDrawer)
 {
-    if (d->categoryDrawerV2) {
-        disconnect(d->categoryDrawerV2, SIGNAL(collapseOrExpandClicked(QModelIndex)), this, SLOT(_k_slotCollapseOrExpandClicked(QModelIndex)));
-    }
-
     d->categoryDrawer = categoryDrawer;
-    d->categoryDrawerV2 = dynamic_cast<QCategoryDrawerV2*>(categoryDrawer);
     d->categoryDrawerV3 = dynamic_cast<QCategoryDrawerV3*>(categoryDrawer);
-
-    if (d->categoryDrawerV2) {
-        connect(d->categoryDrawerV2, SIGNAL(collapseOrExpandClicked(QModelIndex)), this, SLOT(_k_slotCollapseOrExpandClicked(QModelIndex)));
-    }
 }
 
 int QCategorizedView::categorySpacing() const
@@ -979,9 +969,7 @@ void QCategorizedView::mouseMoveEvent(QMouseEvent *event)
         update(rect.united(d->rubberBandRect));
         d->rubberBandRect = rect;
     }
-    if (!d->categoryDrawerV2) {
-        return;
-    }
+
     QHash<QString, Private::Block>::ConstIterator it(d->blocks.constBegin());
     while (it != d->blocks.constEnd()) {
         const Private::Block &block = *it;
@@ -1009,8 +997,6 @@ void QCategorizedView::mouseMoveEvent(QMouseEvent *event)
                 d->hoveredCategory = it.key();
             } else if (d->categoryDrawerV3) {
                 d->categoryDrawerV3->mouseMoved(categoryIndex, option.rect, event);
-            } else {
-                d->categoryDrawerV2->mouseButtonMoved(categoryIndex, event);
             }
             viewport()->update(option.rect);
             return;
@@ -1034,10 +1020,7 @@ void QCategorizedView::mousePressEvent(QMouseEvent *event)
         d->pressedPosition.rx() += horizontalOffset();
         d->pressedPosition.ry() += verticalOffset();
     }
-    if (!d->categoryDrawerV2) {
-        QListView::mousePressEvent(event);
-        return;
-    }
+
     QHash<QString, Private::Block>::ConstIterator it(d->blocks.constBegin());
     while (it != d->blocks.constEnd()) {
         const Private::Block &block = *it;
@@ -1047,8 +1030,6 @@ void QCategorizedView::mousePressEvent(QMouseEvent *event)
         if (option.rect.contains(mousePos)) {
             if (d->categoryDrawerV3) {
                 d->categoryDrawerV3->mouseButtonPressed(categoryIndex, option.rect, event);
-            } else {
-                d->categoryDrawerV2->mouseButtonPressed(categoryIndex, event);
             }
             viewport()->update(option.rect);
             if (!event->isAccepted()) {
@@ -1065,10 +1046,6 @@ void QCategorizedView::mouseReleaseEvent(QMouseEvent *event)
 {
     d->pressedPosition = QPoint();
     d->rubberBandRect = QRect();
-    if (!d->categoryDrawerV2) {
-        QListView::mouseReleaseEvent(event);
-        return;
-    }
     QHash<QString, Private::Block>::ConstIterator it(d->blocks.constBegin());
     while (it != d->blocks.constEnd()) {
         const Private::Block &block = *it;
@@ -1078,8 +1055,6 @@ void QCategorizedView::mouseReleaseEvent(QMouseEvent *event)
         if (option.rect.contains(mousePos)) {
             if (d->categoryDrawerV3) {
                 d->categoryDrawerV3->mouseButtonReleased(categoryIndex, option.rect, event);
-            } else {
-                d->categoryDrawerV2->mouseButtonReleased(categoryIndex, event);
             }
             viewport()->update(option.rect);
             if (!event->isAccepted()) {
