@@ -197,36 +197,6 @@ QCategoryDrawer &QCategoryDrawer::operator=(const QCategoryDrawer &cd)
     return *this;
 }
 
-QCategoryDrawerV2::QCategoryDrawerV2(QObject *parent)
-    : QObject(parent)
-    , QCategoryDrawer()
-{
-}
-
-QCategoryDrawerV2::~QCategoryDrawerV2()
-{
-}
-
-void QCategoryDrawerV2::mouseButtonPressed(const QModelIndex&, QMouseEvent *event)
-{
-    event->ignore();
-}
-
-void QCategoryDrawerV2::mouseButtonReleased(const QModelIndex&, QMouseEvent *event)
-{
-    event->ignore();
-}
-
-void QCategoryDrawerV2::mouseButtonMoved(const QModelIndex&, QMouseEvent *event)
-{
-    event->ignore();
-}
-
-void QCategoryDrawerV2::mouseButtonDoubleClicked(const QModelIndex&, QMouseEvent *event)
-{
-    event->ignore();
-}
-
 class QCategoryDrawerV3::Private
 {
 public:
@@ -243,7 +213,7 @@ public:
 };
 
 QCategoryDrawerV3::QCategoryDrawerV3(QCategorizedView *view)
-    : QCategoryDrawerV2(view)
+    : QCategoryDrawer()
     , d(new Private(view))
 {
 }
