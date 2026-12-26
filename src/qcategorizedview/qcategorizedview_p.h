@@ -131,11 +131,6 @@ public:
     void topToBottomVisualRect(const QModelIndex &index, Item &item,
                                const Block &block, const QPoint &blockPos) const;
 
-    /**
-      * Called when expand or collapse has been clicked on the category drawer.
-      */
-    void _k_slotCollapseOrExpandClicked(QModelIndex);
-
     QCategorizedView *q;
     QCategorizedSortFilterProxyModel *proxyModel;
     QCategoryDrawer *categoryDrawer;

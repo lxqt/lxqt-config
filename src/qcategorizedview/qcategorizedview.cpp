@@ -517,10 +517,6 @@ void QCategorizedView::Private::topToBottomVisualRect(const QModelIndex &index, 
     item.size.setWidth(viewportWidth());
 }
 
-void QCategorizedView::Private::_k_slotCollapseOrExpandClicked(QModelIndex)
-{
-}
-
 //END: Private part
 
 //BEGIN: Public part
