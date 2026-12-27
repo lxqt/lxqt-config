@@ -126,6 +126,11 @@ void TouchpadConfig::initControls()
         ui.accelSpeedDoubleSpinBox->setEnabled(false);
     }
 
+    int accelProfile = device.accelProfile();
+    ui.accelProfileCombo->blockSignals(true);
+    ui.accelProfileCombo->setCurrentIndex(accelProfile > 0 ? 1 : 0);  // 0 = adaptive, 1 = flat
+    ui.accelProfileCombo->blockSignals(false);
+
     int scrollMethodsAvailable = device.scrollMethodsAvailable();
     ui.twoFingerScrollingRadioButton->setEnabled(scrollMethodsAvailable & TWO_FINGER);
     ui.edgeScrollingRadioButton->setEnabled(scrollMethodsAvailable & EDGE);
