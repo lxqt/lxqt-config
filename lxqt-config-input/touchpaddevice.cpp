@@ -211,6 +211,7 @@ QList<TouchpadDevice> TouchpadDevice::enumerate_from_udev()
                 dev.m_oldTapToDragEnabled = dev.tapToDragEnabled();
                 dev.m_oldDragLockEnabled = dev.dragLockEnabled();
                 dev.m_oldAccelSpeed = dev.accelSpeed();
+                dev.m_oldAccelProfile = dev.accelProfile();
                 dev.m_oldScrollingMethodEnabled = dev.scrollingMethodEnabled();
                 ret << dev;
             }
@@ -298,6 +299,9 @@ void TouchpadDevice::loadSettings(LXQt::Settings* settings)
         if (settings->contains(QLatin1String(ACCELERATION_SPEED))) {
             device.setAccelSpeed(settings->value(QLatin1String(ACCELERATION_SPEED)).toFloat());
         }
+        if (settings->contains(QLatin1String(ACCELERATION_PROFILE))) {
+            device.setAccelProfile(settings->value(QLatin1String(ACCELERATION_PROFILE)).toBool());
+        }
         if (settings->contains(QLatin1String(SCROLLING_METHOD_ENABLED))) {
             device.setScrollingMethodEnabled(
                 static_cast<ScrollingMethod>(settings->value(QLatin1String(SCROLLING_METHOD_ENABLED)).toInt()));
@@ -319,6 +323,7 @@ void TouchpadDevice::saveSettings(LXQt::Settings* settings) const
     settings->setValue(QLatin1String(TAP_TO_DRAG_ENABLED), tapToDragEnabled());
     settings->setValue(QLatin1String(DRAG_LOCK_ENABLED), dragLockEnabled());
     settings->setValue(QLatin1String(ACCELERATION_SPEED), accelSpeed());
+    settings->setValue(QLatin1String(ACCELERATION_PROFILE), accelProfile());
     settings->setValue(QLatin1String(SCROLLING_METHOD_ENABLED), scrollingMethodEnabled());
     settings->endGroup(); // device name
 
@@ -381,6 +386,13 @@ float TouchpadDevice::accelSpeed() const
     }
 }
 
+int TouchpadDevice::accelProfile() const
+    {
+        const QList<QVariant> propVal = get_xi2_property(LIBINPUT_PROP_ACCEL_PROFILE_ENABLED);
+        // Order: adaptive, flat, (custom)
+        return propVal.size() >= 2 && propVal[1].toInt() != 0;
+    }
+
 bool TouchpadDevice::setSendEventsModeDisabledOnExternalMouse(bool enabled) const
 {
     if (sendEventsModeDisabledOnExternalMouse() < 0)
@@ -423,6 +435,14 @@ bool TouchpadDevice::setAccelSpeed(float speed) const
     l.append(speed);
 
     return set_xi2_property(LIBINPUT_PROP_ACCEL, l);
+}
+
+bool TouchpadDevice::setAccelProfile(bool profile) const
+{
+    QList<QVariant> values;
+    values << (profile ? 0 : 1)   // adaptive
+           << (profile ? 1 : 0);  // flat
+    return set_xi2_property(LIBINPUT_PROP_ACCEL_PROFILE_ENABLED, values);
 }
 
 int TouchpadDevice::scrollMethodsAvailable() const
