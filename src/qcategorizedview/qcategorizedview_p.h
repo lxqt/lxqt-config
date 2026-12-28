@@ -26,12 +26,7 @@
 
 class QCategorizedSortFilterProxyModel;
 class QCategoryDrawer;
-class QCategoryDrawerV2;
-class QCategoryDrawerV3;
 
-/**
-  * @internal
-  */
 class QCategorizedView::Private
 {
 public:
@@ -135,19 +130,11 @@ public:
     void topToBottomVisualRect(const QModelIndex &index, Item &item,
                                const Block &block, const QPoint &blockPos) const;
 
-    /**
-      * Called when expand or collapse has been clicked on the category drawer.
-      */
-    void _k_slotCollapseOrExpandClicked(QModelIndex);
-
     QCategorizedView *q;
     QCategorizedSortFilterProxyModel *proxyModel;
     QCategoryDrawer *categoryDrawer;
-    QCategoryDrawerV2 *categoryDrawerV2;
-    QCategoryDrawerV3 *categoryDrawerV3;
     int categorySpacing;
     bool alternatingBlockColors;
-    bool collapsibleBlocks;
 
     Block *hoveredBlock;
     QString hoveredCategory;

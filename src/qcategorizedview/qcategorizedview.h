@@ -24,10 +24,7 @@
 
 #include <QListView>
 
-#define KDE_DEPRECATED
-
 class QCategoryDrawer;
-class QCategoryDrawerV2;
 
 /**
   * @short Item view for listing items in a categorized fashion optionally
@@ -84,7 +81,6 @@ class QCategorizedView
     Q_OBJECT
     Q_PROPERTY(int categorySpacing READ categorySpacing WRITE setCategorySpacing)
     Q_PROPERTY(bool alternatingBlockColors READ alternatingBlockColors WRITE setAlternatingBlockColors)
-    Q_PROPERTY(bool collapsibleBlocks READ collapsibleBlocks WRITE setCollapsibleBlocks)
 
 public:
     QCategorizedView(QWidget *parent = nullptr);
@@ -171,20 +167,6 @@ public:
       * @since 4.4
       */
     void setAlternatingBlockColors(bool enable);
-
-    /**
-      * @return Whether blocks can be collapsed or not.
-      *
-      * @since 4.4
-      */
-    bool collapsibleBlocks() const;
-
-    /**
-      * Sets whether blocks can be collapsed or not.
-      *
-      * @since 4.4
-      */
-    void setCollapsibleBlocks(bool enable);
 
     /**
       * @return Block of indexes that are into @p category.
@@ -315,8 +297,6 @@ protected Q_SLOTS:
 private:
     class Private;
     Private *const d;
-
-    Q_PRIVATE_SLOT(d, void _k_slotCollapseOrExpandClicked(QModelIndex))
 };
 
 #endif // KCATEGORIZEDVIEW_H

@@ -69,7 +69,6 @@ struct QCategorizedView::Private::Block
         , items(QList<Item>())
         , outOfQuarantine(false)
         , alternate(false)
-        , collapsed(false)
     {
     }
 
@@ -104,18 +103,14 @@ struct QCategorizedView::Private::Block
 
     // should we alternate its color ? is just a hint, could not be used
     bool alternate;
-    bool collapsed;
 };
 
 QCategorizedView::Private::Private(QCategorizedView *q)
     : q(q)
     , proxyModel(nullptr)
     , categoryDrawer(nullptr)
-    , categoryDrawerV2(nullptr)
-    , categoryDrawerV3(nullptr)
     , categorySpacing(5)
     , alternatingBlockColors(false)
-    , collapsibleBlocks(false)
     , hoveredBlock(new Block())
     , hoveredIndex(QModelIndex())
     , pressedPosition(QPoint())
@@ -246,10 +241,6 @@ QPoint QCategorizedView::Private::blockPosition(const QString &category)
 int QCategorizedView::Private::blockHeight(const QString &category)
 {
     Block &block = blocks[category];
-
-    if (block.collapsed) {
-        return 0;
-    }
 
     if (block.height > -1) {
         return block.height;
@@ -518,10 +509,6 @@ void QCategorizedView::Private::topToBottomVisualRect(const QModelIndex &index, 
     item.size.setWidth(viewportWidth());
 }
 
-void QCategorizedView::Private::_k_slotCollapseOrExpandClicked(QModelIndex)
-{
-}
-
 //END: Private part
 
 //BEGIN: Public part
@@ -634,24 +621,12 @@ QRect QCategorizedView::visualRect(const QModelIndex &index) const
     if (d->hasGrid()) {
         const QSize sizeGrid = gridSize();
         const QSize resultingSize = sizeHint.boundedTo(sizeGrid);
-        QRect res(item.topLeft.x() + ((sizeGrid.width() - resultingSize.width()) / 2),
-                  item.topLeft.y(), resultingSize.width(), resultingSize.height());
-        if (block.collapsed) {
-            // we can still do binary search, while we "hide" items. We move those items in collapsed
-            // blocks to the left and set a 0 height.
-            res.setLeft(-resultingSize.width());
-            res.setHeight(0);
-        }
+        const QRect res(item.topLeft.x() + ((sizeGrid.width() - resultingSize.width()) / 2),
+                        item.topLeft.y(), resultingSize.width(), resultingSize.height());
         return d->mapToViewport(res);
     }
 
-    QRect res(item.topLeft.x(), item.topLeft.y(), sizeHint.width(), sizeHint.height());
-    if (block.collapsed) {
-        // we can still do binary search, while we "hide" items. We move those items in collapsed
-        // blocks to the left and set a 0 height.
-        res.setLeft(-sizeHint.width());
-        res.setHeight(0);
-    }
+    const QRect res(item.topLeft.x(), item.topLeft.y(), sizeHint.width(), sizeHint.height());
     return d->mapToViewport(res);
 }
 
@@ -662,17 +637,7 @@ QCategoryDrawer *QCategorizedView::categoryDrawer() const
 
 void QCategorizedView::setCategoryDrawer(QCategoryDrawer *categoryDrawer)
 {
-    if (d->categoryDrawerV2) {
-        disconnect(d->categoryDrawerV2, SIGNAL(collapseOrExpandClicked(QModelIndex)), this, SLOT(_k_slotCollapseOrExpandClicked(QModelIndex)));
-    }
-
     d->categoryDrawer = categoryDrawer;
-    d->categoryDrawerV2 = dynamic_cast<QCategoryDrawerV2*>(categoryDrawer);
-    d->categoryDrawerV3 = dynamic_cast<QCategoryDrawerV3*>(categoryDrawer);
-
-    if (d->categoryDrawerV2) {
-        connect(d->categoryDrawerV2, SIGNAL(collapseOrExpandClicked(QModelIndex)), this, SLOT(_k_slotCollapseOrExpandClicked(QModelIndex)));
-    }
 }
 
 int QCategorizedView::categorySpacing() const
@@ -702,16 +667,6 @@ bool QCategorizedView::alternatingBlockColors() const
 void QCategorizedView::setAlternatingBlockColors(bool enable)
 {
     d->alternatingBlockColors = enable;
-}
-
-bool QCategorizedView::collapsibleBlocks() const
-{
-    return d->collapsibleBlocks;
-}
-
-void QCategorizedView::setCollapsibleBlocks(bool enable)
-{
-    d->collapsibleBlocks = enable;
 }
 
 QModelIndexList QCategorizedView::block(const QString &category)
@@ -826,8 +781,6 @@ void QCategorizedView::paintEvent(QPaintEvent *event)
         initViewItemOption(&option);
         option.features |= d->alternatingBlockColors && block.alternate ? QStyleOptionViewItem::Alternate
                                                                         : QStyleOptionViewItem::None;
-        option.state |= !d->collapsibleBlocks || !block.collapsed ? QStyle::State_Open
-                                                                  : QStyle::State_None;
         const int height = d->categoryDrawer->categoryHeight(categoryIndex, option);
         QPoint pos = d->blockPosition(it.key());
         pos.ry() -= height;
@@ -848,23 +801,17 @@ void QCategorizedView::paintEvent(QPaintEvent *event)
     if (intersecting.first.isValid() && intersecting.second.isValid()) {
         //BEGIN: draw items
         int i = intersecting.first.row();
-        int indexToCheckIfBlockCollapsed = i;
+        int indexToCheck = i;
         QModelIndex categoryIndex;
         QString category;
         Private::Block *block = nullptr;
         while (i <= intersecting.second.row()) {
-            //BEGIN: first check if the block is collapsed. if so, we have to skip the item painting
-            if (i == indexToCheckIfBlockCollapsed) {
+            if (i == indexToCheck) {
                 categoryIndex = d->proxyModel->index(i, d->proxyModel->sortColumn(), rootIndex());
                 category = categoryIndex.data(QCategorizedSortFilterProxyModel::CategoryDisplayRole).toString();
                 block = &d->blocks[category];
-                indexToCheckIfBlockCollapsed = block->firstIndex.row() + block->items.count();
-                if (block->collapsed) {
-                    i = indexToCheckIfBlockCollapsed;
-                    continue;
-                }
+                indexToCheck = block->firstIndex.row() + block->items.count();
             }
-            //END: first check if the block is collapsed. if so, we have to skip the item painting
 
             Q_ASSERT(block);
 
@@ -979,7 +926,7 @@ void QCategorizedView::mouseMoveEvent(QMouseEvent *event)
         update(rect.united(d->rubberBandRect));
         d->rubberBandRect = rect;
     }
-    if (!d->categoryDrawerV2) {
+    if (!d->categoryDrawer) {
         return;
     }
     QHash<QString, Private::Block>::ConstIterator it(d->blocks.constBegin());
@@ -997,30 +944,28 @@ void QCategorizedView::mouseMoveEvent(QMouseEvent *event)
         option.rect = d->mapToViewport(option.rect);
         const QPoint mousePos = viewport()->mapFromGlobal(QCursor::pos());
         if (option.rect.contains(mousePos)) {
-            if (d->categoryDrawerV3 && d->hoveredBlock->height != -1 && *d->hoveredBlock != block) {
+            if (d->hoveredBlock->height != -1 && *d->hoveredBlock != block) {
                 const QModelIndex categoryIndex = d->proxyModel->index(d->hoveredBlock->firstIndex.row(), d->proxyModel->sortColumn(), rootIndex());
                 const QStyleOptionViewItem option = d->blockRect(categoryIndex);
-                d->categoryDrawerV3->mouseLeft(categoryIndex, option.rect);
+                d->categoryDrawer->mouseLeft(categoryIndex, option.rect);
                 *d->hoveredBlock = block;
                 d->hoveredCategory = it.key();
                 viewport()->update(option.rect);
             } else if (d->hoveredBlock->height == -1) {
                 *d->hoveredBlock = block;
                 d->hoveredCategory = it.key();
-            } else if (d->categoryDrawerV3) {
-                d->categoryDrawerV3->mouseMoved(categoryIndex, option.rect, event);
             } else {
-                d->categoryDrawerV2->mouseButtonMoved(categoryIndex, event);
+                d->categoryDrawer->mouseMoved(categoryIndex, option.rect, event);
             }
             viewport()->update(option.rect);
             return;
         }
         ++it;
     }
-    if (d->categoryDrawerV3 && d->hoveredBlock->height != -1) {
+    if (d->hoveredBlock->height != -1) {
         const QModelIndex categoryIndex = d->proxyModel->index(d->hoveredBlock->firstIndex.row(), d->proxyModel->sortColumn(), rootIndex());
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
-        d->categoryDrawerV3->mouseLeft(categoryIndex, option.rect);
+        d->categoryDrawer->mouseLeft(categoryIndex, option.rect);
         *d->hoveredBlock = Private::Block();
         d->hoveredCategory = QString();
         viewport()->update(option.rect);
@@ -1034,7 +979,7 @@ void QCategorizedView::mousePressEvent(QMouseEvent *event)
         d->pressedPosition.rx() += horizontalOffset();
         d->pressedPosition.ry() += verticalOffset();
     }
-    if (!d->categoryDrawerV2) {
+    if (!d->categoryDrawer) {
         QListView::mousePressEvent(event);
         return;
     }
@@ -1045,11 +990,7 @@ void QCategorizedView::mousePressEvent(QMouseEvent *event)
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
         const QPoint mousePos = viewport()->mapFromGlobal(QCursor::pos());
         if (option.rect.contains(mousePos)) {
-            if (d->categoryDrawerV3) {
-                d->categoryDrawerV3->mouseButtonPressed(categoryIndex, option.rect, event);
-            } else {
-                d->categoryDrawerV2->mouseButtonPressed(categoryIndex, event);
-            }
+            d->categoryDrawer->mouseButtonPressed(categoryIndex, option.rect, event);
             viewport()->update(option.rect);
             if (!event->isAccepted()) {
                 QListView::mousePressEvent(event);
@@ -1065,7 +1006,7 @@ void QCategorizedView::mouseReleaseEvent(QMouseEvent *event)
 {
     d->pressedPosition = QPoint();
     d->rubberBandRect = QRect();
-    if (!d->categoryDrawerV2) {
+    if (!d->categoryDrawer) {
         QListView::mouseReleaseEvent(event);
         return;
     }
@@ -1076,11 +1017,7 @@ void QCategorizedView::mouseReleaseEvent(QMouseEvent *event)
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
         const QPoint mousePos = viewport()->mapFromGlobal(QCursor::pos());
         if (option.rect.contains(mousePos)) {
-            if (d->categoryDrawerV3) {
-                d->categoryDrawerV3->mouseButtonReleased(categoryIndex, option.rect, event);
-            } else {
-                d->categoryDrawerV2->mouseButtonReleased(categoryIndex, event);
-            }
+            d->categoryDrawer->mouseButtonReleased(categoryIndex, option.rect, event);
             viewport()->update(option.rect);
             if (!event->isAccepted()) {
                 QListView::mouseReleaseEvent(event);
@@ -1099,10 +1036,10 @@ void QCategorizedView::leaveEvent(QEvent *event)
         viewport()->update(visualRect(d->hoveredIndex));
         d->hoveredIndex = QModelIndex();
     }
-    if (d->categoryDrawerV3 && d->hoveredBlock->height != -1) {
+    if (d->categoryDrawer && d->hoveredBlock->height != -1) {
         const QModelIndex categoryIndex = d->proxyModel->index(d->hoveredBlock->firstIndex.row(), d->proxyModel->sortColumn(), rootIndex());
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
-        d->categoryDrawerV3->mouseLeft(categoryIndex, option.rect);
+        d->categoryDrawer->mouseLeft(categoryIndex, option.rect);
         *d->hoveredBlock = Private::Block();
         d->hoveredCategory = QString();
         viewport()->update(option.rect);
@@ -1135,7 +1072,6 @@ void QCategorizedView::dropEvent(QDropEvent *event)
     QListView::dropEvent(event);
 }
 
-//TODO: improve se we take into account collapsed blocks
 //TODO: take into account when there is no grid and no uniformItemSizes
 QModelIndex QCategorizedView::moveCursor(CursorAction cursorAction,
                                          Qt::KeyboardModifiers modifiers)

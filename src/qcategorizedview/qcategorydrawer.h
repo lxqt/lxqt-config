@@ -25,8 +25,6 @@
 #include <QObject>
 #include <QMouseEvent>
 
-#define KDE_DEPRECATED
-
 class QPainter;
 class QModelIndex;
 class QStyleOption;
@@ -34,18 +32,28 @@ class QStyleOption;
 class QCategorizedView;
 
 /**
-  * @deprecated
-  *
   * The category drawing is performed by this class. It also gives information about the category
   * height and margins.
-  *
-  * @warning Please use QCategoryDrawerV3 instead
   */
 class QCategoryDrawer
+    : public QObject
 {
+    Q_OBJECT
+
+    friend class QCategorizedView;
+
 public:
-    KDE_DEPRECATED QCategoryDrawer();
-    virtual ~QCategoryDrawer();
+    /**
+      * Creates a drawer for the given view. The view becomes its parent, so it deletes
+      * the drawer when it is destroyed.
+      */
+    QCategoryDrawer(QCategorizedView *view);
+    ~QCategoryDrawer() override;
+
+    /**
+      * @return The view this category drawer is associated with.
+      */
+    QCategorizedView *view() const;
 
     /**
       * This method purpose is to draw a category represented by the given
@@ -94,73 +102,6 @@ public:
       * @since 4.4
       */
     void setRightMargin(int rightMargin);
-
-    QCategoryDrawer &operator=(const QCategoryDrawer &cd);
-
-private:
-    class Private;
-    Private *const d;
-};
-
-
-/**
-  * @deprecated
-  *
-  * @since 4.4
-  *
-  * @warning Please use QCategoryDrawerV3 instead
-  */
-class QCategoryDrawerV2
-    : public QObject
-    , public QCategoryDrawer
-{
-    Q_OBJECT
-
-public:
-    KDE_DEPRECATED QCategoryDrawerV2(QObject *parent = nullptr);
-    ~QCategoryDrawerV2() override;
-
-    KDE_DEPRECATED virtual void mouseButtonPressed(const QModelIndex &index, QMouseEvent *event);
-    KDE_DEPRECATED virtual void mouseButtonReleased(const QModelIndex &index, QMouseEvent *event);
-    KDE_DEPRECATED virtual void mouseButtonMoved(const QModelIndex &index, QMouseEvent *event);
-    KDE_DEPRECATED virtual void mouseButtonDoubleClicked(const QModelIndex &index, QMouseEvent *event);
-
-Q_SIGNALS:
-    /**
-      * This signal becomes emitted when collapse or expand has been clicked.
-      */
-    void collapseOrExpandClicked(const QModelIndex &index);
-
-    /**
-      * Emit this signal on your subclass implementation to notify that something happened. Usually
-      * this will be triggered when you have received an event, and its position matched some "hot spot".
-      *
-      * You give this action the integer you want, and having connected this signal to your code,
-      * the connected slot can perform the needed changes (view, model, selection model, delegate...)
-      */
-    void actionRequested(int action, const QModelIndex &index);
-};
-
-/**
-  * @since 4.5
-  */
-class QCategoryDrawerV3
-    : public QCategoryDrawerV2
-{
-    friend class QCategorizedView;
-
-public:
-    QCategoryDrawerV3(QCategorizedView *view);
-    ~QCategoryDrawerV3() override;
-
-    /**
-      * @return The view this category drawer is associated with.
-      */
-    QCategorizedView *view() const;
-
-    using QCategoryDrawerV2::mouseButtonPressed;
-    using QCategoryDrawerV2::mouseButtonReleased;
-    using QCategoryDrawerV2::mouseButtonDoubleClicked;
 
 protected:
     /**
