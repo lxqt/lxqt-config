@@ -111,7 +111,6 @@ QCategorizedView::Private::Private(QCategorizedView *q)
     : q(q)
     , proxyModel(nullptr)
     , categoryDrawer(nullptr)
-    , categoryDrawerV3(nullptr)
     , categorySpacing(5)
     , alternatingBlockColors(false)
     , collapsibleBlocks(false)
@@ -658,7 +657,6 @@ QCategoryDrawer *QCategorizedView::categoryDrawer() const
 void QCategorizedView::setCategoryDrawer(QCategoryDrawer *categoryDrawer)
 {
     d->categoryDrawer = categoryDrawer;
-    d->categoryDrawerV3 = dynamic_cast<QCategoryDrawerV3*>(categoryDrawer);
 }
 
 int QCategorizedView::categorySpacing() const
@@ -965,7 +963,9 @@ void QCategorizedView::mouseMoveEvent(QMouseEvent *event)
         update(rect.united(d->rubberBandRect));
         d->rubberBandRect = rect;
     }
-
+    if (!d->categoryDrawer) {
+        return;
+    }
     QHash<QString, Private::Block>::ConstIterator it(d->blocks.constBegin());
     while (it != d->blocks.constEnd()) {
         const Private::Block &block = *it;
@@ -981,28 +981,28 @@ void QCategorizedView::mouseMoveEvent(QMouseEvent *event)
         option.rect = d->mapToViewport(option.rect);
         const QPoint mousePos = viewport()->mapFromGlobal(QCursor::pos());
         if (option.rect.contains(mousePos)) {
-            if (d->categoryDrawerV3 && d->hoveredBlock->height != -1 && *d->hoveredBlock != block) {
+            if (d->hoveredBlock->height != -1 && *d->hoveredBlock != block) {
                 const QModelIndex categoryIndex = d->proxyModel->index(d->hoveredBlock->firstIndex.row(), d->proxyModel->sortColumn(), rootIndex());
                 const QStyleOptionViewItem option = d->blockRect(categoryIndex);
-                d->categoryDrawerV3->mouseLeft(categoryIndex, option.rect);
+                d->categoryDrawer->mouseLeft(categoryIndex, option.rect);
                 *d->hoveredBlock = block;
                 d->hoveredCategory = it.key();
                 viewport()->update(option.rect);
             } else if (d->hoveredBlock->height == -1) {
                 *d->hoveredBlock = block;
                 d->hoveredCategory = it.key();
-            } else if (d->categoryDrawerV3) {
-                d->categoryDrawerV3->mouseMoved(categoryIndex, option.rect, event);
+            } else {
+                d->categoryDrawer->mouseMoved(categoryIndex, option.rect, event);
             }
             viewport()->update(option.rect);
             return;
         }
         ++it;
     }
-    if (d->categoryDrawerV3 && d->hoveredBlock->height != -1) {
+    if (d->hoveredBlock->height != -1) {
         const QModelIndex categoryIndex = d->proxyModel->index(d->hoveredBlock->firstIndex.row(), d->proxyModel->sortColumn(), rootIndex());
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
-        d->categoryDrawerV3->mouseLeft(categoryIndex, option.rect);
+        d->categoryDrawer->mouseLeft(categoryIndex, option.rect);
         *d->hoveredBlock = Private::Block();
         d->hoveredCategory = QString();
         viewport()->update(option.rect);
@@ -1016,7 +1016,10 @@ void QCategorizedView::mousePressEvent(QMouseEvent *event)
         d->pressedPosition.rx() += horizontalOffset();
         d->pressedPosition.ry() += verticalOffset();
     }
-
+    if (!d->categoryDrawer) {
+        QListView::mousePressEvent(event);
+        return;
+    }
     QHash<QString, Private::Block>::ConstIterator it(d->blocks.constBegin());
     while (it != d->blocks.constEnd()) {
         const Private::Block &block = *it;
@@ -1024,9 +1027,7 @@ void QCategorizedView::mousePressEvent(QMouseEvent *event)
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
         const QPoint mousePos = viewport()->mapFromGlobal(QCursor::pos());
         if (option.rect.contains(mousePos)) {
-            if (d->categoryDrawerV3) {
-                d->categoryDrawerV3->mouseButtonPressed(categoryIndex, option.rect, event);
-            }
+            d->categoryDrawer->mouseButtonPressed(categoryIndex, option.rect, event);
             viewport()->update(option.rect);
             if (!event->isAccepted()) {
                 QListView::mousePressEvent(event);
@@ -1042,6 +1043,10 @@ void QCategorizedView::mouseReleaseEvent(QMouseEvent *event)
 {
     d->pressedPosition = QPoint();
     d->rubberBandRect = QRect();
+    if (!d->categoryDrawer) {
+        QListView::mouseReleaseEvent(event);
+        return;
+    }
     QHash<QString, Private::Block>::ConstIterator it(d->blocks.constBegin());
     while (it != d->blocks.constEnd()) {
         const Private::Block &block = *it;
@@ -1049,9 +1054,7 @@ void QCategorizedView::mouseReleaseEvent(QMouseEvent *event)
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
         const QPoint mousePos = viewport()->mapFromGlobal(QCursor::pos());
         if (option.rect.contains(mousePos)) {
-            if (d->categoryDrawerV3) {
-                d->categoryDrawerV3->mouseButtonReleased(categoryIndex, option.rect, event);
-            }
+            d->categoryDrawer->mouseButtonReleased(categoryIndex, option.rect, event);
             viewport()->update(option.rect);
             if (!event->isAccepted()) {
                 QListView::mouseReleaseEvent(event);
@@ -1070,10 +1073,10 @@ void QCategorizedView::leaveEvent(QEvent *event)
         viewport()->update(visualRect(d->hoveredIndex));
         d->hoveredIndex = QModelIndex();
     }
-    if (d->categoryDrawerV3 && d->hoveredBlock->height != -1) {
+    if (d->categoryDrawer && d->hoveredBlock->height != -1) {
         const QModelIndex categoryIndex = d->proxyModel->index(d->hoveredBlock->firstIndex.row(), d->proxyModel->sortColumn(), rootIndex());
         const QStyleOptionViewItem option = d->blockRect(categoryIndex);
-        d->categoryDrawerV3->mouseLeft(categoryIndex, option.rect);
+        d->categoryDrawer->mouseLeft(categoryIndex, option.rect);
         *d->hoveredBlock = Private::Block();
         d->hoveredCategory = QString();
         viewport()->update(option.rect);

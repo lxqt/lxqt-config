@@ -17,7 +17,7 @@
   * along with this library; see the file COPYING.LIB.  If not, write to
   * the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
   * Boston, MA 02110-1301, USA.
-**/
+  */
 
 #ifndef KCATEGORYDRAWER_H
 #define KCATEGORYDRAWER_H
@@ -32,19 +32,28 @@ class QStyleOption;
 class QCategorizedView;
 
 /**
-  * @deprecated
-  *
   * The category drawing is performed by this class. It also gives information about the category
   * height and margins.
-  *
-  * @warning Please use QCategoryDrawerV3 instead
   */
-
 class QCategoryDrawer
+    : public QObject
 {
+    Q_OBJECT
+
+    friend class QCategorizedView;
+
 public:
-    QCategoryDrawer();
-    virtual ~QCategoryDrawer();
+    /**
+      * Creates a drawer for the given view. The view becomes its parent, so it deletes
+      * the drawer when it is destroyed.
+      */
+    QCategoryDrawer(QCategorizedView *view);
+    ~QCategoryDrawer() override;
+
+    /**
+      * @return The view this category drawer is associated with.
+      */
+    QCategorizedView *view() const;
 
     /**
       * This method purpose is to draw a category represented by the given
@@ -93,31 +102,6 @@ public:
       * @since 4.4
       */
     void setRightMargin(int rightMargin);
-
-    QCategoryDrawer &operator=(const QCategoryDrawer &cd);
-
-private:
-    class Private;
-    Private *const d;
-};
-
-
-/**
-  * @since 4.5
-  */
-class QCategoryDrawerV3
-    : public QCategoryDrawer
-{
-    friend class QCategorizedView;
-
-public:
-    QCategoryDrawerV3(QCategorizedView *view);
-    ~QCategoryDrawerV3() override;
-
-    /**
-      * @return The view this category drawer is associated with.
-      */
-    QCategorizedView *view() const;
 
 protected:
     /**

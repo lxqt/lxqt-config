@@ -26,7 +26,6 @@
 
 class QCategorizedSortFilterProxyModel;
 class QCategoryDrawer;
-class QCategoryDrawerV3;
 
 class QCategorizedView::Private
 {
@@ -134,7 +133,6 @@ public:
     QCategorizedView *q;
     QCategorizedSortFilterProxyModel *proxyModel;
     QCategoryDrawer *categoryDrawer;
-    QCategoryDrawerV3 *categoryDrawerV3;
     int categorySpacing;
     bool alternatingBlockColors;
     bool collapsibleBlocks;

@@ -34,8 +34,9 @@
 class QCategoryDrawer::Private
 {
 public:
-    Private()
-        : leftMargin(0)
+    Private(QCategorizedView *view)
+        : view(view)
+        , leftMargin(0)
         , rightMargin(0)
     {
     }
@@ -44,12 +45,14 @@ public:
     {
     }
 
+    QCategorizedView *view;
     int leftMargin;
     int rightMargin;
 };
 
-QCategoryDrawer::QCategoryDrawer()
-    : d(new Private)
+QCategoryDrawer::QCategoryDrawer(QCategorizedView *view)
+    : QObject(view)
+    , d(new Private(view))
 {
     setLeftMargin(2);
     setRightMargin(2);
@@ -190,65 +193,32 @@ void QCategoryDrawer::setRightMargin(int rightMargin)
     d->rightMargin = rightMargin;
 }
 
-QCategoryDrawer &QCategoryDrawer::operator=(const QCategoryDrawer &cd)
-{
-    d->leftMargin = cd.d->leftMargin;
-    d->rightMargin = cd.d->rightMargin;
-    return *this;
-}
-
-class QCategoryDrawerV3::Private
-{
-public:
-    Private(QCategorizedView *view)
-        : view(view)
-    {
-    }
-
-    ~Private()
-    {
-    }
-
-    QCategorizedView *view;
-};
-
-QCategoryDrawerV3::QCategoryDrawerV3(QCategorizedView *view)
-    : QCategoryDrawer()
-    , d(new Private(view))
-{
-}
-
-QCategoryDrawerV3::~QCategoryDrawerV3()
-{
-    delete d;
-}
-
-QCategorizedView *QCategoryDrawerV3::view() const
+QCategorizedView *QCategoryDrawer::view() const
 {
     return d->view;
 }
 
-void QCategoryDrawerV3::mouseButtonPressed(const QModelIndex&, const QRect&, QMouseEvent *event)
+void QCategoryDrawer::mouseButtonPressed(const QModelIndex&, const QRect&, QMouseEvent *event)
 {
     event->ignore();
 }
 
-void QCategoryDrawerV3::mouseButtonReleased(const QModelIndex&, const QRect&, QMouseEvent *event)
+void QCategoryDrawer::mouseButtonReleased(const QModelIndex&, const QRect&, QMouseEvent *event)
 {
     event->ignore();
 }
 
-void QCategoryDrawerV3::mouseMoved(const QModelIndex&, const QRect&, QMouseEvent *event)
+void QCategoryDrawer::mouseMoved(const QModelIndex&, const QRect&, QMouseEvent *event)
 {
     event->ignore();
 }
 
-void QCategoryDrawerV3::mouseButtonDoubleClicked(const QModelIndex&, const QRect&, QMouseEvent *event)
+void QCategoryDrawer::mouseButtonDoubleClicked(const QModelIndex&, const QRect&, QMouseEvent *event)
 {
     event->ignore();
 }
 
-void QCategoryDrawerV3::mouseLeft(const QModelIndex&, const QRect&)
+void QCategoryDrawer::mouseLeft(const QModelIndex&, const QRect&)
 {
 }
 
