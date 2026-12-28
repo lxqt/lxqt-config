@@ -69,7 +69,6 @@ struct QCategorizedView::Private::Block
         , items(QList<Item>())
         , outOfQuarantine(false)
         , alternate(false)
-        , collapsed(false)
     {
     }
 
@@ -104,7 +103,6 @@ struct QCategorizedView::Private::Block
 
     // should we alternate its color ? is just a hint, could not be used
     bool alternate;
-    bool collapsed;
 };
 
 QCategorizedView::Private::Private(QCategorizedView *q)
@@ -113,7 +111,6 @@ QCategorizedView::Private::Private(QCategorizedView *q)
     , categoryDrawer(nullptr)
     , categorySpacing(5)
     , alternatingBlockColors(false)
-    , collapsibleBlocks(false)
     , hoveredBlock(new Block())
     , hoveredIndex(QModelIndex())
     , pressedPosition(QPoint())
@@ -244,10 +241,6 @@ QPoint QCategorizedView::Private::blockPosition(const QString &category)
 int QCategorizedView::Private::blockHeight(const QString &category)
 {
     Block &block = blocks[category];
-
-    if (block.collapsed) {
-        return 0;
-    }
 
     if (block.height > -1) {
         return block.height;
@@ -628,24 +621,12 @@ QRect QCategorizedView::visualRect(const QModelIndex &index) const
     if (d->hasGrid()) {
         const QSize sizeGrid = gridSize();
         const QSize resultingSize = sizeHint.boundedTo(sizeGrid);
-        QRect res(item.topLeft.x() + ((sizeGrid.width() - resultingSize.width()) / 2),
-                  item.topLeft.y(), resultingSize.width(), resultingSize.height());
-        if (block.collapsed) {
-            // we can still do binary search, while we "hide" items. We move those items in collapsed
-            // blocks to the left and set a 0 height.
-            res.setLeft(-resultingSize.width());
-            res.setHeight(0);
-        }
+        const QRect res(item.topLeft.x() + ((sizeGrid.width() - resultingSize.width()) / 2),
+                        item.topLeft.y(), resultingSize.width(), resultingSize.height());
         return d->mapToViewport(res);
     }
 
-    QRect res(item.topLeft.x(), item.topLeft.y(), sizeHint.width(), sizeHint.height());
-    if (block.collapsed) {
-        // we can still do binary search, while we "hide" items. We move those items in collapsed
-        // blocks to the left and set a 0 height.
-        res.setLeft(-sizeHint.width());
-        res.setHeight(0);
-    }
+    const QRect res(item.topLeft.x(), item.topLeft.y(), sizeHint.width(), sizeHint.height());
     return d->mapToViewport(res);
 }
 
@@ -686,16 +667,6 @@ bool QCategorizedView::alternatingBlockColors() const
 void QCategorizedView::setAlternatingBlockColors(bool enable)
 {
     d->alternatingBlockColors = enable;
-}
-
-bool QCategorizedView::collapsibleBlocks() const
-{
-    return d->collapsibleBlocks;
-}
-
-void QCategorizedView::setCollapsibleBlocks(bool enable)
-{
-    d->collapsibleBlocks = enable;
 }
 
 QModelIndexList QCategorizedView::block(const QString &category)
@@ -810,8 +781,6 @@ void QCategorizedView::paintEvent(QPaintEvent *event)
         initViewItemOption(&option);
         option.features |= d->alternatingBlockColors && block.alternate ? QStyleOptionViewItem::Alternate
                                                                         : QStyleOptionViewItem::None;
-        option.state |= !d->collapsibleBlocks || !block.collapsed ? QStyle::State_Open
-                                                                  : QStyle::State_None;
         const int height = d->categoryDrawer->categoryHeight(categoryIndex, option);
         QPoint pos = d->blockPosition(it.key());
         pos.ry() -= height;
@@ -832,23 +801,17 @@ void QCategorizedView::paintEvent(QPaintEvent *event)
     if (intersecting.first.isValid() && intersecting.second.isValid()) {
         //BEGIN: draw items
         int i = intersecting.first.row();
-        int indexToCheckIfBlockCollapsed = i;
+        int indexToCheck = i;
         QModelIndex categoryIndex;
         QString category;
         Private::Block *block = nullptr;
         while (i <= intersecting.second.row()) {
-            //BEGIN: first check if the block is collapsed. if so, we have to skip the item painting
-            if (i == indexToCheckIfBlockCollapsed) {
+            if (i == indexToCheck) {
                 categoryIndex = d->proxyModel->index(i, d->proxyModel->sortColumn(), rootIndex());
                 category = categoryIndex.data(QCategorizedSortFilterProxyModel::CategoryDisplayRole).toString();
                 block = &d->blocks[category];
-                indexToCheckIfBlockCollapsed = block->firstIndex.row() + block->items.count();
-                if (block->collapsed) {
-                    i = indexToCheckIfBlockCollapsed;
-                    continue;
-                }
+                indexToCheck = block->firstIndex.row() + block->items.count();
             }
-            //END: first check if the block is collapsed. if so, we have to skip the item painting
 
             Q_ASSERT(block);
 
@@ -1109,7 +1072,6 @@ void QCategorizedView::dropEvent(QDropEvent *event)
     QListView::dropEvent(event);
 }
 
-//TODO: improve se we take into account collapsed blocks
 //TODO: take into account when there is no grid and no uniformItemSizes
 QModelIndex QCategorizedView::moveCursor(CursorAction cursorAction,
                                          Qt::KeyboardModifiers modifiers)

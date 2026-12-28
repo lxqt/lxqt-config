@@ -135,7 +135,6 @@ public:
     QCategoryDrawer *categoryDrawer;
     int categorySpacing;
     bool alternatingBlockColors;
-    bool collapsibleBlocks;
 
     Block *hoveredBlock;
     QString hoveredCategory;
