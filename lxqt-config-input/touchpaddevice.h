@@ -42,6 +42,7 @@ const char TAP_TO_DRAG_ENABLED[] = "tapToDragEnabled";
 const char DRAG_LOCK_ENABLED[] = "dragLockEnabled";
 const char SCROLLING_METHOD_ENABLED[] = "scrollingMethodEnabled";
 const char ACCELERATION_SPEED[] = "accelSpeed";
+const char ACCELERATION_PROFILE[] = "accelProfile";
 
 class TouchpadDevice
 {
@@ -62,6 +63,7 @@ public:
     int tapToDragEnabled() const;
     int dragLockEnabled() const;
     float accelSpeed() const;
+    int accelProfile() const;
     bool setSendEventsModeDisabledOnExternalMouse(bool enabled) const;
     bool setTappingEnabled(bool enabled) const;
     bool setNaturalScrollingEnabled(bool enabled) const;
@@ -69,6 +71,8 @@ public:
     bool setTapToDragEnabled(bool enabled) const;
     bool setDragLockEnabled(bool enabled) const;
     bool setAccelSpeed(float speed) const;
+    bool setAccelProfile(bool adaptive) const;
+
     bool oldSendEventsModeDisabledOnExternalMouse() const { return m_oldSendEventsModeDisabledOnExternalMouse; }
     bool oldTappingEnabled() const { return m_oldTappingEnabled; }
     bool oldNaturalScrollingEnabled() const { return m_oldNaturalScrollingEnabled; }
@@ -77,6 +81,8 @@ public:
     bool oldDragLockEnabled() const { return m_oldDragLockEnabled; }
     ScrollingMethod oldScrollingMethodEnabled() const { return m_oldScrollingMethodEnabled; }
     float oldAccelSpeed() const { return m_oldAccelSpeed; }
+    bool oldAccelProfile() const { return m_oldAccelProfile; }
+
 
     int scrollMethodsAvailable() const;
     ScrollingMethod scrollingMethodEnabled() const;
@@ -97,6 +103,7 @@ private:
     bool m_oldTapToDragEnabled;
     bool m_oldDragLockEnabled;
     float m_oldAccelSpeed;
+    bool m_oldAccelProfile;
     ScrollingMethod m_oldScrollingMethodEnabled;
 
     QList<QVariant> get_xi2_property(const char* prop) const;

@@ -56,6 +56,8 @@ TouchpadConfig::TouchpadConfig(LXQt::Settings* _settings, QWidget* parent):
     connect(ui.tapToDragEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.dragLockEnabledCheckBox, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.accelSpeedDoubleSpinBox, &QDoubleSpinBox::valueChanged, this, &TouchpadConfig::settingsChanged);
+    connect(ui.accelProfileCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &TouchpadConfig::settingsChanged);
     connect(ui.noScrollingRadioButton, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.twoFingerScrollingRadioButton, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
     connect(ui.edgeScrollingRadioButton, &QAbstractButton::clicked, this, &TouchpadConfig::settingsChanged);
@@ -124,6 +126,11 @@ void TouchpadConfig::initControls()
         ui.accelSpeedDoubleSpinBox->setEnabled(false);
     }
 
+    int accelProfile = device.accelProfile();
+    ui.accelProfileCombo->blockSignals(true);
+    ui.accelProfileCombo->setCurrentIndex(accelProfile > 0 ? 1 : 0);  // 0 = adaptive, 1 = flat
+    ui.accelProfileCombo->blockSignals(false);
+
     int scrollMethodsAvailable = device.scrollMethodsAvailable();
     ui.twoFingerScrollingRadioButton->setEnabled(scrollMethodsAvailable & TWO_FINGER);
     ui.edgeScrollingRadioButton->setEnabled(scrollMethodsAvailable & EDGE);
@@ -187,6 +194,7 @@ void TouchpadConfig::reset()
         device.setTapToDragEnabled(device.oldTapToDragEnabled());
         device.setDragLockEnabled(device.oldDragLockEnabled());
         device.setAccelSpeed(device.oldAccelSpeed());
+        device.setAccelProfile(device.oldAccelProfile());
         device.setScrollingMethodEnabled(device.oldScrollingMethodEnabled());
     }
     initControls();
@@ -249,6 +257,13 @@ void TouchpadConfig::applyConfig()
     if (accelSpeed != device.accelSpeed())
     {
         device.setAccelSpeed(accelSpeed);
+        acceptSetting = true;
+    }
+
+    bool accelProfile = ui.accelProfileCombo->currentIndex() == 1;  // 0 = adaptive, 1 = flat
+    if (accelProfile != device.accelProfile())
+    {
+        device.setAccelProfile(accelProfile);
         acceptSetting = true;
     }
 

@@ -68,28 +68,49 @@
      </property>
     </widget>
    </item>
-   <item row="5" column="0" colspan="2">
+   <item row="5" column="0">
+    <widget class="QLabel" name="accelProfileLabel">
+     <property name="text">
+      <string>Acceleration profile:</string>
+     </property>
+     </widget>
+    </item>
+    <item row="5" column="1">
+     <widget class="QComboBox" name="accelProfileCombo">
+     <item>
+      <property name="text">
+        <string>adaptive</string>
+      </property>
+      </item>
+     <item>
+      <property name="text">
+        <string>flat</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item row="6" column="0" colspan="2">
     <widget class="QCheckBox" name="naturalScrollingEnabledCheckBox">
      <property name="text">
       <string>Natural Scrolling</string>
      </property>
     </widget>
    </item>
-   <item row="6" column="0" colspan="2">
+   <item row="7" column="0" colspan="2">
     <widget class="QCheckBox" name="disableWhileTypingCheckBox">
      <property name="text">
       <string>Disable while typing</string>
      </property>
     </widget>
    </item>
-   <item row="7" column="0" colspan="2">
+   <item row="8" column="0" colspan="2">
     <widget class="QCheckBox" name="tappingEnabledCheckBox">
      <property name="text">
       <string>Tap to click</string>
      </property>
     </widget>
    </item>
-   <item row="8" column="0" colspan="2">
+   <item row="9" column="0" colspan="2">
     <layout class="QHBoxLayout" name="horizontalLayout_2">
      <item>
       <widget class="QCheckBox" name="tapToDragEnabledCheckBox">
@@ -136,7 +157,7 @@
      </item>
     </layout>
    </item>
-   <item row="9" column="0" colspan="2">
+   <item row="10" column="0" colspan="2">
     <layout class="QHBoxLayout" name="horizontalLayout">
      <property name="spacing">
       <number>10</number>
