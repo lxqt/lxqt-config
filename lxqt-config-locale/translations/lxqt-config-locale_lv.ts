@@ -81,7 +81,7 @@
     <message>
         <location filename="../localeconfig.cpp" line="371"/>
         <source>Do you want to save your changes? They will take effect the next time you log in.</source>
-        <translation>Vai vēlaties saglabāt izmaiņas? Tās stāsies spēkā nākamajā pieteikšanās reizē.</translation>
+        <translation>Vai vēlaties saglabāt izmaiņas? Tās stāsies spēkā nākamajā pierakstīšanās reizē.</translation>
     </message>
     <message>
         <location filename="../localeconfig.cpp" line="518"/>

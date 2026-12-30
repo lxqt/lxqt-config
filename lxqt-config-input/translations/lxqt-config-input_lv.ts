@@ -61,7 +61,7 @@
     <message>
         <location filename="../keyboardconfig.ui" line="139"/>
         <source>Turn on NumLock after login</source>
-        <translation>Pēc pieteikšanās ieslēgt NumLock</translation>
+        <translation>Pēc pierakstīšanās ieslēgt NumLock</translation>
     </message>
 </context>
 <context>
