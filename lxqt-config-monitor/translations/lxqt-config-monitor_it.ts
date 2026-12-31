@@ -83,7 +83,7 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="66"/>
         <source>Rate: %1 Hz</source>
-        <translation>Frequenza di aggiornamento: %1 Hz</translation>
+        <translation>Frequenza: %1 Hz</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="69"/>
