@@ -6,7 +6,7 @@
     <message>
         <location filename="../fastmenu.ui" line="20"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Режимдер</translation>
     </message>
     <message>
         <location filename="../fastmenu.ui" line="37"/>
@@ -34,7 +34,7 @@
     <message>
         <location filename="../loadsettings.cpp" line="92"/>
         <source>Default monitor settings applied.</source>
-        <translation>Әдепкі монитор баптаулары іске асырылды.</translation>
+        <translation>Әдепкі монитор баптаулары қолданылды.</translation>
     </message>
     <message>
         <location filename="../loadsettings.cpp" line="93"/>
@@ -44,12 +44,12 @@
     <message>
         <location filename="../loadsettings.cpp" line="103"/>
         <source>lxqt-config-monitor: Settings applied.</source>
-        <translation>lxqt-config-monitor: Баптаулар іске асырылды.</translation>
+        <translation>lxqt-config-monitor: Баптаулар қолданылды.</translation>
     </message>
     <message>
         <location filename="../loadsettings.cpp" line="105"/>
         <source>lxqt-config-monitor: Settings not applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>lxqt-config-monitor: Баптаулар қолданылмады.</translation>
     </message>
 </context>
 <context>
@@ -62,7 +62,7 @@
     <message>
         <location filename="../managesavedsettings.ui" line="25"/>
         <source>Saved Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Сақталған профильдер</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.ui" line="43"/>
@@ -78,12 +78,12 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="65"/>
         <source>Mode: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Режимі: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="66"/>
         <source>Rate: %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Жаңарту жиілігі: %1 Гц</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="69"/>
@@ -96,7 +96,7 @@
         <location filename="../managesavedsettings.cpp" line="75"/>
         <location filename="../managesavedsettings.cpp" line="78"/>
         <source>Rotation: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Бұрылуы: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="72"/>
@@ -106,7 +106,7 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="75"/>
         <source>Inverted</source>
-        <translation>Аудару</translation>
+        <translation>Төңкерілген</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="78"/>
@@ -116,41 +116,43 @@
     <message>
         <location filename="../managesavedsettings.cpp" line="81"/>
         <source>Position: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Орналасуы: %1x%2</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="82"/>
         <source>Primary: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Негізгі экран: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="82"/>
         <location filename="../managesavedsettings.cpp" line="83"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Иә</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="82"/>
         <location filename="../managesavedsettings.cpp" line="83"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>Жоқ</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="83"/>
         <source>Enabled: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Іске қосылған: %1</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="186"/>
         <source>Profile Activation Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Профильді іске қосу сәтсіз аяқталды</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="187"/>
         <source>The selected profile cannot be applied with currently active monitors.
 
 Please choose from the highlighted configurations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Таңдалған профильді қазір іске қосылған мониторлармен қолдану мүмкін емес.
+
+Ерекшеленген конфигурациялардың бірін таңдаңыз.</translation>
     </message>
     <message>
         <location filename="../managesavedsettings.cpp" line="148"/>
@@ -163,7 +165,7 @@ Please choose from the highlighted configurations.</source>
     <message>
         <location filename="../monitorpicture.ui" line="27"/>
         <source>Keep monitors attached</source>
-        <translation>Мониторларды жалғанған етіп ұстау</translation>
+        <translation>Мониторлардың қосылымдарын сақтау</translation>
     </message>
 </context>
 <context>
@@ -177,7 +179,7 @@ Please choose from the highlighted configurations.</source>
         <location filename="../monitorsettingsdialog.ui" line="69"/>
         <location filename="../monitorsettingsdialog.cpp" line="289"/>
         <source>Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Профильдер</translation>
     </message>
     <message>
         <location filename="../monitorsettingsdialog.cpp" line="115"/>
@@ -187,7 +189,7 @@ Please choose from the highlighted configurations.</source>
     <message>
         <location filename="../monitorsettingsdialog.cpp" line="119"/>
         <source>Set Position</source>
-        <translation>Орынын көрсету</translation>
+        <translation>Орнын белгілеу</translation>
     </message>
 </context>
 <context>
@@ -220,12 +222,12 @@ Please choose from the highlighted configurations.</source>
     <message>
         <location filename="../monitorwidget.ui" line="35"/>
         <source>This is my primary display</source>
-        <translation>Бұл менің негізгі экраным</translation>
+        <translation>Бұл негізгі экран</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="40"/>
         <source>This screen extends another display</source>
-        <translation>Бұл экран басқа экранды кеңейтеді</translation>
+        <translation>Бұл экран басқа экрандағы жұмыс үстелін кеңейтеді</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="58"/>
@@ -235,17 +237,17 @@ Please choose from the highlighted configurations.</source>
     <message>
         <location filename="../monitorwidget.ui" line="75"/>
         <source>Position:</source>
-        <translation type="unfinished"></translation>
+        <translation>Орналасуы:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="118"/>
         <source>Rotation:</source>
-        <translation>Бұру:</translation>
+        <translation>Бұрылуы:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="128"/>
         <source>Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Масштабы:</translation>
     </message>
     <message>
         <location filename="../monitorwidget.ui" line="168"/>
@@ -262,7 +264,7 @@ Please choose from the highlighted configurations.</source>
         <location filename="../monitorwidget.cpp" line="130"/>
         <source>Name: %1
 </source>
-        <translation>Аты: %1
+        <translation>Атауы: %1
 </translation>
     </message>
     <message>
@@ -286,7 +288,7 @@ Please choose from the highlighted configurations.</source>
         <location filename="../monitorwidget.cpp" line="133"/>
         <source>Display size: %1cm x %2cm
 </source>
-        <translation>Экран өлшемі: %1см x %2см
+        <translation>Экран өлшемі: %1 см x %2 см
 </translation>
     </message>
     <message>
@@ -306,7 +308,7 @@ Please choose from the highlighted configurations.</source>
     <message>
         <location filename="../monitorwidget.cpp" line="165"/>
         <source>None</source>
-        <translation>Ешнәрсе</translation>
+        <translation>Жоқ</translation>
     </message>
     <message>
         <location filename="../monitorwidget.cpp" line="166"/>
@@ -334,7 +336,7 @@ Please choose from the highlighted configurations.</source>
     <message>
         <location filename="../settingsdialog.cpp" line="33"/>
         <source>Manage Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Профильдерді басқару</translation>
     </message>
 </context>
 <context>

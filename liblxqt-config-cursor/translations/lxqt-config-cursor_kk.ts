@@ -11,7 +11,7 @@
     <message>
         <location filename="../selectwnd.ui" line="20"/>
         <source>Select the cursor theme you want to use (hover preview to test cursor). &lt;b&gt;LXQt session needs restart after this change&lt;/b&gt;:</source>
-        <translation>Пайдаланғыңыз келетін курсор темасын таңдаңыз (курсорды тексеру үшін оны алдын ала қарауға апарыңыз).&lt;b&gt;LXQt сессиясы осы өзгерістен кейін қайта іске қосылуы керек&lt;/b&gt;:</translation>
+        <translation>Қолданылатын курсор темасын таңдаңыз (курсорды сынау үшін оны үлгінің үстіне апарыңыз). &lt;b&gt;Бұл өзгерісті қолдану үшін LXQt сеансын қайта бастау керек&lt;/b&gt;:</translation>
     </message>
     <message>
         <location filename="../selectwnd.ui" line="104"/>
@@ -21,7 +21,7 @@
     <message>
         <location filename="../selectwnd.ui" line="72"/>
         <source>LXQt session needs restart to view this change.</source>
-        <translation>Бұл өзгерісті көру үшін LXQt сессиясын қайта бастау қажет.</translation>
+        <translation>Өзгерісті көру үшін LXQt сеансын қайта бастау керек.</translation>
     </message>
     <message>
         <location filename="../selectwnd.ui" line="111"/>
@@ -49,12 +49,12 @@
     <message>
         <location filename="../warninglabel.ui" line="14"/>
         <source>Form</source>
-        <translation>Форма</translation>
+        <translation>Пішін</translation>
     </message>
     <message>
         <location filename="../warninglabel.ui" line="44"/>
         <source>LXQt could not find any cursor theme. The default X11 cursor theme will be used instead. LXQt looked in the following directories:</source>
-        <translation>LXQt ешбір курсор темасын таба алмады. Оның орнына әдепкі X11 курсор темасы пайдаланылады. LXQt келесі бумаларды қарады:</translation>
+        <translation>LXQt курсор темасын таба алмады. Әдепкі X11 курсор темасы қолданылады. LXQt мына бумалардан іздеді:</translation>
     </message>
     <message>
         <location filename="../warninglabel.ui" line="54"/>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../thememodel.cpp" line="58"/>
         <source>Name</source>
-        <translation>Аты</translation>
+        <translation>Атауы</translation>
     </message>
     <message>
         <location filename="../thememodel.cpp" line="59"/>

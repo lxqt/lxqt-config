@@ -24,7 +24,7 @@
     <message>
         <location filename="../configothertoolkits.cpp" line="179"/>
         <source>&lt;p&gt;&apos;%1&apos; has been overwritten.&lt;/p&gt;&lt;p&gt;You can find a copy of your old settings in &apos;%2&apos;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&apos;%1&apos; үстінен жазылды.&lt;/p&gt;&lt;p&gt;Ескі баптаулар көшірмесін мына жерден таба аласыз: &apos;%2&apos;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;«%1» үстінен жазылды.&lt;/p&gt;&lt;p&gt;Бұрынғы баптаулардың көшірмесін «%2» ішінен таба аласыз&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../configothertoolkits.cpp" line="247"/>
@@ -34,7 +34,7 @@
     <message>
         <location filename="../configothertoolkits.cpp" line="247"/>
         <source>Error: gsettings cannot be run</source>
-        <translation>Қате: gsettings жөнелту мүмкін емес</translation>
+        <translation>Қате: gsettings құралын іске қосу мүмкін емес</translation>
     </message>
 </context>
 <context>
@@ -47,7 +47,7 @@
     <message>
         <location filename="../fontsconfig.ui" line="30"/>
         <source>Default font for user interface</source>
-        <translation>Пайдаланушы интерфейсі үшін негізгі қаріп</translation>
+        <translation>Пайдаланушы интерфейсінің әдепкі қарпі</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="36"/>
@@ -62,7 +62,7 @@
     <message>
         <location filename="../fontsconfig.ui" line="77"/>
         <source>Point size:</source>
-        <translation>Кегль:</translation>
+        <translation>Қаріп өлшемі:</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="54"/>
@@ -72,7 +72,7 @@
     <message>
         <location filename="../fontsconfig.ui" line="59"/>
         <source>Bold</source>
-        <translation>Қалыңдаталған</translation>
+        <translation>Қалың</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="64"/>
@@ -82,27 +82,27 @@
     <message>
         <location filename="../fontsconfig.ui" line="69"/>
         <source>Bold Italic</source>
-        <translation>Қалыңдатылған курсив</translation>
+        <translation>Қалың курсив</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="94"/>
         <source>The following settings only affect newly started applications</source>
-        <translation>Өзгертілген реттеулер қайта қосылған бағдарламаларға қолданылады</translation>
+        <translation>Мына баптаулар кейін іске қосылатын қолданбаларға ғана әсер етеді</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="100"/>
         <source>Use antialias fonts</source>
-        <translation>Қаріптерді тегістеуді қолдану</translation>
+        <translation>Қаріп жиектерін тегістеу</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="153"/>
         <source>Font hinting style:</source>
-        <translation>Қаріпті хинтингтеу стилі:</translation>
+        <translation>Қаріп хинтингінің стилі:</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="211"/>
         <source>Monospace:</source>
-        <translation>Тең енді:</translation>
+        <translation>Ені біркелкі қаріп:</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="118"/>
@@ -128,7 +128,7 @@
     <message>
         <location filename="../fontsconfig.ui" line="146"/>
         <source>Font hinting</source>
-        <translation>Қаріпті хинтингтеу</translation>
+        <translation>Қаріп хинтингі</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="187"/>
@@ -143,7 +143,7 @@
     <message>
         <location filename="../fontsconfig.ui" line="107"/>
         <source>Subpixel antialiasing:</source>
-        <translation>Сабпиксельдік тегістеу:</translation>
+        <translation>Субпиксельдік тегістеу:</translation>
     </message>
     <message>
         <location filename="../fontsconfig.ui" line="123"/>
@@ -176,26 +176,26 @@
     <message>
         <location filename="../gtkconfig.ui" line="75"/>
         <source>Set GTK themes (GTK configuration files will be overwritten!)</source>
-        <translation>GTK рәсімдеу тәсілдерін орнату (GTK конфигурациялық файлы қайта жазылады)</translation>
+        <translation>GTK темаларын орнату (GTK баптаулар файлдарының үстінен жазылады!)</translation>
     </message>
     <message>
         <location filename="../gtkconfig.ui" line="105"/>
         <source>GTK 3 Theme:</source>
-        <translation>GTK 3 рәсімдеу тәсілі:</translation>
+        <translation>GTK 3 темасы:</translation>
     </message>
     <message>
         <location filename="../gtkconfig.ui" line="89"/>
         <source>GTK 2 Theme:</source>
-        <translation>GTK 2 рәсімдеу тәсілі:</translation>
+        <translation>GTK 2 темасы:</translation>
     </message>
     <message>
         <location filename="../gtkconfig.ui" line="117"/>
         <source>To attempt uniform theming, either select similar style/theme (if available) across all lists, or select &apos;gtk2&apos; Qt style (if available) to mimic GTK themes.
 
 Make sure &apos;xsettingsd&apos; is installed to help GTK applications apply themes on the fly.</source>
-        <translation>Барлық бағдарламалардың сыртқы келбетінің біркелкілігіне қолжеткізу үшін барлық тізімдерде ұқсас стильдер/рәсімдеу тәсілдерін (мүмкін болса) таңдау керек немесе &apos;gtk2&apos; атты QT стилін (қолжетімді болса) таңдау арқылы QT-қа GTK рәсімдеу тәсіліне еліктеуге мүмкіндік беру керек.
+        <translation>Сыртқы түрі біркелкі болуы үшін әр тізімнен ұқсас стиль не тема таңдаңыз немесе GTK темасын қайталайтын «gtk2» Qt стилін таңдаңыз (қолжетімді болса).
 
-GTK бағдарламалары рәсімдеу стильдерін бірден қолдана алу үшін «xsettingsd» орнатылғанын тексеріңіз.</translation>
+GTK қолданбалары теманы жұмыс барысында қолдана алуы үшін «xsettingsd» орнатылғанын тексеріңіз.</translation>
     </message>
 </context>
 <context>
@@ -203,22 +203,22 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
     <message>
         <location filename="../iconthemeconfig.ui" line="14"/>
         <source>LXQt Appearance Configuration</source>
-        <translation>LXQt келбетін реттеу</translation>
+        <translation>LXQt сыртқы түрін баптау</translation>
     </message>
     <message>
         <location filename="../iconthemeconfig.ui" line="26"/>
         <source>Icons Theme</source>
-        <translation>Белгішелер рәсімдеу тәсілі</translation>
+        <translation>Таңбашалар темасы</translation>
     </message>
     <message>
         <location filename="../iconthemeconfig.ui" line="87"/>
         <source>The KDE extension of XDG icon themes -&gt; FollowsColorScheme</source>
-        <translation>XDG белгішелері үшін KDE кеңейтілімі -&gt; FollowsColorScheme</translation>
+        <translation>XDG таңбаша темаларына арналған KDE кеңейтуі -&gt; FollowsColorScheme</translation>
     </message>
     <message>
         <location filename="../iconthemeconfig.ui" line="90"/>
         <source>Colorize icons based on widget style (palette)</source>
-        <translation>Белгішелерінің түстері виджеттер стиліне негіздеу</translation>
+        <translation>Таңбашаларды виджет стилінің палитрасына сай бояу</translation>
     </message>
 </context>
 <context>
@@ -226,7 +226,7 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
     <message>
         <location filename="../lxqtthemeconfig.ui" line="23"/>
         <source>LXQt Theme</source>
-        <translation>LXQt рәсімдеу тәсілі</translation>
+        <translation>LXQt темасы</translation>
     </message>
     <message>
         <location filename="../lxqtthemeconfig.ui" line="57"/>
@@ -260,7 +260,7 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
     <message>
         <location filename="../palettes.ui" line="33"/>
         <source>Filter...</source>
-        <translation>Сүзгі...</translation>
+        <translation>Сүзгілеу...</translation>
     </message>
     <message>
         <location filename="../palettes.ui" line="43"/>
@@ -341,7 +341,7 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
     <message>
         <location filename="../styleconfig.ui" line="144"/>
         <source>Tooltip:</source>
-        <translation>Қалқымалы нұсқама:</translation>
+        <translation>Қалқымалы көмек:</translation>
     </message>
     <message>
         <location filename="../styleconfig.ui" line="158"/>
@@ -366,12 +366,12 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
     <message>
         <location filename="../styleconfig.ui" line="208"/>
         <source>Tooltip Text:</source>
-        <translation>Қалқымалы нұсқама мәтіні:</translation>
+        <translation>Қалқымалы көмек мәтіні:</translation>
     </message>
     <message>
         <location filename="../styleconfig.ui" line="222"/>
         <source>Visited Link:</source>
-        <translation>Қаралған сілтеме:</translation>
+        <translation>Ашылған сілтеме:</translation>
     </message>
     <message>
         <location filename="../styleconfig.ui" line="254"/>
@@ -395,7 +395,7 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
         <location filename="../styleconfig.ui" line="348"/>
         <location filename="../styleconfig.ui" line="380"/>
         <source>May be overridden by Qt style or app</source>
-        <translation>Qt стилі немесе қолданба арқылы қайта анықталуы мүмкін</translation>
+        <translation>Qt стилі немесе қолданба бұл баптауды өзгертуі мүмкін</translation>
     </message>
     <message>
         <location filename="../styleconfig.ui" line="299"/>
@@ -425,12 +425,12 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
     <message>
         <location filename="../styleconfig.ui" line="330"/>
         <source>Default</source>
-        <translation>Бастапқы</translation>
+        <translation>Әдепкі</translation>
     </message>
     <message>
         <location filename="../styleconfig.ui" line="341"/>
         <source>Toolbar icon size:</source>
-        <translation>Сайман тақтасы таңбашаларының өлшемі:</translation>
+        <translation>Саймандар панеліндегі таңбашалар өлшемі:</translation>
     </message>
     <message>
         <location filename="../styleconfig.ui" line="352"/>
@@ -482,8 +482,8 @@ GTK бағдарламалары рәсімдеу стильдерін бірд�
         <location filename="../styleconfig.cpp" line="341"/>
         <source>A palette with the same name exists.
 Do you want to replace it?</source>
-        <translation>Осындай атаумен палитра бар.
-Оны ауыстыруды қалайсыз ба?</translation>
+        <translation>Бұл атаумен палитра бар.
+Оны ауыстыру керек пе?</translation>
     </message>
     <message>
         <location filename="../styleconfig.cpp" line="484"/>
@@ -494,8 +494,8 @@ Do you want to replace it?</source>
         <location filename="../styleconfig.cpp" line="485"/>
         <source>Do you really want to remove selected palette(s)?
 Root palettes will remain intact if existing.</source>
-        <translation>Таңдалған палитраны(ларды) өшіруді шынымен қалайсыз ба?
-Түбірлік палитралар бар болса, өзгеріссіз қалады.</translation>
+        <translation>Таңдалған палитраларды өшіру керек пе?
+Негізгі палитралар бар болса, сол күйінде қалады.</translation>
     </message>
 </context>
 </TS>

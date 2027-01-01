@@ -6,12 +6,12 @@
     <message>
         <location filename="../keyboardconfig.ui" line="14"/>
         <source>Form</source>
-        <translation>Форма</translation>
+        <translation>Пішін</translation>
     </message>
     <message>
         <location filename="../keyboardconfig.ui" line="115"/>
         <source>Cursor flash time:</source>
-        <translation>Курсор жыпылықтау жиілігі:</translation>
+        <translation>Курсордың жыпылықтау аралығы:</translation>
     </message>
     <message>
         <location filename="../keyboardconfig.ui" line="20"/>
@@ -35,7 +35,7 @@
     <message>
         <location filename="../keyboardconfig.ui" line="27"/>
         <source>Character Repeat</source>
-        <translation>Таңбаның қайталануы</translation>
+        <translation>Таңбаларды қайталау</translation>
     </message>
     <message>
         <location filename="../keyboardconfig.ui" line="33"/>
@@ -50,7 +50,7 @@
     <message>
         <location filename="../keyboardconfig.ui" line="102"/>
         <source>Type in the following box to test your keyboard settings:</source>
-        <translation>Пернетақта баптауларын тексеру үшін келесі өріске теріңіз:</translation>
+        <translation>Пернетақта баптауларын тексеру үшін мына өріске мәтін теріңіз:</translation>
     </message>
     <message>
         <location filename="../keyboardconfig.ui" line="62"/>
@@ -61,7 +61,7 @@
     <message>
         <location filename="../keyboardconfig.ui" line="139"/>
         <source>Turn on NumLock after login</source>
-        <translation>Жүйеге кірген соң NumLock іске қосу</translation>
+        <translation>Жүйеге кірген соң Num Lock режимін іске қосу</translation>
     </message>
 </context>
 <context>
@@ -89,7 +89,7 @@
     <message>
         <location filename="../keyboardlayoutconfig.ui" line="70"/>
         <source>&amp;Remove</source>
-        <translation>Өші&amp;ру</translation>
+        <translation>Алып &amp;тастау</translation>
     </message>
     <message>
         <location filename="../keyboardlayoutconfig.ui" line="77"/>
@@ -114,12 +114,12 @@
     <message>
         <location filename="../keyboardlayoutconfig.ui" line="133"/>
         <source>None</source>
-        <translation>Ешнәрсе</translation>
+        <translation>Жоқ</translation>
     </message>
     <message>
         <location filename="../keyboardlayoutconfig.ui" line="141"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Note&lt;/span&gt;: If you are using an &lt;span style=&quot; font-weight:600;&quot;&gt;input method&lt;/span&gt;, such as IBus, uim, fcitx, or gcin, the settings here &lt;span style=&quot; font-weight:600;&quot;&gt;might not work&lt;/span&gt; because they are overridden by the input methods.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Ескертпе&lt;/span&gt;: Егер сіз IBus, uim, fcitx немесе gcin сияқты &lt;span style=&quot; font-weight:600;&quot;&gt;енгізу әдісін&lt;/span&gt; қолдансаңыз, мұндағы баптаулар &lt;span style=&quot; font-weight:600;&quot;&gt;жұмыс істемеуі мүмкін&lt;/span&gt;, себебі олар енгізу әдістерімен қайта анықталады.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Ескертпе&lt;/span&gt;: IBus, uim, fcitx немесе gcin сияқты &lt;span style=&quot; font-weight:600;&quot;&gt;енгізу әдісін&lt;/span&gt; қолдансаңыз, мұндағы баптаулар &lt;span style=&quot; font-weight:600;&quot;&gt;жұмыс істемеуі мүмкін&lt;/span&gt;, себебі енгізу әдісінің баптаулары басым болады.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -147,22 +147,22 @@
     <message>
         <location filename="../mouseconfig.ui" line="47"/>
         <source>Wheel scroll lines:</source>
-        <translation>Дөңгелекті айналдыру жолдары:</translation>
+        <translation>Дөңгелекті бір қадам айналдырғанда өтетін жол саны:</translation>
     </message>
     <message>
         <location filename="../mouseconfig.ui" line="64"/>
         <source>Left handed (Swap left and right mouse buttons)</source>
-        <translation>Солақайлар үшін (тышқанның сол және оң батырмаларын алмастыру)</translation>
+        <translation>Солақай режимі (тышқанның сол және оң батырмаларын алмастыру)</translation>
     </message>
     <message>
         <location filename="../mouseconfig.ui" line="57"/>
         <source>Single click to activate items</source>
-        <translation>Элементтерді белсендіру үшін бір рет шерту</translation>
+        <translation>Элементті бір шертумен белсендіру</translation>
     </message>
     <message>
         <location filename="../mouseconfig.cpp" line="65"/>
         <source>Use the settings of the Wayland compositor for more options about mouse, touchpad and keyboard.</source>
-        <translation>Тышқан, тачпад және пернетақта туралы көбірек опциялар үшін Wayland композиторының баптауларын қолданыңыз.</translation>
+        <translation>Тышқан, тачпад және пернетақтаның қосымша баптауларын Wayland композиторынан қараңыз.</translation>
     </message>
 </context>
 <context>
@@ -172,9 +172,9 @@
         <source>LXQt input settings are currently unsupported under Wayland.
 
 Mouse, touchpad and keyboard can be configured in the settings of the compositor.</source>
-        <translation>Wayland ортасында LXQt енгізу баптауларына қазіргі уақытта қолдау көрсетілмейді.
+        <translation>Wayland ортасы қазір LXQt енгізу баптауларын қолдамайды.
 
-Тышқанды, тачпадты және пернетақтаны композитор баптауларында баптауға болады.</translation>
+Тышқанды, тачпадты және пернетақтаны композитор баптауларынан реттеуге болады.</translation>
     </message>
     <message>
         <location filename="../lxqt-config-input.cpp" line="78"/>
@@ -194,7 +194,7 @@ Mouse, touchpad and keyboard can be configured in the settings of the compositor
     <message>
         <location filename="../lxqt-config-input.cpp" line="110"/>
         <source>To apply the changes also to GTK, check LXQt Appearance Configuration → GTK Style.</source>
-        <translation>Өзгерістерді GTK үшін де іске асыру үшін LXQt сыртқы түрін баптау → GTK стилі бөлімін тексеріңіз.</translation>
+        <translation>Өзгерістерді GTK қолданбаларына да қолдану үшін LXQt сыртқы түрін баптау → GTK стилі бөлімін қараңыз.</translation>
     </message>
     <message>
         <location filename="../lxqt-config-input.cpp" line="114"/>
@@ -217,7 +217,7 @@ Mouse, touchpad and keyboard can be configured in the settings of the compositor
     <message>
         <location filename="../selectkeyboardlayoutdialog.ui" line="14"/>
         <source>Select a keyboard layout</source>
-        <translation>Пернетақта жаймасын таңдаңыз</translation>
+        <translation>Пернетақта жаймасын таңдау</translation>
     </message>
     <message>
         <location filename="../selectkeyboardlayoutdialog.ui" line="20"/>
@@ -250,7 +250,7 @@ Mouse, touchpad and keyboard can be configured in the settings of the compositor
     <message>
         <location filename="../touchpadconfig.ui" line="81"/>
         <source>Tap to click</source>
-        <translation>Шерту үшін тию</translation>
+        <translation>Түрту арқылы шерту</translation>
     </message>
     <message>
         <location filename="../touchpadconfig.ui" line="67"/>
@@ -270,12 +270,12 @@ Mouse, touchpad and keyboard can be configured in the settings of the compositor
     <message>
         <location filename="../touchpadconfig.ui" line="90"/>
         <source>Tap and drag</source>
-        <translation>Тию және сүйреу</translation>
+        <translation>Түртіп сүйреу</translation>
     </message>
     <message>
         <location filename="../touchpadconfig.ui" line="113"/>
         <source>Drag lock</source>
-        <translation>Сүйреуді бұғаттау</translation>
+        <translation>Сүйреуді бекіту</translation>
     </message>
     <message>
         <location filename="../touchpadconfig.ui" line="140"/>
@@ -305,7 +305,7 @@ Mouse, touchpad and keyboard can be configured in the settings of the compositor
     <message>
         <location filename="../touchpadconfig.ui" line="37"/>
         <source>DeviceInfoLabel</source>
-        <translation>Құрылғы ақпаратының белгісі</translation>
+        <translation>Құрылғы ақпараты</translation>
     </message>
     <message>
         <location filename="../touchpadconfig.cpp" line="102"/>
@@ -315,11 +315,11 @@ Mouse, touchpad and keyboard can be configured in the settings of the compositor
 If this is intended, please configure xinput manually.
 Otherwise you can get rid of this message by changing xinput driver to &quot;libinput&quot;.
 </source>
-        <translation>LXQt xinput драйвері ретінде тек &quot;libinput&quot; драйверін қолдайды.
+        <translation>LXQt xinput драйвері ретінде тек «libinput» драйверін қолдайды.
 (ағымдағы мәні: %1)
 
-Егер бұл мақсатты түрде жасалса, xinput драйверін қолмен баптаңыз.
-Әйтпесе xinput драйверін &quot;libinput&quot; етіп өзгерту арқылы бұл хабарламадан құтыла аласыз.
+Ағымдағы драйверді әдейі таңдаған болсаңыз, xinput драйверін қолмен баптаңыз.
+Бұл хабар көрсетілмеуі үшін xinput драйверін «libinput» драйверіне ауыстырыңыз.
 </translation>
     </message>
 </context>

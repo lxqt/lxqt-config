@@ -6,7 +6,7 @@
     <message>
         <location filename="../brightnesssettings.ui" line="14"/>
         <source>Brightness Settings</source>
-        <translation>Жарықтылық баптаулары</translation>
+        <translation>Жарықтық баптаулары</translation>
     </message>
     <message>
         <location filename="../brightnesssettings.ui" line="35"/>
@@ -17,7 +17,7 @@
     <message>
         <location filename="../brightnesssettings.ui" line="42"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Backlight and brightness settings:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Артқы жарық және жарықтылық баптаулары:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Артқы жарық пен жарықтық баптаулары:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../brightnesssettings.ui" line="51"/>
@@ -32,7 +32,7 @@
     <message>
         <location filename="../brightnesssettings.ui" line="87"/>
         <source>Brightness</source>
-        <translation>Жарықтылық</translation>
+        <translation>Жарықтық</translation>
     </message>
     <message>
         <location filename="../brightnesssettings.ui" line="105"/>
@@ -47,7 +47,7 @@
     <message>
         <location filename="../brightnesssettings.cpp" line="123"/>
         <source>Brightness settings changed</source>
-        <translation>Жарықтылық баптаулары өзгертілді</translation>
+        <translation>Жарықтық баптаулары өзгертілді</translation>
     </message>
     <message>
         <location filename="../brightnesssettings.cpp" line="124"/>
@@ -60,7 +60,7 @@
     <message>
         <location filename="../outputwidget.ui" line="38"/>
         <source>&lt;b&gt;Output:&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Шығыс:&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Экран:&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../outputwidget.ui" line="48"/>
@@ -78,22 +78,22 @@
     <message>
         <location filename="../main.cpp" line="70"/>
         <source>Increase brightness.</source>
-        <translation>Жарықтылықты арттыру.</translation>
+        <translation>Жарықтықты арттыру.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="72"/>
         <source>Decrease brightness.</source>
-        <translation>Жарықтылықты азайту.</translation>
+        <translation>Жарықтықты азайту.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="74"/>
         <source>Set brightness from 1 to 100.</source>
-        <translation>Жарықтылықты 1-ден 100-ге дейін орнату.</translation>
+        <translation>Жарықтықты 1-ден 100-ге дейін орнату.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="76"/>
         <source>Reset gamma to default value.</source>
-        <translation>Гамманы әдепкі мәнге ысыру.</translation>
+        <translation>Гамманы әдепкі мәніне қайтару.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="114"/>

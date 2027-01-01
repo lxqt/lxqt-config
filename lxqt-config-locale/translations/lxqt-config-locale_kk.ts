@@ -76,12 +76,12 @@
     <message>
         <location filename="../localeconfig.cpp" line="370"/>
         <source>Format Settings Changed</source>
-        <translation>Пішім баптаулары өзгертілген</translation>
+        <translation>Пішім баптаулары өзгертілді</translation>
     </message>
     <message>
         <location filename="../localeconfig.cpp" line="371"/>
         <source>Do you want to save your changes? They will take effect the next time you log in.</source>
-        <translation>Өзгерістерді сақтағыңыз келе ме? Олар келесі рет жүйеге кірген кезде іске асырылады.</translation>
+        <translation>Өзгерістерді сақтағыңыз келе ме? Олар жүйеге келесі рет кіргенде қолданылады.</translation>
     </message>
     <message>
         <location filename="../localeconfig.cpp" line="518"/>

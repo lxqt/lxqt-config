@@ -11,7 +11,7 @@
     <message>
         <location filename="../applicationchooser.ui" line="25"/>
         <source>Pick an application for:</source>
-        <translation>Келесі үшін қолданбаны таңдау:</translation>
+        <translation>Мынаған арналған қолданбаны таңдаңыз:</translation>
     </message>
     <message>
         <location filename="../applicationchooser.ui" line="98"/>
@@ -21,7 +21,7 @@
     <message>
         <location filename="../applicationchooser.ui" line="103"/>
         <source>Applications that handle JPEG</source>
-        <translation>JPEG қолдайтын қолданбалар</translation>
+        <translation>JPEG пішімін қолдайтын қолданбалар</translation>
     </message>
     <message>
         <location filename="../applicationchooser.ui" line="112"/>
@@ -41,7 +41,7 @@
     <message>
         <location filename="../applicationchooser.cpp" line="147"/>
         <source>Web browsers</source>
-        <translation>Веб-браузерлері</translation>
+        <translation>Веб-браузерлер</translation>
     </message>
     <message>
         <location filename="../applicationchooser.cpp" line="152"/>
@@ -51,19 +51,19 @@
     <message>
         <location filename="../applicationchooser.cpp" line="157"/>
         <source>File managers</source>
-        <translation>Файлдық басқарушылар</translation>
+        <translation>Файл басқарушылары</translation>
     </message>
     <message>
         <location filename="../applicationchooser.cpp" line="193"/>
         <location filename="../applicationchooser.cpp" line="219"/>
         <source>Other applications that handle %1</source>
-        <translation>%1 үшін басқа да қолданбалар</translation>
+        <translation>%1 түрін қолдайтын басқа қолданбалар</translation>
     </message>
     <message>
         <location filename="../applicationchooser.cpp" line="194"/>
         <location filename="../applicationchooser.cpp" line="220"/>
         <source>Applications that handle %1</source>
-        <translation>%1 қолдайтын қолданбалар</translation>
+        <translation>%1 түрін қолдайтын қолданбалар</translation>
     </message>
     <message>
         <location filename="../applicationchooser.cpp" line="305"/>
@@ -73,7 +73,7 @@
     <message>
         <location filename="../applicationchooser.cpp" line="310"/>
         <source>No more applications found</source>
-        <translation>Көбірек қолданбалар табылмады</translation>
+        <translation>Басқа қолданба табылмады</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../mimetypeviewer.ui" line="20"/>
         <source>File Associations</source>
-        <translation>Файлдық сәйкестіктер</translation>
+        <translation>Файл түрлерінің сәйкестіктері</translation>
     </message>
     <message>
         <location filename="../mimetypeviewer.ui" line="30"/>
@@ -127,7 +127,7 @@
     <message>
         <location filename="../mimetypeviewer.ui" line="206"/>
         <source>Default application</source>
-        <translation>Үнсіз келісім қолданбасы</translation>
+        <translation>Әдепкі қолданба</translation>
     </message>
     <message>
         <location filename="../mimetypeviewer.ui" line="271"/>
@@ -137,12 +137,12 @@
     <message>
         <location filename="../mimetypeviewer.ui" line="305"/>
         <source>Default Applications</source>
-        <translation>Үнсіз келісім қолданбалары</translation>
+        <translation>Әдепкі қолданбалар</translation>
     </message>
     <message>
         <location filename="../mimetypeviewer.ui" line="335"/>
         <source>Web Browser</source>
-        <translation>Веб-браузері</translation>
+        <translation>Веб-браузер</translation>
     </message>
     <message>
         <location filename="../mimetypeviewer.ui" line="400"/>
@@ -159,7 +159,7 @@
     <message>
         <location filename="../mimetypeviewer.ui" line="485"/>
         <source>File Manager</source>
-        <translation>Файлдар басқарушысы</translation>
+        <translation>Файл басқарушысы</translation>
     </message>
     <message>
         <location filename="../mimetypeviewer.ui" line="255"/>
